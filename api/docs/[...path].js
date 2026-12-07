@@ -9,13 +9,32 @@
 // Eine Function fuer alle /api/docs/*-Pfade (Vercel-Hobby-Limit 12 Functions je Deployment).
 //   GET  /api/docs/offer?d=<token>          Zusammenfassung, Status; erster Aufruf schreibt VIEWED
 //   GET  /api/docs/file?d=<token>&i=<n>     PDF Nr. n (inline)
-//   POST /api/docs/accept   { d, name, role, email, confirm }
+//   POST /api/docs/accept   { d, name, role, email, confirm, signature }
+//
+// Gezeichnete Unterschrift (07.12.2026, Entscheidung Mohamed): `signature` ist ein PNG als data-URL (Finger oder Maus),
+// hoechstens 150 KB. Es landet VOR der Zeile ACCEPTED als angebote/<jti>/signature.png im selben privaten Blob-Store;
+// der Tower holt es beim Abgleich, prueft es erneut und setzt es ins Annahmeprotokoll und ins unterschriebene Angebot.
 //   POST /api/docs/decline  { d, reason }
 const crypto = require('node:crypto');
-const { get } = require('@vercel/blob');
+const { get, put } = require('@vercel/blob');
 const { n8nJson } = require('../connect/_n8n.js');
 
 const OPEN = ['SENT', 'VIEWED'];
+const MAX_SIGNATURE_BYTES = 150000;
+const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+/** data:image/png;base64,… → Buffer, nur echtes PNG in sinnvoller Groesse (gleiche Grenzen wie checkSignaturePng im Tower). */
+function parseSignature(value) {
+  const match = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(String(value || ''));
+  if (!match || match[1].length > Math.ceil(MAX_SIGNATURE_BYTES / 3) * 4 + 4) return null;
+  const buffer = Buffer.from(match[1], 'base64');
+  if (buffer.length < 33 || buffer.length > MAX_SIGNATURE_BYTES) return null;
+  if (!buffer.subarray(0, 8).equals(PNG_MAGIC) || buffer.subarray(12, 16).toString('ascii') !== 'IHDR') return null;
+  const width = buffer.readUInt32BE(16);
+  const height = buffer.readUInt32BE(20);
+  if (width < 60 || height < 30 || width > 4000 || height > 2000) return null;
+  return buffer;
+}
 
 function b64url(buffer) {
   return buffer.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -162,6 +181,13 @@ async function accept(request, response) {
   if (name.length < 3 || role.length < 2) return json(response, 400, { ok: false, code: 'NAME_ROLE_REQUIRED' });
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(response, 400, { ok: false, code: 'EMAIL_INVALID' });
   if (body.confirm !== true) return json(response, 400, { ok: false, code: 'CONFIRM_REQUIRED' });
+  if (!body.signature) return json(response, 400, { ok: false, code: 'SIGNATURE_REQUIRED' });
+  const signature = parseSignature(body.signature);
+  if (!signature) return json(response, 400, { ok: false, code: 'SIGNATURE_INVALID' });
+  // Erst das Bild, dann der Status: der Tower nimmt an, sobald er ACCEPTED sieht, und sucht dann die Unterschrift.
+  await put(`angebote/${claims.jti}/signature.png`, signature, {
+    access: 'private', token: blobToken(), addRandomSuffix: false, allowOverwrite: true, contentType: 'image/png'
+  });
   const at = new Date().toISOString();
   await updateRow(claims.jti, row.status, {
     status: 'ACCEPTED', accepted_at: at, accepted_name: name, accepted_role: role, accepted_email: email,
@@ -208,3 +234,5 @@ module.exports = async function handler(request, response) {
     return json(response, 502, { ok: false, code: 'UPSTREAM' });
   }
 };
+
+module.exports.parseSignature = parseSignature;
