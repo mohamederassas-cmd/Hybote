@@ -319,6 +319,17 @@ console.log('\nStartseite: Aufbau und Bilder');
     'Nachtprotokoll: Antwort mit drei Markierungen und drei Notizen':
       LANGS.every((l) => ((T[l]['night.2.a'] || '').match(/<mark>/g) || []).length === 3 && T[l]['night.2.n3']) &&
       (h.match(/data-i18n="night\.2\.n\d"/g) || []).length === 3,
+    // Owner 09.12.2026: „Harbour Real Estate“ gibt es wirklich, ohne Freigabe. Beispiele tragen keine erfundenen
+    // Firmen- oder Straßennamen, die echte Firmen treffen könnten, nur Beschreibungen („Ihr Maklerbüro“).
+    'Beispiele ohne Firmennamen (kein Harbour, kein Marina Dental), in allen Sprachen':
+      !/harbou?r|hafenterrasse|marina dental|هاربر|هاربور/i.test(h),
+    // Ohne Skript bleibt das statische Transkript stehen: es muss dem Ablauf in T.en entsprechen
+    'Demo ohne Skript: Transkript entspricht T.en': (() => {
+      const chat = (h.match(/<div class="chat" id="demo-chat"[^>]*>([\s\S]*?)\n\s*<\/div>\n\s*<div class="chips"/) || [])[1] || '';
+      const got = [...chat.matchAll(/<div class="msg msg--(?:buyer|agent)">([\s\S]*?)<time>/g)].map((m) => m[1]);
+      const want = ['u0', 'a0', 'c1a', 'a1a', 'c2a', 'a2a', 'c3a', 'a3a', 's1', 'a4'].map((k) => T.en['demo.' + k].replace('{slot}', T.en['demo.s1']));
+      return got.length === want.length && got.every((t, i) => t === want[i]);
+    })(),
     'reduzierte Bewegung und ?dev=1 (Standbild für Screenshots)':
       h.includes('@media (prefers-reduced-motion: reduce)') && h.includes("classList.add('still')") && h.includes('.js:not(.still) .reveal'),
     'Hadi: alle WhatsApp-Links auf +49 69 20085959 und Telefon-Links auf +49 69 20085980':
