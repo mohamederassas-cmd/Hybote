@@ -477,21 +477,27 @@
     }
     .hero-inner { width: 100%; display: flex; align-items: flex-end; gap: clamp(32px, 4vw, 72px); }
     /* Textspalte physisch links, auch auf Arabisch (das Bild wird nicht gespiegelt) */
-    .hero-copy { flex: 0 1 720px; min-width: 0; max-width: 720px; }
+    .hero-copy { flex: 0 1 860px; min-width: 0; max-width: 860px; }
     html[dir="rtl"] .hero-inner { flex-direction: row-reverse; }
     .hero-title {
       font-family: var(--serif);
       font-weight: 300;
-      font-size: clamp(3.1rem, 6.4vw, 6.6rem);
-      line-height: 0.96;
+      font-size: clamp(2.75rem, 5.3vw, 5.25rem);
+      line-height: 1;
       letter-spacing: -0.02em;
       text-wrap: balance;
     }
-    /* Arabisch: der erste Satz (rund 10,7 em in Cairo) bleibt in einer Zeile, Umbruch nur nach dem Satz */
-    html[lang="ar"] .hero-title { line-height: 1.25; letter-spacing: 0; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 400; }
-    /* Deutsch: „Fünf-Sterne-Niveau.“ (7,5 em) muss in eine Zeile passen, sonst bricht es am Bindestrich */
-    html[lang="de"] .hero-title { font-size: clamp(2.3rem, 5.6vw, 5.2rem); }
-    @media (max-width: 699px) { html[lang="de"] .hero-title { font-size: min(3.1rem, 11.8vw); } }
+    /* Zwei Sätze, je eine Zeile am Desktop; am Handy bricht jeder Satz für sich (balance) */
+    html[lang="ar"] .hero-title { line-height: 1.3; letter-spacing: 0; font-size: clamp(2.1rem, 4.1vw, 3.9rem); font-weight: 400; }
+    .hero-eyebrow { flex-wrap: wrap; row-gap: 6px; }
+    .hero-eyebrow-sep { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); }
+    /* Handy: zwei Zeilen untereinander, die zweite bündig mit dem Text der ersten */
+    @media (max-width: 699px) {
+      .hero-eyebrow { column-gap: 0; }
+      .hero-eyebrow::before { margin-inline-end: 12px; }
+      .hero-eyebrow-sep { display: none; }
+      .hero-eyebrow > span:last-child { flex-basis: 100%; padding-inline-start: 18px; }
+    }
     .hero-sub { max-width: 46ch; margin-top: 28px; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.6; color: var(--a1); }
     .hero-status {
       display: flex;
@@ -628,14 +634,14 @@
 
     /* Handy und hochkant: erst der Text vor der Lobby, darunter die Live-Karte */
     @media (max-aspect-ratio: 1/1) {
-      .hero { display: block; min-height: 0; padding: clamp(150px, 34vh, 300px) 0 clamp(56px, 10vw, 88px); }
-      .hero::before { background: linear-gradient(180deg, rgba(7, 11, 22, 0.5) 0%, rgba(7, 11, 22, 0.1) 14%, rgba(7, 11, 22, 0.55) 40%, rgba(7, 11, 22, 0.7) 100%); } /* taste-skill-ignore: Scrim über dem Foto */
+      .hero { display: block; min-height: 0; padding: clamp(104px, 16vh, 168px) 0 clamp(56px, 10vw, 88px); }
+      .hero::before { background: linear-gradient(180deg, rgba(7, 11, 22, 0.55) 0%, rgba(7, 11, 22, 0.62) 30%, rgba(7, 11, 22, 0.62) 72%, rgba(7, 11, 22, 0) 100%); } /* taste-skill-ignore: Scrim über dem Foto */
       .hero-inner { flex-direction: column; align-items: stretch; gap: clamp(40px, 10vw, 72px); }
       html[dir="rtl"] .hero-inner { flex-direction: column; }
       .hero-feed { width: min(420px, 100%); margin: 0; align-self: stretch; }
       .hero-copy { flex-basis: auto; max-width: 620px; }
       .hero-sub { margin-top: 20px; }
-      .hero-ctas .btn { flex: 1 1 220px; }
+      .hero-ctas .btn { flex: 1 1 auto; }
       .hadi-pop { display: none; }
     }
 
@@ -1751,9 +1757,9 @@
 <section id="top" class="hero" data-theme="night" aria-labelledby="hero-title">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow" data-i18n="hero.eyebrow">AI agents for customer enquiries</p>
-      <h1 id="hero-title" class="hero-title" data-i18n="hero.h1">Five-star answers.<br/>Day and night.</h1>
-      <p class="hero-sub" data-i18n="hero.sub">AI agents that answer every enquiry on WhatsApp, phone, email and Instagram within seconds: by name, in the customer's language, with real appointment times.</p>
+      <p class="eyebrow hero-eyebrow"><span data-i18n="hero.eyebrow">AI agency</span><span class="hero-eyebrow-sep" aria-hidden="true"></span><span data-i18n="hero.hotelier">Founded by a hotelier</span></p>
+      <h1 id="hero-title" class="hero-title" data-i18n="hero.h1">Your office closes at six.<br/>Your front desk never does.</h1>
+      <p class="hero-sub" data-i18n="hero.sub">AI agents that answer like the front desk of a five-star hotel: within seconds, by name, in the customer's language. Plus the automations, AI solutions and software behind them.</p>
       <p class="hero-status"><span class="live-dot" aria-hidden="true"></span><span id="hero-status" data-i18n="hero.status0">Hadi is at the front desk. Day and night.</span></p>
       <div class="hero-ctas">
         <a href="#kontakt" class="btn btn--primary" data-i18n="hero.cta1">Free intro call</a>
@@ -1775,9 +1781,9 @@
         </div>
       </div>
       <ul class="hero-trust">
-        <li data-i18n="hero.hotelier">Founded by a hotelier</li>
-        <li data-i18n="hero.trust2">GDPR Compliant</li>
+        <li data-i18n="hero.trust4">WhatsApp, phone, email, Instagram</li>
         <li data-i18n="hero.trust3">Over 50 languages</li>
+        <li data-i18n="hero.trust2">GDPR Compliant</li>
       </ul>
       <p class="hero-proof"><a class="glass" href="https://www.trustpilot.com/review/hybote.ai" target="_blank" rel="noopener"><img class="tp-logo" src="/media/trustpilot.svg" width="90" height="22" alt="Trustpilot" decoding="async" /><span class="tp-sep" aria-hidden="true"></span><span data-i18n="hero.tp">Read our client reviews</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
@@ -2788,12 +2794,13 @@ const T = {
     "nav.menu": "Menu",
     "wa.tooltip": "Chat on WhatsApp",
     "call.tooltip": "Call us",
-    "hero.h1": "Five-star answers.<br/>Day and night.",
-    "hero.sub": "AI agents that answer every enquiry on WhatsApp, phone, email and Instagram within seconds: by name, in the customer's language, with real appointment times.",
+    "hero.h1": "Your office closes at six.<br/>Your front desk never does.",
+    "hero.sub": "AI agents that answer like the front desk of a five-star hotel: within seconds, by name, in the customer's language. Plus the automations, AI solutions and software behind them.",
     "hero.cta1": "Free intro call",
     "hero.hotelier": "Founded by a hotelier",
     "hero.trust2": "GDPR Compliant",
     "hero.trust3": "Over 50 languages",
+    "hero.trust4": "WhatsApp, phone, email, Instagram",
     "demo.h2": "Now reply yourself.",
     "demo.sub": "A buyer writes about an apartment while your office is closed. Reply as the buyer and watch the agent answer: within seconds, in the buyer's language, to a five-star standard.",
     "demo.o1": "Answered within seconds, at 23:47",
@@ -2965,7 +2972,7 @@ const T = {
     "band.h2": "of 144 buyer enquiries to real estate brokerages in the GCC never received a reply.",
     "band.sub": "That means no reply within our measurement window. When a reply did come, the median wait was 9.4 hours. We sent the enquiries anonymously and recorded what happened next.",
     "band.link": "Read the benchmark",
-    "hero.eyebrow": "AI agents for customer enquiries",
+    "hero.eyebrow": "AI agency",
     "hero.cta2": "Message Hadi",
     "night.h2": "A night at the front desk",
     "ticker.q1": "Is the apartment still available?",
@@ -3068,12 +3075,13 @@ const T = {
     "nav.menu": "Menü",
     "wa.tooltip": "Auf WhatsApp schreiben",
     "call.tooltip": "Direkt anrufen",
-    "hero.h1": "Antworten auf<br/>Fünf-Sterne-Niveau.<br/>Tag und Nacht.",
-    "hero.sub": "KI-Agenten, die jede Anfrage auf WhatsApp, am Telefon, per E-Mail und auf Instagram in Sekunden beantworten: mit Namen, in der Sprache des Kunden und mit echten Terminen.",
+    "hero.h1": "Ihr Büro schließt um 18 Uhr.<br/>Ihr Empfang nie.",
+    "hero.sub": "KI-Agenten, die antworten wie die Rezeption eines Fünf-Sterne-Hotels: in Sekunden, mit Namen, in der Sprache des Kunden. Dazu die Automationen, KI-Lösungen und Software dahinter.",
     "hero.cta1": "Kostenloses Kennenlerngespräch",
     "hero.hotelier": "Gegründet von einem Hotelier",
     "hero.trust2": "DSGVO-konform",
     "hero.trust3": "Über 50 Sprachen",
+    "hero.trust4": "WhatsApp, Telefon, E-Mail, Instagram",
     "demo.h2": "Jetzt antworten Sie selbst.",
     "demo.sub": "Ein Kaufinteressent schreibt zu einer Wohnung, während Ihr Büro geschlossen ist. Antworten Sie als Interessent und sehen Sie, wie der Agent reagiert: in Sekunden, in der Sprache des Kunden, auf Fünf-Sterne-Niveau.",
     "demo.o1": "Beantwortet in Sekunden, um 23:47",
@@ -3245,7 +3253,7 @@ const T = {
     "band.h2": "von 144 Kaufanfragen an Immobilienmakler in den Golfstaaten blieben ohne Antwort.",
     "band.sub": "Das heißt: keine Antwort innerhalb unseres Messzeitraums. Kam eine, dauerte es im Median 9,4 Stunden. Wir haben die Anfragen anonym gestellt und festgehalten, was danach geschah.",
     "band.link": "Zum Benchmark (Englisch)",
-    "hero.eyebrow": "KI-Agenten für Kundenanfragen",
+    "hero.eyebrow": "KI-Agentur",
     "hero.cta2": "Hadi schreiben",
     "night.h2": "Eine Nacht am Empfang",
     "ticker.q1": "Ist die Wohnung noch frei?",
@@ -3348,12 +3356,13 @@ const T = {
     "nav.menu": "القائمة",
     "wa.tooltip": "تواصل عبر واتساب",
     "call.tooltip": "اتصل بنا",
-    "hero.h1": "ردود بمستوى خمس نجوم.<br/>ليلًا ونهارًا.",
-    "hero.sub": "وكلاء ذكاء اصطناعي يردّون على كل استفسار عبر واتساب والهاتف والبريد الإلكتروني وإنستغرام خلال ثوانٍ: بالاسم، وبلغة العميل، ومع مواعيد حقيقية.",
+    "hero.h1": "مكتبك يُغلق في السادسة.<br/>واستقبالك لا يُغلق أبدًا.",
+    "hero.sub": "وكلاء ذكاء اصطناعي يردّون كما يردّ استقبال فندق خمس نجوم: خلال ثوانٍ، وبالاسم، وبلغة العميل. ومعهم الأتمتة وحلول الذكاء الاصطناعي والبرمجيات التي تعمل خلفهم.",
     "hero.cta1": "مكالمة تعارف مجانية",
     "hero.hotelier": "أسّسها خبير في الضيافة الفندقية",
     "hero.trust2": "متوافق مع GDPR",
     "hero.trust3": "أكثر من 50 لغة",
+    "hero.trust4": "واتساب، هاتف، بريد إلكتروني، إنستغرام",
     "demo.h2": "والآن جرّب الرد بنفسك.",
     "demo.sub": "يكتب مشترٍ مهتم عن شقة بينما مكتبك مغلق. أجب بصفتك المشتري وشاهد كيف يرد الوكيل: خلال ثوانٍ، بلغة العميل، وبمعيار الخمس نجوم.",
     "demo.o1": "تم الرد خلال ثوانٍ، في الساعة 23:47",
@@ -3525,7 +3534,7 @@ const T = {
     "band.h2": "من 144 استفسار شراء أُرسلت إلى وسطاء عقاريين في دول الخليج لم تتلقَّ أي رد.",
     "band.sub": "أي لم يصلها رد خلال فترة القياس لدينا. وحين وصل رد، استغرق الانتظار 9.4 ساعات (الوسيط). أرسلنا الاستفسارات دون الكشف عن هويتنا وسجّلنا ما حدث بعدها.",
     "band.link": "اقرأ الدراسة (بالإنجليزية)",
-    "hero.eyebrow": "وكلاء ذكاء اصطناعي لاستفسارات العملاء",
+    "hero.eyebrow": "وكالة ذكاء اصطناعي",
     "hero.cta2": "راسل هادي",
     "night.h2": "ليلة في مكتب الاستقبال",
     "ticker.q1": "هل الشقة ما زالت متاحة؟",
