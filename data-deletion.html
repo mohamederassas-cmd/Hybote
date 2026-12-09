@@ -142,7 +142,7 @@
     document.getElementById('title').textContent = c.title;
     document.getElementById('doc-date').textContent = c.date;
     document.getElementById('content').innerHTML = c.html;
-    document.getElementById('back-link').href = 'index.html?lang=' + c.lang;
+    document.getElementById('back-link').href = ({ de: '/de/', ar: '/ar/' })[c.lang] || '/';
     document.querySelectorAll('.lang-pill').forEach(btn => {
       const active = btn.dataset.lang === lang;
       btn.classList.toggle('active', active);

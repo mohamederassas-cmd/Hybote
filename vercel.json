@@ -2,7 +2,11 @@
   "redirects": [
     { "source": "/real-estate", "destination": "/#beispiele", "permanent": true },
     { "source": "/car-dealerships", "destination": "/#beispiele", "permanent": true },
-    { "source": "/medical-practices", "destination": "/#beispiele", "permanent": true }
+    { "source": "/medical-practices", "destination": "/#beispiele", "permanent": true },
+    { "source": "/", "has": [{ "type": "query", "key": "lang", "value": "de" }], "destination": "/de/", "statusCode": 301 },
+    { "source": "/", "has": [{ "type": "query", "key": "lang", "value": "ar" }], "destination": "/ar/", "statusCode": 301 },
+    { "source": "/index.html", "has": [{ "type": "query", "key": "lang", "value": "de" }], "destination": "/de/", "statusCode": 301 },
+    { "source": "/index.html", "has": [{ "type": "query", "key": "lang", "value": "ar" }], "destination": "/ar/", "statusCode": 301 }
   ],
   "rewrites": [
     { "source": "/v/:code([a-z2-9]{10})/og.jpg", "destination": "/api/connect/route?__connect=demo-og&code=:code" },

@@ -44,7 +44,7 @@ const TEXTS = {
     termsHref: '/agb.html?lang=de',
     imprint: 'Impressum',
     preview: 'Vorschau: Aufrufe und Klicks werden nicht gezählt.',
-    home: '/?lang=de'
+    home: '/de/'
   },
   en: {
     title: 'Your demo for {company}',
@@ -73,7 +73,7 @@ const TEXTS = {
     termsHref: '/agb.html?lang=en',
     imprint: 'Legal notice',
     preview: 'Preview: visits and clicks are not counted.',
-    home: '/?lang=en'
+    home: '/'
   }
 };
 

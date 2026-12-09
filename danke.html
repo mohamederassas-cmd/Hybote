@@ -356,7 +356,7 @@
       });
       ol.hidden = false;
     }
-    const home = lang === 'en' ? '/' : '/?lang=' + lang;
+    const home = ({ de: '/de/', ar: '/ar/' })[lang] || '/';
     document.getElementById('back-btn').href = home;
     document.getElementById('home-logo').href = home;
     document.querySelectorAll('.lang a').forEach(a => {

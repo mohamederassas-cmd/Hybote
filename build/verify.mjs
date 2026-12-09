@@ -10,6 +10,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { generate as generateLang, FILES as LANG_FILES, LANGS as PAGE_LANGS, PATHS as LANG_PATHS, readT } from './i18n-pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Die Branchenseiten wurden am 21.10.2026 entfernt; alte Links leitet vercel.json um.
@@ -259,6 +260,9 @@ console.log('\nStartseite: Aufbau und Bilder');
     }
   };
   walk(join(ROOT, 'media'));
+  // Konfliktkopien der Sprachordner (z. B. „de 2“) würde Vercel als echte Adressen ausliefern
+  for (const e of readdirSync(ROOT, { withFileTypes: true })) if (e.isDirectory() && /^(de|ar) \d+$/.test(e.name)) copies.push(e.name);
+  for (const l of ['de', 'ar']) if (existsSync(join(ROOT, l))) walk(join(ROOT, l));
   if (copies.length) console.log('     Konfliktkopien:', copies.slice(0, 5).join(', '));
   const kb = (f) => (existsSync(join(siteDir, f)) ? statSync(join(siteDir, f)).size / 1024 : Infinity);
   const heroImg = (h.match(/<img class="hero-img"[^>]*>/) || [''])[0];
@@ -505,6 +509,52 @@ console.log('\nDemo-Seite');
     'Wörterbuch ohne Gedankenstriche': copy.length > 0 && !copy.some((v) => /[—–]/.test(v)),
     'Wörterbuch ohne Ausrufezeichen': !copy.some((v) => v.includes('!')),
     'Wörterbuch ohne Emojis': !copy.some((v) => /\p{Emoji_Presentation}/u.test(v)),
+  });
+}
+
+/* ── Sprachseiten /, /de/, /ar/ (seit 09.12.2026) ──────────────────────────── */
+// Vorher lieferten /?lang=de und /?lang=ar dieselbe englische Datei mit Canonical auf /: für Google und KI-Crawler
+// gab es kein Deutsch und kein Arabisch. Jetzt erzeugt build/i18n-pages.mjs je Sprache eine eigene Seite.
+console.log('\nSprachseiten');
+{
+  const src = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const T = readT(src);
+  const vercel = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
+  const sm = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
+  let fresh = true;
+  const pages = {};
+  for (const l of PAGE_LANGS) {
+    const file = join(ROOT, LANG_FILES[l]);
+    pages[l] = existsSync(file) ? readFileSync(file, 'utf8') : '';
+    try { if (generateLang(l, src) !== pages[l]) fresh = false; } catch (e) { fresh = false; console.log('     ' + e.message); }
+  }
+  if (!fresh) console.log('     veraltet: node build/i18n-pages.mjs ausführen');
+  const hreflang = (h) => [...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" \/>/g)].map((m) => m[1] + '=' + m[2]).join(' ');
+  const wantHreflang = PAGE_LANGS.map((l) => `${l}=https://hybote.ai${LANG_PATHS[l]}`).concat('x-default=https://hybote.ai/').join(' ');
+  // Relative Verweise brechen eine Ebene tiefer (/de/): href, src, poster nur absolut, als Anker oder mit Schema
+  const relative = (h) => [...h.matchAll(/\s(?:href|src|poster|data-end)="(?![/#]|https?:|mailto:|tel:|data:)([^"]*)"/g)].map((m) => m[1]);
+  const rel = PAGE_LANGS.flatMap((l) => relative(pages[l]).map((u) => `${l}:${u}`));
+  if (rel.length) console.log('     relative Verweise:', rel.slice(0, 5).join(', '));
+  const redirect = (src, l) => (vercel.redirects || []).some((r) => r.source === src && r.destination === `/${l}/` && r.statusCode === 301 &&
+    JSON.stringify(r.has) === JSON.stringify([{ type: 'query', key: 'lang', value: l }]));
+
+  report('index.html, de/index.html, ar/index.html', {
+    'Sprachseiten aktuell (entsprechen einer frischen Erzeugung)': fresh,
+    'Titel und Beschreibung (meta.*) in allen Sprachen': PAGE_LANGS.every((l) => T[l]['meta.title'] && T[l]['meta.desc']),
+    'je Seite <html lang dir>, eigener Canonical, alle hreflang in beide Richtungen': PAGE_LANGS.every((l) =>
+      pages[l].includes(`<html lang="${l}"${l === 'ar' ? ' dir="rtl"' : ''}>`) &&
+      pages[l].includes(`<link rel="canonical" href="https://hybote.ai${LANG_PATHS[l]}" />`) &&
+      hreflang(pages[l]) === wantHreflang && pages[l].includes(`<title>${T[l]['meta.title']}</title>`)),
+    'Sprachumschalter als Links, aktuelle Sprache markiert': PAGE_LANGS.every((l) =>
+      pages[l].includes(`<a id="btn-${l}" href="${LANG_PATHS[l]}" hreflang="${l}" lang="${l}" aria-current="true">`) &&
+      !/onclick="setLang/.test(pages[l])),
+    'keine relativen Verweise (brechen unter /de/ und /ar/)': rel.length === 0,
+    'alte ?lang=-Adressen leiten dauerhaft (301) auf /de/ und /ar/': ['/', '/index.html'].every((s) => redirect(s, 'de') && redirect(s, 'ar')),
+    'Sitemap: alle drei Sprachseiten, kein ?lang= mehr für die Startseite':
+      PAGE_LANGS.every((l) => sm.includes(`<loc>https://hybote.ai${LANG_PATHS[l]}</loc>`)) && !/hybote\.ai\/\?lang=/.test(sm),
+    'keine Rücklinks mehr auf /?lang= oder index.html?lang=':
+      ['agb.html', 'datenschutz.html', 'data-deletion.html', 'danke.html', 'api/connect/_handlers/demo-page.js'].every((f) =>
+        !/['"](\/|index\.html)\?lang=/.test(readFileSync(join(ROOT, f), 'utf8'))),
   });
 }
 

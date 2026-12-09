@@ -3,35 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HYBOTE | The Future Runs On Its Own</title>
-  <meta name="description" content="HYBOTE builds AI agents that answer every customer enquiry on WhatsApp, phone, email and Instagram, around the clock and to a five-star service standard. Plus automations, custom AI solutions and software. Book a free intro call." />
-  <!-- SEO -->
+  <!-- i18n:head: schreibt build/i18n-pages.mjs je Sprache aus T (meta.*), hier nicht von Hand ändern -->
+  <title>AI Agency for AI Agents, Automation and Software | HYBOTE</title>
+  <meta name="description" content="AI agents that answer every enquiry on WhatsApp, phone, email and Instagram like a five-star front desk. Plus automations, custom AI solutions and software." />
   <meta name="robots" content="index, follow" />
-  <meta name="keywords" content="AI agents, KI-Agenten, AI automation, KI-Automatisierung, AI agency, KI-Agentur, WhatsApp AI, process automation, custom AI, أتمتة الذكاء الاصطناعي" />
-  <!-- Open Graph -->
+  <meta name="theme-color" content="#070b16" />
+  <link rel="canonical" href="https://hybote.ai/" />
+  <link rel="alternate" hreflang="en" href="https://hybote.ai/" />
+  <link rel="alternate" hreflang="de" href="https://hybote.ai/de/" />
+  <link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/" />
+  <link rel="alternate" hreflang="x-default" href="https://hybote.ai/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HYBOTE" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="ar_AE" />
   <meta property="og:url" content="https://hybote.ai/" />
-  <meta property="og:title" content="HYBOTE | The Future Runs On Its Own" />
-  <meta property="og:description" content="AI agents that answer every customer enquiry on WhatsApp, phone, email and Instagram. Around the clock, to a five-star service standard." />
+  <meta property="og:title" content="AI Agency for AI Agents, Automation and Software | HYBOTE" />
+  <meta property="og:description" content="AI agents that answer every enquiry on WhatsApp, phone, email and Instagram like a five-star front desk. Plus automations, custom AI solutions and software." />
   <meta property="og:image" content="https://hybote.ai/og-image.png?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="HYBOTE | The Future Runs On Its Own" />
-  <meta name="twitter:description" content="AI agents that answer every customer enquiry on WhatsApp, phone, email and Instagram. Around the clock, to a five-star service standard." />
+  <meta name="twitter:title" content="AI Agency for AI Agents, Automation and Software | HYBOTE" />
+  <meta name="twitter:description" content="AI agents that answer every enquiry on WhatsApp, phone, email and Instagram like a five-star front desk. Plus automations, custom AI solutions and software." />
   <meta name="twitter:image" content="https://hybote.ai/og-image.png?v=2" />
-  <!-- Hreflang -->
-  <link rel="alternate" hreflang="en" href="https://hybote.ai/" />
-  <link rel="alternate" hreflang="de" href="https://hybote.ai/?lang=de" />
-  <link rel="alternate" hreflang="ar" href="https://hybote.ai/?lang=ar" />
-  <link rel="alternate" hreflang="x-default" href="https://hybote.ai/" />
-  <link rel="canonical" href="https://hybote.ai/" />
+  <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- /i18n:head -->
   <link rel="icon" href="/logo.png" />
   <link rel="preload" as="image" href="/media/site/hero-1920.webp?v=e5f93846" imagesrcset="/media/site/hero-1280.webp?v=3e8db984 1280w, /media/site/hero-1920.webp?v=e5f93846 1920w" imagesizes="100vw" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
   <link rel="preload" as="image" href="/media/site/hero-phone-1080.webp?v=bfcebc12" imagesrcset="/media/site/hero-phone-720.webp?v=d9aff28d 720w, /media/site/hero-phone-1080.webp?v=bfcebc12 1080w" imagesizes="100vw" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
-  <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link href="/fonts/fonts.css" rel="stylesheet" />
   <link rel="preconnect" href="https://assets.calendly.com" />
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
@@ -369,7 +371,11 @@
     .nav-links a:hover::after { transform: scaleX(1); }
     .nav-right { display: flex; align-items: center; gap: 10px; }
     .lang { display: flex; align-items: center; gap: 2px; }
-    .lang button {
+    .lang a {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       min-width: 44px;
       height: 44px;
       padding: 0 8px;
@@ -384,8 +390,8 @@
       cursor: pointer;
       transition: background-color 180ms ease, color 180ms ease;
     }
-    .lang button:hover { color: var(--fg); }
-    .lang button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.09); color: var(--fg); }
+    .lang a:hover { color: var(--fg); }
+    .lang a[aria-current] { background: rgba(255, 255, 255, 0.09); color: var(--fg); }
     .nav-toggle {
       display: none;
       height: 44px;
@@ -403,13 +409,13 @@
     @media (max-width: 400px) {
       .nav-inner { gap: 8px; padding-inline: 14px 4px; }
       .nav-right { gap: 4px; }
-      .lang button { min-width: 40px; padding: 0 6px; }
+      .lang a { min-width: 40px; padding: 0 6px; }
       .nav-toggle { padding: 0 12px; }
       .nav-logo img { height: 15px; }
     }
     @media (max-width: 339px) {
       .nav-inner { gap: 6px; padding-inline: 12px 4px; }
-      .lang button { min-width: 36px; padding: 0 4px; }
+      .lang a { min-width: 36px; padding: 0 4px; }
       .nav-toggle { padding: 0 10px; }
       .nav-logo img { height: 14px; }
     }
@@ -1718,9 +1724,9 @@
 
     <div class="nav-right">
       <div class="lang" role="group" aria-label="Language" data-i18n-aria="nav.lang">
-        <button type="button" id="btn-en" aria-pressed="true" onclick="setLang('en')">EN</button>
-        <button type="button" id="btn-de" aria-pressed="false" onclick="setLang('de')">DE</button>
-        <button type="button" id="btn-ar" aria-pressed="false" onclick="setLang('ar')">AR</button>
+        <a id="btn-en" href="/" hreflang="en" lang="en" aria-current="true">EN</a>
+        <a id="btn-de" href="/de/" hreflang="de" lang="de">DE</a>
+        <a id="btn-ar" href="/ar/" hreflang="ar" lang="ar">AR</a>
       </div>
       <a href="#kontakt" class="btn btn--primary btn--small nav-cta" data-i18n="hero.cta1">Free intro call</a>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" data-i18n="nav.menu">Menu</button>
@@ -2022,8 +2028,8 @@
             <div class="phone-top">
               <span class="phone-avatar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-home"/></svg></span>
               <div>
-                <div class="phone-name" id="demo-firm">Your brokerage</div>
-                <div class="phone-status" id="demo-online">online</div>
+                <div class="phone-name" id="demo-firm" data-i18n="demo.firm">Your brokerage</div>
+                <div class="phone-status" id="demo-online" data-i18n="demo.online">online</div>
               </div>
             </div>
             <!-- Ohne JavaScript bleibt dieses Transkript stehen; das Skript spielt es interaktiv ab. -->
@@ -2108,7 +2114,7 @@
   "@context": "https://schema.org",
   "@type": "VideoObject",
   "name": "HYBOTE in 77 seconds",
-  "description": "Who answers at 2 AM? How HYBOTE answers every call and every message instantly, 24/7, on every channel, so nobody on your team has to be awake for it.",
+  "description": "What happens when a customer calls or writes at 2 AM, and why nobody on your team has to be awake for it.",
   "thumbnailUrl": "https://hybote.ai/media/hybote-explainer-poster.jpg",
   "contentUrl": "https://hybote.ai/media/hybote-explainer-en.mp4",
   "uploadDate": "2026-10-16T18:00:00+02:00",
@@ -2571,7 +2577,7 @@
 
             <div class="consent">
               <input type="checkbox" id="ds" name="consent" value="Agreed" required />
-              <label for="ds" data-i18n="form.consent">I agree to the processing of my data in accordance with the <a href="datenschutz.html?lang=en" style="color:var(--fg);text-decoration:underline;">Privacy Policy</a>.</label>
+              <label for="ds" data-i18n="form.consent">I agree to the processing of my data in accordance with the <a href="/datenschutz.html?lang=en" style="color:var(--fg);text-decoration:underline;">Privacy Policy</a>.</label>
             </div>
 
             <button type="submit" class="btn btn--primary">
@@ -2598,7 +2604,7 @@
     const lang = ['en', 'de', 'ar'].includes(document.documentElement.lang)
       ? document.documentElement.lang
       : 'en';
-    const page = window.location.pathname.replace(/^\/+|\/+$/g, '') || 'home';
+    const page = window.location.pathname.replace(/^\/+|\/+$/g, '').replace(/^(de|ar)(\/|$)/, '').replace(/^index\.html$/, '') || 'home';
     return {
       lang,
       content: page.replace(/\//g, '_') + '_' + lang
@@ -2719,7 +2725,7 @@
       if (!res.ok) throw new Error('submit failed');
       const data = await res.json();
       if (data.success) {
-        window.location.href = 'danke.html?lang=' + currentLang;
+        window.location.href = '/danke.html?lang=' + currentLang;
       } else {
         throw new Error('submit failed');
       }
@@ -2790,6 +2796,8 @@ const T = {
     "nav.demo": "Live example",
     "nav.about": "About",
     "nav.faq": "FAQ",
+    "meta.title": "AI Agency for AI Agents, Automation and Software | HYBOTE",
+    "meta.desc": "AI agents that answer every enquiry on WhatsApp, phone, email and Instagram like a five-star front desk. Plus automations, custom AI solutions and software.",
     "nav.lang": "Language",
     "nav.menu": "Menu",
     "wa.tooltip": "Chat on WhatsApp",
@@ -2920,7 +2928,7 @@ const T = {
     "form.choose": "Please select",
     "form.leadopt4": "More than 100",
     "form.msg": "Message (optional)",
-    "form.consent": "I agree to the processing of my data in accordance with the <a href=\"datenschutz.html?lang=en\" style=\"color:var(--fg);text-decoration:underline;\">Privacy Policy</a>.",
+    "form.consent": "I agree to the processing of my data in accordance with the <a href=\"/datenschutz.html?lang=en\" style=\"color:var(--fg);text-decoration:underline;\">Privacy Policy</a>.",
     "form.submit": "Request a call",
     "form.ph.first": "John",
     "form.ph.last": "Smith",
@@ -3071,6 +3079,8 @@ const T = {
     "nav.demo": "Live-Beispiel",
     "nav.about": "Über uns",
     "nav.faq": "FAQ",
+    "meta.title": "KI-Agentur für KI-Agenten, Automationen und Software | HYBOTE",
+    "meta.desc": "KI-Agenten, die jede Anfrage auf WhatsApp, am Telefon, per E-Mail und auf Instagram beantworten wie ein Fünf-Sterne-Empfang. Dazu Automationen, KI-Lösungen und Software.",
     "nav.lang": "Sprache",
     "nav.menu": "Menü",
     "wa.tooltip": "Auf WhatsApp schreiben",
@@ -3201,7 +3211,7 @@ const T = {
     "form.choose": "Bitte wählen",
     "form.leadopt4": "Mehr als 100",
     "form.msg": "Nachricht (optional)",
-    "form.consent": "Ich stimme der Verarbeitung meiner Daten gemäß <a id=\"consent-link-de\" href=\"datenschutz.html?lang=de\" style=\"color:var(--fg);text-decoration:underline;\">Datenschutzerklärung</a> zu.",
+    "form.consent": "Ich stimme der Verarbeitung meiner Daten gemäß <a id=\"consent-link-de\" href=\"/datenschutz.html?lang=de\" style=\"color:var(--fg);text-decoration:underline;\">Datenschutzerklärung</a> zu.",
     "form.submit": "Gespräch anfragen",
     "form.ph.first": "Max",
     "form.ph.last": "Mustermann",
@@ -3352,6 +3362,8 @@ const T = {
     "nav.demo": "مثال حي",
     "nav.about": "من نحن",
     "nav.faq": "الأسئلة الشائعة",
+    "meta.title": "وكالة ذكاء اصطناعي: وكلاء أذكياء وأتمتة وبرمجيات | HYBOTE",
+    "meta.desc": "وكلاء ذكاء اصطناعي يردّون على كل استفسار عبر واتساب والهاتف والبريد الإلكتروني وإنستغرام كاستقبال فندق خمس نجوم. ومعهم الأتمتة وحلول الذكاء الاصطناعي والبرمجيات.",
     "nav.lang": "اللغة",
     "nav.menu": "القائمة",
     "wa.tooltip": "تواصل عبر واتساب",
@@ -3482,7 +3494,7 @@ const T = {
     "form.choose": "الرجاء الاختيار",
     "form.leadopt4": "أكثر من 100",
     "form.msg": "رسالة (اختيارية)",
-    "form.consent": "أوافق على معالجة بياناتي وفقاً لـ<a href=\"datenschutz.html?lang=ar\" style=\"color:var(--fg);text-decoration:underline;\">سياسة الخصوصية</a>.",
+    "form.consent": "أوافق على معالجة بياناتي وفقاً لـ<a href=\"/datenschutz.html?lang=ar\" style=\"color:var(--fg);text-decoration:underline;\">سياسة الخصوصية</a>.",
     "form.submit": "اطلب مكالمة",
     "form.ph.first": "محمد",
     "form.ph.last": "الأحمد",
@@ -3630,8 +3642,10 @@ const T = {
   },
 };
 
-let currentLang = 'en';
+// Sprache kommt aus der Seite: / ist Englisch, /de/ und /ar/ erzeugt build/i18n-pages.mjs
 const LANGS = ['en', 'de', 'ar'];
+const LANG_PATHS = { en: '/', de: '/de/', ar: '/ar/' };
+let currentLang = LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
 
 // Texte eines Teilbaums in die Sprache setzen. Eigene Funktion, weil Cookie-Hinweis und
 // Floating Buttons erst nach diesem Skript im Dokument stehen und sich selbst nachziehen.
@@ -3667,17 +3681,6 @@ function setLang(lang) {
   html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
 
   i18nApply(document, lang);
-
-  document.title = 'HYBOTE | The Future Runs On Its Own';
-  LANGS.forEach(l => {
-    const b = document.getElementById('btn-' + l);
-    if (b) b.setAttribute('aria-pressed', String(l === lang));
-  });
-
-  // Sprache in der Adresse halten, damit ein Neuladen sie nicht verliert
-  const url = new URL(window.location.href);
-  if (lang === 'en') url.searchParams.delete('lang'); else url.searchParams.set('lang', lang);
-  history.replaceState(null, '', url.pathname + url.search + url.hash);
 
   document.dispatchEvent(new CustomEvent('hybote:lang', { detail: lang }));
 }
@@ -4205,10 +4208,23 @@ function setLang(lang) {
   }
 })();
 
-// Sprache: ?lang= gewinnt, sonst immer Englisch (Browsersprache wird bewusst ignoriert)
+// Sprache: die Seite bestimmt sie (/, /de/, /ar/). ?lang= aus alten Links führt auf die passende Seite
+// (auf Vercel leitet schon vercel.json um, der Parameter kommt aber mit) und verschwindet aus der Adresse.
+// Die Browsersprache wird bewusst ignoriert.
 (function () {
-  const lang = new URLSearchParams(window.location.search).get('lang');
-  setLang(LANGS.includes(lang) ? lang : 'en');
+  const url = new URL(window.location.href);
+  const q = url.searchParams.get('lang');
+  url.searchParams.delete('lang');
+  if (LANGS.includes(q) && q !== currentLang) {
+    window.location.replace(LANG_PATHS[q] + url.search + url.hash);
+    return;
+  }
+  if (q !== null) history.replaceState(null, '', url.pathname + url.search + url.hash);
+  setLang(currentLang);
+  // Beim Sprachwechsel an derselben Stelle der Seite bleiben
+  document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', () => {
+    if (location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+  }));
 })();
 </script>
 
