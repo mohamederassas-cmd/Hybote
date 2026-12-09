@@ -194,9 +194,31 @@
         linear-gradient(var(--glass-strong), var(--glass-strong)) padding-box,
         linear-gradient(180deg, var(--glass-hi), var(--glass-edge) 38%, rgba(255, 255, 255, 0.04)) border-box; /* taste-skill-ignore: Glaskante */
     }
+    /* Lichtkante: ein weicher Lichtpunkt folgt dem Zeiger über die Glaskante (nur Maus, nicht bei reduzierter Bewegung; 09.12.2026) */
+    .spot::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      padding: 1.5px;
+      border-radius: inherit;
+      background: radial-gradient(200px circle at var(--mx, -999px) var(--my, -999px), #fff, rgba(56, 189, 248, 0.55) 38%, transparent 70%); /* taste-skill-ignore: Lichtkante */
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      opacity: 0;
+      transition: opacity 400ms var(--ease);
+      pointer-events: none;
+    }
+    .spot:hover::after { opacity: 1; }
+    @media (hover: none), (prefers-reduced-motion: reduce) { .spot::after { display: none; } }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       .glass, .glass--strong { background: linear-gradient(var(--s1), var(--s1)) padding-box, linear-gradient(var(--s3), var(--s3)) border-box; }
     }
+
+    /* Weiche Übergänge zwischen Sprachen und Unterseiten (Browser ohne Unterstützung laden wie bisher; 09.12.2026) */
+    @view-transition { navigation: auto; }
+    .nav-inner { view-transition-name: site-nav; }
+    @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
     /* ── Typografie ────────────────────────────────────────────── */
     .eyebrow {
@@ -565,6 +587,8 @@
     .feed-st { display: inline-flex; align-items: center; gap: 5px; margin-inline-start: auto; font-weight: 400; color: var(--accent-lt); white-space: nowrap; }
     .feed-st svg { width: 13px; height: 13px; }
     .feed-q { font-size: 0.875rem; line-height: 1.45; color: var(--a1); }
+    .feed-lang { display: inline-flex; align-items: center; gap: 7px; align-self: flex-end; font-size: 0.8125rem; color: var(--a3); }
+    .feed-lang::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
     .feed-q b { font-weight: 500; color: var(--fg); margin-inline-end: 2px; }
     .feed-a { align-self: flex-end; max-width: 92%; padding: 9px 13px; border-radius: 14px; border-start-end-radius: 4px; background: #0e3a56; border: 1px solid rgba(125, 211, 252, 0.28); font-size: 0.875rem; line-height: 1.45; color: var(--fg); }
     .feed-ring { position: relative; display: grid; place-items: center; width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; background: var(--accent); color: var(--bg); }
@@ -1807,16 +1831,16 @@
          steht der Endzustand. Bewusst andere Branchen als im Nachtprotokoll (Immobilien). -->
     <div class="hero-feed">
       <p class="feed-label" data-i18n="hero.feed">أمثلة من هذه الليلة</p>
-      <article class="feed-card glass" data-live="1">
+      <article class="feed-card glass spot" data-live="1">
         <p class="feed-head"><svg class="feed-ico feed-ico--wa" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="svc.ch.wa">واتساب</span><time dir="ltr">23:47</time><span class="feed-st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.st6">تم الرد خلال 6 ثوانٍ</span></span></p>
         <p class="feed-q"><b data-i18n="hero.wa.who">كريم رحمن</b> <span data-i18n="hero.wa.q">هل يمكننا معاينة الشقة في الطابق الثاني عشر في عطلة نهاية الأسبوع؟</span></p>
         <p class="feed-a" data-i18n="hero.wa.a">مساء الخير يا سيد رحمن. بكل سرور. هل يناسبك يوم الجمعة الساعة 16:00 أو السبت الساعة 10:30 للمعاينة؟</p>
       </article>
-      <article class="feed-card feed-card--call glass" data-live="2">
+      <article class="feed-card feed-card--call glass spot" data-live="2">
         <p class="feed-head"><span class="feed-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone"/></svg></span><span data-i18n="hero.call.h">مكالمة واردة</span><time dir="ltr">23:58</time><span class="feed-st feed-st--call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.call.st">من الرنة الأولى</span></span></p>
         <p class="feed-say" data-i18n="hero.call.say">«مساء الخير، معك عيادة الأسنان. كيف يمكنني مساعدتك؟»</p>
       </article>
-      <article class="feed-card glass" data-live="3">
+      <article class="feed-card glass spot" data-live="3">
         <p class="feed-head"><svg class="feed-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig-color"/></svg><span data-i18n="svc.ch.ig">إنستغرام</span><time dir="ltr">02:14</time><span class="feed-st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.st9">تم الرد خلال 9 ثوانٍ</span></span></p>
         <p class="feed-q"><b dir="ltr">lina.k</b> <span data-i18n="hero.ig.q">هل لديكم موعد متاح يوم الخميس؟</span></p>
         <p class="feed-a" data-i18n="hero.ig.a">مساء الخير يا لينا. يوم الخميس متاح الساعة 9:30 أو 16:00. هل أحجز لك موعدًا؟</p>
@@ -1831,7 +1855,7 @@
 ══════════════════════════════════════════════════════════ -->
 <section id="benchmark" data-theme="night" class="band" tabindex="-1" aria-labelledby="band-title">
   <div class="wrap">
-   <div class="band-grid glass">
+   <div class="band-grid glass spot">
     <p class="band-num reveal" dir="ltr"><span data-count="63">63</span><small>%</small></p>
     <div class="band-copy">
       <p class="eyebrow reveal" data-i18n="band.eyebrow">دراسة</p>
@@ -1861,7 +1885,7 @@
     </div>
 
     <ol class="log">
-      <li class="log-row glass reveal">
+      <li class="log-row glass spot reveal">
         <time class="log-time">23:47<small>:12</small></time>
         <div class="log-copy">
           <p class="log-label" data-i18n="night.1.l">وصول الاستفسار</p>
@@ -1874,7 +1898,7 @@
         </div>
       </li>
 
-      <li class="log-row glass reveal">
+      <li class="log-row glass spot reveal">
         <time class="log-time">23:47<small>:18</small></time>
         <div class="log-copy">
           <p class="log-label" data-i18n="night.2.l">تم الرد</p>
@@ -1897,7 +1921,7 @@
         </div>
       </li>
 
-      <li class="log-row glass reveal">
+      <li class="log-row glass spot reveal">
         <time class="log-time">23:49<small>:02</small></time>
         <div class="log-copy">
           <p class="log-label" data-i18n="night.3.l">تم الحجز</p>
@@ -1915,7 +1939,7 @@
         </div>
       </li>
 
-      <li class="log-row glass reveal">
+      <li class="log-row glass spot reveal">
         <time class="log-time">23:58<small>:40</small></time>
         <div class="log-copy">
           <p class="log-label" data-i18n="night.4.l">كل القنوات</p>
@@ -1937,7 +1961,7 @@
         </div>
       </li>
 
-      <li class="log-row glass reveal">
+      <li class="log-row glass spot reveal">
         <time class="log-time">02:14<small>:33</small></time>
         <div class="log-copy">
           <p class="log-label" data-i18n="night.5.l">لغات</p>
@@ -3116,6 +3140,7 @@ const T = {
     "hero.call.say": "“Good evening, you have reached the dental practice. How may I help you?”",
     "hero.ig.q": "Do you have an appointment on Thursday?",
     "hero.ig.a": "Good evening, Lina. Thursday at 9:30 or 16:00 are free. Shall I book one for you?",
+    "hero.ig.yours": "In your language",
     "hadi.pop.h": "Message Hadi on WhatsApp",
     "hadi.pop.p": "Scan the code with your phone, or open WhatsApp on this computer.",
     "hadi.pop.wa": "Open WhatsApp",
@@ -3424,6 +3449,7 @@ const T = {
     "hero.call.say": "„Guten Abend, Sie sind mit der Zahnarztpraxis verbunden. Wie kann ich Ihnen helfen?“",
     "hero.ig.q": "Haben Sie am Donnerstag einen Termin frei?",
     "hero.ig.a": "Guten Abend, Lina. Donnerstag um 9:30 oder 16:00 Uhr ist frei. Soll ich Ihnen einen Termin eintragen?",
+    "hero.ig.yours": "In Ihrer Sprache",
     "hadi.pop.h": "Hadi auf WhatsApp schreiben",
     "hadi.pop.p": "Scannen Sie den Code mit dem Handy oder öffnen Sie WhatsApp auf diesem Computer.",
     "hadi.pop.wa": "WhatsApp öffnen",
@@ -3732,6 +3758,7 @@ const T = {
     "hero.call.say": "«مساء الخير، معك عيادة الأسنان. كيف يمكنني مساعدتك؟»",
     "hero.ig.q": "هل لديكم موعد متاح يوم الخميس؟",
     "hero.ig.a": "مساء الخير يا لينا. يوم الخميس متاح الساعة 9:30 أو 16:00. هل أحجز لك موعدًا؟",
+    "hero.ig.yours": "بلغتك",
     "hadi.pop.h": "راسل هادي على واتساب",
     "hadi.pop.p": "امسح الرمز بهاتفك أو افتح واتساب على هذا الجهاز.",
     "hadi.pop.wa": "افتح واتساب",
@@ -4088,6 +4115,43 @@ function setLang(lang) {
       if (e.isIntersecting && step) timer = setInterval(() => step(++k), STEP);
     }, { threshold: 0.35 }).observe(card);
   });
+})();
+
+/* ── Begrüßung in Besuchersprache (09.12.2026): Spricht der Browser zuerst eine andere Sprache als die Seite,
+      zeigt die Instagram-Karte im Hero Frage und Antwort in dieser Sprache. Nichts verlässt den Browser;
+      mit ?dev=1 und ohne Skript bleibt die Karte in der Seitensprache. verify.mjs prüft GREET auf die Tonregeln. ── */
+const GREET = {
+  fr: { q: 'Avez-vous un rendez-vous libre jeudi ?', a: 'Bonsoir Lina. Jeudi à 9 h 30 ou à 16 h, c’est libre. Voulez-vous que je réserve l’un des deux ?' },
+  es: { q: '¿Tienen una cita libre el jueves?', a: 'Buenas noches, Lina. El jueves a las 9:30 o a las 16:00 está libre. ¿Le reservo una cita?' },
+  it: { q: 'Avete un appuntamento libero giovedì?', a: 'Buonasera Lina. Giovedì alle 9:30 o alle 16:00 è libero. Vuole che le prenoti un appuntamento?' },
+  pt: { q: 'Vocês têm horário livre na quinta-feira?', a: 'Boa noite, Lina. Na quinta-feira às 9h30 ou às 16h00 está livre. Posso agendar um horário para você?' },
+  nl: { q: 'Heeft u donderdag nog een afspraak vrij?', a: 'Goedenavond Lina. Donderdag om 9:30 of 16:00 uur is vrij. Zal ik een afspraak voor u inplannen?' },
+  tr: { q: 'Perşembe günü boş randevunuz var mı?', a: 'İyi akşamlar Lina. Perşembe 9:30 veya 16:00 boş. Sizin için randevu ayarlayayım mı?' },
+  ru: { q: 'У вас есть свободное время в четверг?', a: 'Добрый вечер, Лина. В четверг свободно в 9:30 или в 16:00. Записать вас?' },
+  hi: { q: 'क्या गुरुवार को कोई अपॉइंटमेंट खाली है?', a: 'शुभ संध्या, लीना। गुरुवार को 9:30 या 16:00 बजे का समय खाली है। क्या मैं आपके लिए अपॉइंटमेंट बुक कर दूँ?' },
+  ur: { q: 'کیا جمعرات کو کوئی وقت خالی ہے؟', a: 'شام بخیر، لینا۔ جمعرات کو 9:30 یا 16:00 بجے وقت خالی ہے۔ کیا میں آپ کے لیے وقت بُک کر دوں؟', rtl: true },
+};
+(function () {
+  const html = document.documentElement;
+  if (html.classList.contains('still')) return;
+  const page = html.lang;
+  const first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().split('-')[0];
+  if (!first || first === page) return;
+  const g = GREET[first] || (T[first] && { q: T[first]['hero.ig.q'], a: T[first]['hero.ig.a'], rtl: first === 'ar' });
+  const card = document.querySelector('.feed-card[data-live="3"]');
+  if (!g || !card) return;
+  const q = card.querySelector('[data-i18n="hero.ig.q"]');
+  const a = card.querySelector('.feed-a');
+  [q, a].forEach((el, i) => {
+    el.removeAttribute('data-i18n');
+    el.textContent = i ? g.a : g.q;
+    el.lang = first;
+    el.dir = g.rtl ? 'rtl' : 'ltr';
+  });
+  const tag = document.createElement('p');
+  tag.className = 'feed-lang';
+  tag.textContent = (T[page] || T.en)['hero.ig.yours'];
+  card.append(tag);
 })();
 
 /* ── Glaskarten: Lichtkante folgt dem Zeiger (nur mit Maus) ── */

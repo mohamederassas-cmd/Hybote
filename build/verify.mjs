@@ -220,6 +220,8 @@ for (const [name, path] of BOOKING_PAGES) {
     'keine verbotenen Meta-Formulierungen':
       hits(/meta[- ]partner|official partner|offizieller partner|meta verified|powered by meta/i).length === 0,
     'alter Slogan "Hospitality Meets AI" nirgends': !/Hospitality Meets AI/i.test(h),
+    'Begrüßung in Besuchersprache (GREET) ohne Gedankenstriche und Ausrufezeichen': !h.includes('const GREET = {') ||
+      ((g) => g.length > 0 && !/[—–!¡]/.test(g))(h.slice(h.indexOf('const GREET = {'), h.indexOf('\n};', h.indexOf('const GREET = {')))),
     // Kein Gold als CSS-Farbe (seit CI v3). Die Geschmacksregeln zu Schatten und Blur hat der Owner am
     // 25.10.2026 mit dem Scroll-Film aufgehoben.
     'kein Gold mehr (CI v3)': !/c9a053|e8c47a|fff6e2/i.test(h),

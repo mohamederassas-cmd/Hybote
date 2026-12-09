@@ -466,6 +466,7 @@ const CSS = `/* Leistungs-, Projekt- und Insights-Seiten. Erzeugt von build/page
 }
 html[lang="ar"] { --serif: 'Cairo', sans-serif; --sans: 'Cairo', sans-serif; }
 @view-transition { navigation: auto; }
+.nav-inner { view-transition-name: site-nav; }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); overflow-x: clip; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
