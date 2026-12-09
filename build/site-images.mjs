@@ -38,13 +38,17 @@ export const IMAGES = [
   { name: 'hero-phone', src: 'hero-night-v2.png', crop: [880, 0, 1000, 1536], widths: [720, 1080], q: 78, max: 200 },
   { name: 'dawn', src: 'dawn.png', crop: [0, 0, 1880, 1536], widths: [1280, 1920], q: 80, max: 260 },
   { name: 'dawn-phone', src: 'dawn.png', crop: [880, 0, 1000, 1536], widths: [720, 1080], q: 78, max: 180 },
-  // Tageslicht: vier Einsatzbilder (3:4). Das goldene Namensschild ist in den -v2-Quellen wegretuschiert
-  // (assets-src/site/retouch-plates.py: Polygon ums Schild ohne Revers, Füllung nur aus hellem Stoff, feines Korn).
-  // Das Porträt day-portrait.png (Karte „Try it yourself“) wird seit 16.11.2026 nicht mehr verwendet.
-  { name: 'scene-dealer', src: 'day-dealer-v2.png', crop: [0, 420, 1536, 2048], widths: [480, 720, 1080], q: 78, max: 170 },
-  { name: 'scene-clinic', src: 'day-clinic-v2.png', crop: [0, 360, 1536, 2048], widths: [480, 720, 1080], q: 78, max: 170 },
-  { name: 'scene-apartment', src: 'day-apartment-v2.png', crop: [0, 300, 1536, 2048], widths: [480, 720, 1080], q: 78, max: 170 },
-  { name: 'scene-office', src: 'day-office-v2.png', crop: [0, 420, 1536, 2048], widths: [480, 720, 1080], q: 78, max: 170 },
+  // Tageslicht: vier Einsatzbilder (3:4). Seit 09.12.2026 die -v3-Quellen, neu erzeugt ohne Namensschild und mit Hadi
+  // im Halbprofil, einer Person im Bild zugewandt statt der Kamera (Higgsfield gpt_image_2_6, high, 2K, Referenz
+  // Concierge_Tageslicht_2026-10-27/7_Portraet.png; Prompts und Entwürfe in assets-src/hadi-entwuerfe-2026-12-09/).
+  // Die alten -v2-Quellen mit wegretuschiertem Schild (retouch-plates.py) werden nicht mehr verwendet.
+  { name: 'scene-dealer', src: 'day-dealer-v3.png', crop: [0, 5, 1744, 2325], widths: [480, 720, 1080], q: 78, max: 170 },
+  { name: 'scene-clinic', src: 'day-clinic-v3.png', crop: [0, 5, 1744, 2325], widths: [480, 720, 1080], q: 78, max: 170 },
+  { name: 'scene-apartment', src: 'day-apartment-v3.png', crop: [0, 5, 1744, 2325], widths: [480, 720, 1080], q: 78, max: 170 },
+  { name: 'scene-office', src: 'day-office-v3.png', crop: [0, 5, 1744, 2325], widths: [480, 720, 1080], q: 78, max: 170 },
+  // Hintergrund der Danke-Seite (media/danke-dawn.webp 1920×1072, -phone 900×1200) baut dieses Skript nicht, weil die
+  // Dateien fest benannt und nicht an ?v= gekoppelt sind. Quelle seit 09.12.2026 danke-dawn-v2.png (Hadi im Profil zum
+  // Fenster, ohne Schild): cwebp -q 80 -crop 0 10 2688 1501 -resize 1920 1072, Handy -crop 1500 0 1140 1520 -resize 900 0.
   // Die kleinen Hadi-Clips (media/site/hadi-morning.mp4, hadi-call.mp4 samt -start/-end.webp) baut dieses Skript nicht:
   // assets-src/film/site-clip-morning.py (Clip bell, Bilder 56–121) und site-clip-call.py (Clip turn, Bilder 30–121),
   // beide auf Basis von assets-src/film/site_clip.py (seit 17.11.2026): Bilder aus raw-4k/*.mp4 entpacken
