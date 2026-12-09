@@ -1169,6 +1169,11 @@
     .svc-name { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 2.6vw, 2.5rem); line-height: 1.04; letter-spacing: -0.01em; }
     html[lang="ar"] .svc-name { line-height: 1.35; }
     .svc-text { color: var(--ink-2); max-width: 52ch; }
+    .svc-more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; color: var(--accent-text); font-size: 0.9375rem; font-weight: 500; text-decoration: none; }
+    .svc-more:hover span { text-decoration: underline; text-underline-offset: 4px; }
+    .svc-more .go { transition: transform 200ms var(--ease); }
+    .svc-more:hover .go { transform: translateX(3px); }
+    html[dir="rtl"] .svc-more .go { transform: scaleX(-1); }
     /* Drei Spalten: Oberfläche, Titel, Text und Beleg je auf einer Linie (Owner 17.11.2026) */
     @supports (grid-template-rows: subgrid) {
       @media (min-width: 1024px) {
@@ -1598,7 +1603,7 @@
     /* Kompakt (Owner 16.11.2026: „viel zu hoch“). Unten nur Platz für den Cookie-Hinweis; die Floating Buttons sind
        über dem Footer ohnehin aus (html.fabs-off). */
     .footer { position: relative; padding-block: clamp(48px, 5vw, 72px) calc(28px + var(--cookie-h, 0px)); background: var(--bg); color: var(--fg); }
-    .footer-grid { display: grid; grid-template-columns: minmax(0, 5fr) repeat(2, minmax(0, 2fr)); gap: clamp(28px, 5vw, 72px); }
+    .footer-grid { display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2fr)); gap: clamp(28px, 5vw, 72px); }
     .footer-logo { height: 20px; width: auto; margin-bottom: 20px; }
     .footer-slogan { font-family: var(--serif); font-weight: 300; font-size: 1.75rem; line-height: 1.15; margin-bottom: 10px; }
     .footer-tagline { color: var(--a1); font-size: 0.9375rem; max-width: 42ch; }
@@ -2145,6 +2150,7 @@
       <div class="svc-body">
         <h3 class="svc-name" data-i18n="svc.agents.title">وكلاء الذكاء الاصطناعي</h3>
         <p class="svc-text" data-i18n="svc.agents.body">ردّك الأول على كل قناة. يجيبون خلال ثوانٍ، ويؤهّلون الاستفسارات، ويحجزون المواعيد، ويحيلون إلى فريقك متى احتاج الأمر إلى إنسان.</p>
+          <a class="svc-more" href="/ar/ai-agents/" data-page="ai-agents"><span data-i18n="svc.agents.more">المزيد عن وكلاء الذكاء الاصطناعي</span><svg class="go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <div class="acts">
           <p class="acts-head" data-i18n="svc.agents.act">أكثر من مجرد روبوت محادثة: وكلاؤنا ينفّذون.</p>
           <ul class="acts-list">
@@ -2204,6 +2210,7 @@
         <div class="svc-body">
           <h3 class="svc-name" data-i18n="svc.auto.title">الأتمتة</h3>
           <p class="svc-text" data-i18n="svc.auto.body">عمليات تسير من تلقاء نفسها: من الاستفسار إلى نظام إدارة العملاء، ثم العرض والمتابعة. مبنية على n8n ومتصلة بالأدوات التي تستخدمها بالفعل.</p>
+          <a class="svc-more" href="/ar/ai-automation/" data-page="ai-automation"><span data-i18n="svc.auto.more">المزيد عن الأتمتة</span><svg class="go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
 
@@ -2221,6 +2228,7 @@
         <div class="svc-body">
           <h3 class="svc-name" data-i18n="svc.ai.title">حلول ذكاء اصطناعي مخصّصة</h3>
           <p class="svc-text" data-i18n="svc.ai.body">حين لا تكفي الأدوات الجاهزة: ذكاء اصطناعي مبني حول بياناتك وعملياتك الخاصة، من تدقيق المستندات إلى مساعدين داخليين لفريقك.</p>
+          <a class="svc-more" href="/ar/custom-ai-solutions/" data-page="custom-ai-solutions"><span data-i18n="svc.ai.more">المزيد عن حلول الذكاء الاصطناعي المخصّصة</span><svg class="go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
 
@@ -2240,6 +2248,7 @@
         <div class="svc-body">
           <h3 class="svc-name" data-i18n="svc.dev.title">تطوير البرمجيات</h3>
           <p class="svc-text" data-i18n="svc.dev.body">مواقع إلكترونية وتطبيقات ويب وبوابات، حين تحتاج عملياتك إلى أكثر من وكيل.</p>
+          <a class="svc-more" href="/ar/software-development/" data-page="software-development"><span data-i18n="svc.dev.more">المزيد عن تطوير البرمجيات</span><svg class="go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <p class="proof"><span data-i18n="svc.dev.lead">نُفّذ لعملائنا</span>: <span data-i18n="svc.dev.p1"><strong>Bucan Automobile</strong>: موقع إلكتروني مع إدارة المركبات</span>, <span data-i18n="svc.dev.p2"><strong>Finanztime</strong>: موقع إلكتروني مع قائمة تحقق للمستندات</span></p>
         </div>
       </article>
@@ -2334,7 +2343,7 @@
         </blockquote>
         <div class="voice-foot">
           <figcaption class="voice-by"><img class="voice-logo" src="/media/kunden/tim.webp" width="153" height="120" alt="" loading="lazy" decoding="async" /><span class="voice-firm"><b>Tim Sprachendienste</b><span data-i18n="kunden.1.who">مقدم خدمات لغوية</span><a class="voice-site" href="https://timsys.de" target="_blank" rel="noopener">timsys.de<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></span><span class="proof-chip" data-i18n="kunden.1.meta">وكيل صوتي · سبتمبر 2026</span></figcaption>
-          <div class="voice-links"><a class="voice-site" href="https://www.trustpilot.com/review/hybote.ai" target="_blank" rel="noopener" data-i18n="kunden.tp">اقرأ على Trustpilot</a><p class="voice-tr" data-i18n="kunden.tr">مترجم من الألمانية</p></div>
+          <div class="voice-links"><a class="voice-site" href="/ar/work/tim-sprachendienste/" data-page="work/tim-sprachendienste" data-i18n="kunden.proj">تفاصيل المشروع</a><a class="voice-site" href="https://www.trustpilot.com/review/hybote.ai" target="_blank" rel="noopener" data-i18n="kunden.tp">اقرأ على Trustpilot</a><p class="voice-tr" data-i18n="kunden.tr">مترجم من الألمانية</p></div>
         </div>
       </figure>
       <figure class="voice card reveal">
@@ -2345,7 +2354,7 @@
         </blockquote>
         <div class="voice-foot">
           <figcaption class="voice-by"><img class="voice-logo" src="/media/kunden/finanztime.webp" width="188" height="120" alt="" loading="lazy" decoding="async" /><span class="voice-firm"><b>Finanztime</b><span data-i18n="kunden.2.who">تمويل عقاري</span><a class="voice-site" href="https://www.finanztime.com" target="_blank" rel="noopener">finanztime.com<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></span><span class="proof-chip" data-i18n="kunden.2.meta">موقع إلكتروني واستشارات ذكاء اصطناعي · أغسطس 2026</span></figcaption>
-          <div class="voice-links"><a class="voice-site" href="https://www.trustpilot.com/review/hybote.ai" target="_blank" rel="noopener" data-i18n="kunden.tp">اقرأ على Trustpilot</a><p class="voice-tr" data-i18n="kunden.tr">مترجم من الألمانية</p></div>
+          <div class="voice-links"><a class="voice-site" href="/ar/work/finanztime/" data-page="work/finanztime" data-i18n="kunden.proj">تفاصيل المشروع</a><a class="voice-site" href="https://www.trustpilot.com/review/hybote.ai" target="_blank" rel="noopener" data-i18n="kunden.tp">اقرأ على Trustpilot</a><p class="voice-tr" data-i18n="kunden.tr">مترجم من الألمانية</p></div>
         </div>
       </figure>
       <figure class="voice card reveal">
@@ -2356,7 +2365,7 @@
         </blockquote>
         <div class="voice-foot">
           <figcaption class="voice-by"><img class="voice-logo" src="/media/kunden/bucan.webp" width="183" height="120" alt="" loading="lazy" decoding="async" /><span class="voice-firm"><b>Bucan Automobile</b><span data-i18n="kunden.3.who">تجارة السيارات المستعملة</span><a class="voice-site" href="https://www.bucan-automobile.de" target="_blank" rel="noopener">bucan-automobile.de<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></span><span class="proof-chip" data-i18n="kunden.3.meta">حل ذكاء اصطناعي وموقع إلكتروني · سبتمبر 2026</span></figcaption>
-          <div class="voice-links"><a class="voice-site" href="https://www.trustpilot.com/review/hybote.ai" target="_blank" rel="noopener" data-i18n="kunden.tp">اقرأ على Trustpilot</a><p class="voice-tr" data-i18n="kunden.tr">مترجم من الألمانية</p></div>
+          <div class="voice-links"><a class="voice-site" href="/ar/work/bucan-automobile/" data-page="work/bucan-automobile" data-i18n="kunden.proj">تفاصيل المشروع</a><a class="voice-site" href="https://www.trustpilot.com/review/hybote.ai" target="_blank" rel="noopener" data-i18n="kunden.tp">اقرأ على Trustpilot</a><p class="voice-tr" data-i18n="kunden.tr">مترجم من الألمانية</p></div>
         </div>
       </figure>
     </div>
@@ -2791,11 +2800,21 @@
       <nav aria-label="الموقع" data-i18n-aria="footer.col.site">
         <h2 data-i18n="footer.col.site">الموقع</h2>
         <div class="footer-links">
-          <a href="#leistungen" data-i18n="nav.services">خدماتنا</a>
           <a href="#beispiele" data-i18n="nav.demo">مثال حي</a>
           <a href="#ueber-uns" data-i18n="nav.about">من نحن</a>
+          <a href="/ar/work/" data-page="work" data-i18n="footer.work">المشاريع</a>
+          <a href="/insights/" data-page="insights" data-i18n="footer.insights">مقالات (بالإنجليزية)</a>
           <a href="#faq" data-i18n="nav.faq">الأسئلة الشائعة</a>
           <a href="#kontakt" data-i18n="footer.contact">تواصل</a>
+        </div>
+      </nav>
+      <nav aria-label="خدماتنا" data-i18n-aria="nav.services">
+        <h2 data-i18n="nav.services">خدماتنا</h2>
+        <div class="footer-links">
+          <a href="/ar/ai-agents/" data-page="ai-agents" data-i18n="svc.agents.title">وكلاء الذكاء الاصطناعي</a>
+          <a href="/ar/ai-automation/" data-page="ai-automation" data-i18n="svc.auto.title">الأتمتة</a>
+          <a href="/ar/custom-ai-solutions/" data-page="custom-ai-solutions" data-i18n="svc.ai.title">حلول ذكاء اصطناعي مخصّصة</a>
+          <a href="/ar/software-development/" data-page="software-development" data-i18n="svc.dev.title">تطوير البرمجيات</a>
         </div>
       </nav>
       <nav aria-label="قانوني" data-i18n-aria="footer.col3">
@@ -2941,6 +2960,13 @@ const T = {
     "faq.a12": "Your calendar and your CRM, so appointments and conversations land where your team already works. Through automations built on n8n we connect the other tools you use. Which integrations your project needs, we agree during scoping.",
     "faq.q13": "What happens when a person is needed?",
     "faq.a13": "The agent knows the limits of its role, like a good concierge. When a request needs a person, it hands over to your team with a short summary of the conversation, so nobody has to ask the customer twice.",
+    "svc.agents.more": "More on AI agents",
+    "svc.auto.more": "More on automations",
+    "svc.ai.more": "More on custom AI solutions",
+    "svc.dev.more": "More on software development",
+    "kunden.proj": "Read the project",
+    "footer.work": "Projects",
+    "footer.insights": "Insights",
     "contact.h2": "Book a free<br/>intro call.",
     "contact.sub": "We'll show you in 20 minutes where the biggest lever sits in your business. No commitment, free of charge.",
     "contact.steps": "How it works",
@@ -3234,6 +3260,13 @@ const T = {
     "faq.a12": "Mit Ihrem Kalender und Ihrem CRM, damit Termine und Gespräche dort landen, wo Ihr Team ohnehin arbeitet. Über Automationen auf Basis von n8n binden wir Ihre übrigen Werkzeuge an. Welche Anbindungen Ihr Projekt braucht, legen wir im Erstgespräch fest.",
     "faq.q13": "Was passiert, wenn ein Mensch gebraucht wird?",
     "faq.a13": "Der Agent kennt die Grenzen seiner Rolle, wie ein guter Concierge. Braucht eine Anfrage einen Menschen, übergibt er an Ihr Team, mit einer kurzen Zusammenfassung des Gesprächs. So muss niemand den Kunden zweimal fragen.",
+    "svc.agents.more": "Mehr zu KI-Agenten",
+    "svc.auto.more": "Mehr zu Automationen",
+    "svc.ai.more": "Mehr zu KI-Lösungen",
+    "svc.dev.more": "Mehr zur Software-Entwicklung",
+    "kunden.proj": "Zum Projekt",
+    "footer.work": "Projekte",
+    "footer.insights": "Insights (EN)",
     "contact.h2": "Kostenloses<br/>Kennenlerngespräch.",
     "contact.sub": "Wir zeigen Ihnen in 20 Minuten, wo in Ihrem Betrieb der größte Hebel liegt. Unverbindlich und kostenlos.",
     "contact.steps": "So geht es weiter",
@@ -3527,6 +3560,13 @@ const T = {
     "faq.a12": "بتقويمك ونظام إدارة العملاء لديك، لتصل المواعيد والمحادثات إلى حيث يعمل فريقك أصلًا. وعبر أتمتة مبنية على n8n نربط بقية أدواتك. ونتفق على الروابط التي يحتاجها مشروعك في مرحلة تحديد النطاق.",
     "faq.q13": "ماذا يحدث حين يلزم تدخّل شخص؟",
     "faq.a13": "يعرف الوكيل حدود دوره، كما يعرفها الكونسيرج الجيد. وحين يحتاج الطلب إلى شخص، يحوّله إلى فريقك مع ملخّص قصير للمحادثة، فلا يضطر أحد إلى سؤال العميل مرتين.",
+    "svc.agents.more": "المزيد عن وكلاء الذكاء الاصطناعي",
+    "svc.auto.more": "المزيد عن الأتمتة",
+    "svc.ai.more": "المزيد عن حلول الذكاء الاصطناعي المخصّصة",
+    "svc.dev.more": "المزيد عن تطوير البرمجيات",
+    "kunden.proj": "تفاصيل المشروع",
+    "footer.work": "المشاريع",
+    "footer.insights": "مقالات (بالإنجليزية)",
     "contact.h2": "احجز مكالمة<br/>تعارف مجانية.",
     "contact.sub": "سنريك في 20 دقيقة أين تكمن أكبر رافعة في عملك. بدون التزام ومجاناً.",
     "contact.steps": "كيف نمضي معًا",

@@ -19,6 +19,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ROUTES as PAGE_ROUTES } from './pages/routes.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const LANGS = ['en', 'de', 'ar'];
@@ -169,6 +170,12 @@ function attributes(seg, T, lang) {
     for (const [n, name] of [['ph', 'placeholder'], ['alt', 'alt'], ['aria', 'aria-label']]) {
       const k = key(n);
       if (k) t = set(t, name, L[k] ?? T.en[k]);
+    }
+    // Links auf Leistungs-, Projekt- und Insights-Seiten: Adresse der Seitensprache, sonst die englische
+    const page = (t.match(/\sdata-page="([^"]+)"/) || [])[1];
+    if (page) {
+      if (!PAGE_ROUTES[page]) throw new Error(`data-page="${page}" fehlt in build/pages/routes.mjs`);
+      t = set(t, 'href', PAGE_ROUTES[page][lang] || PAGE_ROUTES[page].en);
     }
     const legal = (t.match(/\sdata-legal="([^"]+)"/) || [])[1];
     if (legal) t = set(t, 'href', `${legal}?lang=${lang}`);
