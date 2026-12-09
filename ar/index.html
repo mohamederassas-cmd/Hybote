@@ -493,7 +493,8 @@
       letter-spacing: -0.02em;
       text-wrap: balance;
     }
-    /* Zwei Sätze, je eine Zeile am Desktop; am Handy bricht jeder Satz für sich (balance) */
+    /* Zwei Sätze als eigene Blöcke: je eine Zeile am Desktop, am Handy bricht jeder Satz ausgeglichen für sich (09.12.2026) */
+    .hero-title > span { display: block; text-wrap: balance; }
     html[lang="ar"] .hero-title { line-height: 1.3; letter-spacing: 0; font-size: clamp(2.1rem, 4.1vw, 3.9rem); font-weight: 400; }
     .hero-eyebrow { flex-wrap: wrap; row-gap: 6px; }
     .hero-eyebrow-sep { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); }
@@ -740,10 +741,17 @@
       .log-time { grid-column: 1 / -1; }
     }
     @media (max-width: 699px) {
-      .log-row { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-inline-start: 24px; padding: 22px 18px; }
-      .log-row::before { inset-inline-start: -25px; top: 34px; }
+      /* Handy straffer (09.12.2026): kleinere Uhrzeit, engere Abstände, die Frage steht nur einmal (Eintrag 1) */
+      .log { gap: 16px; }
+      .log-row { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-inline-start: 24px; padding: 20px 18px; }
+      .log-row::before { inset-inline-start: -25px; top: 30px; }
       .log::before { inset-inline-start: 5px; }
-      .log-ui { margin-top: 10px; }
+      .log-time { font-size: 2.3rem; }
+      .log-label { margin-bottom: 8px; }
+      .log-title { font-size: 1.6rem; }
+      .log-body { margin-top: 8px; font-size: 0.9375rem; }
+      .log-ui { margin-top: 4px; }
+      .log-row:nth-child(2) .bubble--in { display: none; }
     }
 
     /* Oberflächen im Protokoll (echte Bauteile, eigene Formsprache erlaubt) */
@@ -1131,16 +1139,7 @@
       .chat { height: 380px; }
     }
 
-    /* ══ Leistungen (Tag): Agenten als Kern, Einsatzbilder, drei Ergänzungen, Schulung ══ */
-    .svc.svc-lead {
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      gap: clamp(28px, 5vw, 80px);
-      align-items: center;
-      padding: clamp(28px, 4vw, 56px);
-    }
-    .svc-lead .svc-body { padding: 0; }
-    .svc-lead .svc-name { font-size: clamp(2.6rem, 4.4vw, 4rem); }
+    /* ══ Leistungen (Tag): vier gleich große Kapitel, Agenten zuerst; Einsatzbilder, Schulung (09.12.2026) ══ */
     .scenes { margin-top: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .scene { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius); aspect-ratio: 3 / 4; background: #e6e9ee; }
     .scene img { width: 100%; height: 100%; object-fit: cover; transition: transform 1200ms var(--ease); }
@@ -1161,12 +1160,14 @@
     }
     .scenes-note { margin-top: 12px; font-size: 0.8125rem; color: var(--ink-3); }
     @media (max-width: 899px) { .scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* Handy: Einsatzbilder als Reihe zum Wischen statt 2 × 2 (09.12.2026) */
+    @media (max-width: 559px) { .scenes { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 58%; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); } .scenes::-webkit-scrollbar { display: none; } }
 
-    .svc-grid { margin-top: clamp(56px, 6vw, 88px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .svc-grid { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .svc { display: flex; flex-direction: column; overflow: hidden; }
     .svc-ui { position: relative; flex: 1; min-height: 260px; padding: clamp(20px, 2.2vw, 28px); padding-bottom: 0; overflow: hidden; }
     .svc-body { display: grid; gap: 12px; padding: clamp(24px, 2.4vw, 32px); padding-top: 24px; }
-    .svc-name { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 2.6vw, 2.5rem); line-height: 1.04; letter-spacing: -0.01em; }
+    .svc-name { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1.04; letter-spacing: -0.01em; }
     html[lang="ar"] .svc-name { line-height: 1.35; }
     .svc-text { color: var(--ink-2); max-width: 52ch; }
     .svc-more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; color: var(--accent-text); font-size: 0.9375rem; font-weight: 500; text-decoration: none; }
@@ -1174,19 +1175,21 @@
     .svc-more .go { transition: transform 200ms var(--ease); }
     .svc-more:hover .go { transform: translateX(3px); }
     html[dir="rtl"] .svc-more .go { transform: scaleX(-1); }
-    /* Drei Spalten: Oberfläche, Titel, Text und Beleg je auf einer Linie (Owner 17.11.2026) */
+    /* Je Zeile zwei Kapitel: Oberfläche, Titel, Text, Beleg und Link auf einer Linie (Owner 17.11.2026, seit 09.12.2026 zwei Spalten) */
     @supports (grid-template-rows: subgrid) {
       @media (min-width: 1024px) {
-        .svc-grid > .svc { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+        .svc-grid > .svc { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
         .svc-grid .svc-ui { flex: none; }
-        .svc-grid .svc-body { grid-row: span 3; grid-template-rows: subgrid; row-gap: 12px; align-content: start; }
+        .svc-grid .svc-body { grid-row: span 4; grid-template-rows: subgrid; row-gap: 12px; align-content: start; }
       }
     }
     .proof { font-size: 0.9375rem; color: var(--ink-2); }
     .proof strong { color: var(--ink); font-weight: 500; }
-    /* Leitkarte: was die Agenten tun, nicht nur sagen (Owner 17.11.2026, ersetzt den Einzelbeleg) */
-    .acts { margin-top: 8px; padding: 18px 20px; border-radius: 14px; background: var(--tint); border: 1px solid var(--tint-line); }
+    /* Agenten-Kapitel: was die Agenten tun, nicht nur sagen (Owner 17.11.2026, ersetzt den Einzelbeleg) */
+    .acts { margin-top: 4px; padding: 18px 20px; border-radius: 14px; background: var(--tint); border: 1px solid var(--tint-line); }
     .acts-head { font-weight: 500; color: var(--ink); }
+    .acts-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .acts-chips li { padding: 7px 14px; border-radius: var(--pill); background: var(--card); border: 1px solid var(--line); font-size: 0.875rem; color: var(--ink-2); }
     .acts-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 24px; margin-top: 12px; font-size: 0.9375rem; color: var(--ink-2); }
     .acts-list li { display: flex; align-items: flex-start; gap: 10px; }
     .acts-list svg { flex-shrink: 0; width: 16px; height: 16px; margin-top: 4px; color: var(--accent-text); }
@@ -1205,7 +1208,6 @@
     .train p { margin-top: 6px; color: var(--ink-2); max-width: 62ch; }
     .train-tag { padding: 8px 14px; border-radius: var(--pill); background: var(--card-2); border: 1px solid var(--line); font-size: 0.8125rem; color: var(--ink-2); white-space: nowrap; }
     @media (max-width: 1023px) {
-      .svc.svc-lead { grid-template-columns: minmax(0, 1fr); }
       .svc-grid { grid-template-columns: minmax(0, 1fr); }
       .train { grid-template-columns: auto minmax(0, 1fr); }
       .train-tag { grid-column: 2; justify-self: start; }
@@ -1245,7 +1247,8 @@
     .wave i:nth-child(4) { animation-delay: 360ms; }
     .wave i:nth-child(5) { animation-delay: 480ms; }
     @keyframes wave { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
-    @media (max-width: 479px) { .inbox li { grid-template-columns: 36px minmax(0, 1fr); } .inbox-st { grid-column: 2; justify-self: start; } .inbox-ico { width: 36px; height: 36px; } }
+    /* Handy: der Status steht als Punkt am Symbol statt als eigene Zeile (09.12.2026) */
+    @media (max-width: 479px) { .inbox li { grid-template-columns: 36px minmax(0, 1fr); } .inbox-st { display: none; } .inbox-ico { position: relative; width: 36px; height: 36px; } .inbox li.is-done .inbox-ico::after { content: ''; position: absolute; inset-block-end: -2px; inset-inline-end: -2px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); border: 2px solid var(--card-2); } }
 
     /* Automationen: Ablauf als Knoten, ein Lichtpunkt läuft hindurch */
     .flow { position: relative; display: grid; gap: 12px; padding-block: 4px 8px; }
@@ -1322,13 +1325,13 @@
     .founder-copy p:not(.lead) { color: var(--ink-2); }
     .principles { margin-top: clamp(72px, 9vw, 128px); }
     .principles-head { margin-bottom: 28px; font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3vw, 2.8rem); line-height: 1.1; }
-    .principles-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    .principle { display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 2.4vw, 32px); }
-    .principle-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 50%; background: var(--tint); color: var(--accent-text); }
-    .principle-ico svg { width: 20px; height: 20px; }
-    .principle dt { font-weight: 500; font-size: 1.0625rem; line-height: 1.35; }
+    /* Gesetzte Liste statt Icon-Karten (09.12.2026): Nummer, Haarlinie, Titel, Text */
+    .principles-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); counter-reset: pr; }
+    .principle { display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1px solid var(--line-2); counter-increment: pr; }
+    .principle::before { content: "0" counter(pr); font-family: var(--serif); font-size: 1.5rem; line-height: 1; font-variant-numeric: lining-nums; color: var(--accent-text); margin-bottom: 8px; }
+    .principle dt { font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 1.8vw, 1.65rem); line-height: 1.2; }
     .principle dd { color: var(--ink-2); font-size: 0.9375rem; }
-    @media (max-width: 1100px) { .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 1100px) { .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; } }
     @media (max-width: 859px) {
       .founder-grid { grid-template-columns: minmax(0, 1fr); }
       .founder-media { max-width: 460px; }
@@ -1769,7 +1772,7 @@
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <p class="eyebrow hero-eyebrow"><span data-i18n="hero.eyebrow">وكالة ذكاء اصطناعي</span><span class="hero-eyebrow-sep" aria-hidden="true"></span><span data-i18n="hero.hotelier">أسّسها خبير في الضيافة الفندقية</span></p>
-      <h1 id="hero-title" class="hero-title" data-i18n="hero.h1">مكتبك يُغلق في السادسة.<br/>واستقبالك لا يُغلق أبدًا.</h1>
+      <h1 id="hero-title" class="hero-title" data-i18n="hero.h1"><span>مكتبك يُغلق في السادسة.</span> <span>واستقبالك لا يُغلق أبدًا.</span></h1>
       <p class="hero-sub" data-i18n="hero.sub">وكلاء ذكاء اصطناعي يردّون كما يردّ استقبال فندق خمس نجوم: خلال ثوانٍ، وبالاسم، وبلغة العميل. ومعهم الأتمتة وحلول الذكاء الاصطناعي والبرمجيات التي تعمل خلفهم.</p>
       <p class="hero-status"><span class="live-dot" aria-hidden="true"></span><span id="hero-status" data-i18n="hero.status0">هادي في مكتب الاستقبال، ليلًا ونهارًا.</span></p>
       <div class="hero-ctas">
@@ -1832,7 +1835,7 @@
     <p class="band-num reveal" dir="ltr"><span data-count="63">63</span><small>%</small></p>
     <div class="band-copy">
       <p class="eyebrow reveal" data-i18n="band.eyebrow">دراسة</p>
-      <h2 id="band-title" class="band-title reveal" data-i18n="band.h2">من 144 استفسار شراء أُرسلت إلى وسطاء عقاريين في دول الخليج لم تتلقَّ أي رد.</h2>
+      <h2 id="band-title" class="band-title reveal" data-i18n="band.h2">من استفسارات الشراء إلى الوسطاء العقاريين في الخليج بقيت دون رد.</h2>
       <p class="band-sub reveal" data-i18n="band.sub">أي لم يصلها رد خلال فترة القياس لدينا. وحين وصل رد، استغرق الانتظار 9.4 ساعات (الوسيط). أرسلنا الاستفسارات دون الكشف عن هويتنا وسجّلنا ما حدث بعدها.</p>
       <ul class="band-facts reveal">
         <li><b dir="ltr">144</b><span data-i18n="band.f1">استفسارًا مُرسَلًا</span></li>
@@ -2070,8 +2073,8 @@
       </figure>
       <div class="hadi-copy">
         <p class="eyebrow" data-i18n="hadi.eyebrow">جرّبه بنفسك</p>
-        <h2 class="h2" data-i18n="hadi.h3">هادي هو وكيلنا الخاص. اسأله بنفسك.</h2>
-        <p class="lead" data-i18n="hadi.p">يرد على واتساب وعبر الهاتف، ويخبرك بوضوح أنه رقمي، ويحوّلك إلى شخص من فريقنا عندما تحتاج إلى ذلك.</p>
+        <h2 class="h2" data-i18n="hadi.h3">اسأل هادي بنفسك.</h2>
+        <p class="lead" data-i18n="hadi.p">هادي هو وكيلنا الخاص. يرد على واتساب وعبر الهاتف، ويخبرك بوضوح أنه رقمي، ويحوّلك إلى شخص من فريقنا عندما تحتاج إلى ذلك.</p>
         <div class="hadi-actions">
           <a class="btn btn--primary" href="https://wa.me/496920085959?text=Hi%20Hadi%20(Website)" target="_blank" rel="noopener">
             <svg width="19" height="19" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg>
@@ -2146,58 +2149,49 @@
       <p class="lead reveal" data-i18n="svc.sub">وكلاء الذكاء الاصطناعي هم جوهر عملنا. ومن حولهم نبني الأتمتة وحلول الذكاء الاصطناعي والبرمجيات التي تجعلهم يعملون فعليًا في شركتك.</p>
     </div>
 
-    <article class="svc-lead svc card reveal" data-svc="agents">
-      <div class="svc-body">
-        <h3 class="svc-name" data-i18n="svc.agents.title">وكلاء الذكاء الاصطناعي</h3>
-        <p class="svc-text" data-i18n="svc.agents.body">ردّك الأول على كل قناة. يجيبون خلال ثوانٍ، ويؤهّلون الاستفسارات، ويحجزون المواعيد، ويحيلون إلى فريقك متى احتاج الأمر إلى إنسان.</p>
-          <a class="svc-more" href="/ar/ai-agents/" data-page="ai-agents"><span data-i18n="svc.agents.more">المزيد عن وكلاء الذكاء الاصطناعي</span><svg class="go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <div class="acts">
-          <p class="acts-head" data-i18n="svc.agents.act">أكثر من مجرد روبوت محادثة: وكلاؤنا ينفّذون.</p>
-          <ul class="acts-list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc.agents.a1">يسجّلون الموعد في تقويمك</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc.agents.a2">يرسلون التأكيد كتابيًا</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc.agents.a3">يوثّقون كل محادثة في نظام CRM</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc.agents.a4">يدوّنون موعد المتابعة</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc.agents.a5">يحيلون إلى فريقك مع ملخّص</span></li>
+    <div class="svc-grid">
+      <article class="svc card reveal" data-svc="agents">
+        <div class="svc-ui" aria-hidden="true">
+          <ul class="inbox">
+            <li>
+              <span class="inbox-ico inbox-ico--brand"><svg class="ico-wa" viewBox="0 0 32 32"><use href="#i-wa"/></svg></span>
+              <span class="inbox-txt"><b data-i18n="svc.ch.wa">واتساب</b><span data-i18n="ticker.q1">هل الشقة ما زالت متاحة؟</span></span>
+              <span class="inbox-st" data-i18n="inbox.done">تم الرد</span>
+            </li>
+            <li>
+              <span class="inbox-ico inbox-ico--brand"><svg viewBox="0 0 24 24"><use href="#i-ig-color"/></svg></span>
+              <span class="inbox-txt"><b data-i18n="svc.ch.ig">إنستغرام</b><span data-i18n="ticker.q4">هل لديكم أيضًا فلل بحديقة؟</span></span>
+              <span class="inbox-st" data-i18n="inbox.done">تم الرد</span>
+            </li>
+            <li>
+              <span class="inbox-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone"/></svg></span>
+              <span class="inbox-txt"><b><span data-i18n="svc.ch.phone">الهاتف</span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></b><span data-i18n="ticker.q2">هل يمكنني معاينة الفيلا يوم السبت؟</span></span>
+              <span class="inbox-st" data-i18n="inbox.done">تم الرد</span>
+            </li>
+            <li>
+              <span class="inbox-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mail"/></svg></span>
+              <span class="inbox-txt"><b data-i18n="svc.ch.mail">البريد الإلكتروني</b><span data-i18n="ticker.q3">هل لديكم موعد متاح هذا الأسبوع؟</span></span>
+              <span class="inbox-st" data-i18n="inbox.done">تم الرد</span>
+            </li>
           </ul>
         </div>
-      </div>
-      <div aria-hidden="true">
-        <ul class="inbox">
-          <li>
-            <span class="inbox-ico inbox-ico--brand"><svg class="ico-wa" viewBox="0 0 32 32"><use href="#i-wa"/></svg></span>
-            <span class="inbox-txt"><b data-i18n="svc.ch.wa">واتساب</b><span data-i18n="ticker.q1">هل الشقة ما زالت متاحة؟</span></span>
-            <span class="inbox-st" data-i18n="inbox.done">تم الرد</span>
-          </li>
-          <li>
-            <span class="inbox-ico inbox-ico--brand"><svg viewBox="0 0 24 24"><use href="#i-ig-color"/></svg></span>
-            <span class="inbox-txt"><b data-i18n="svc.ch.ig">إنستغرام</b><span data-i18n="ticker.q4">هل تترجمون المستندات إلى العربية أيضًا؟</span></span>
-            <span class="inbox-st" data-i18n="inbox.done">تم الرد</span>
-          </li>
-          <li>
-            <span class="inbox-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone"/></svg></span>
-            <span class="inbox-txt"><b><span data-i18n="svc.ch.phone">الهاتف</span><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></b><span data-i18n="ticker.q2">هل يمكنني حجز تجربة قيادة يوم السبت؟</span></span>
-            <span class="inbox-st" data-i18n="inbox.done">تم الرد</span>
-          </li>
-          <li>
-            <span class="inbox-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mail"/></svg></span>
-            <span class="inbox-txt"><b data-i18n="svc.ch.mail">البريد الإلكتروني</b><span data-i18n="ticker.q3">هل لديكم موعد متاح هذا الأسبوع؟</span></span>
-            <span class="inbox-st" data-i18n="inbox.done">تم الرد</span>
-          </li>
-</ul>
-      </div>
-    </article>
+        <div class="svc-body">
+          <h3 class="svc-name" data-i18n="svc.agents.title">وكلاء الذكاء الاصطناعي</h3>
+          <p class="svc-text" data-i18n="svc.agents.body">ردّك الأول على كل قناة. يجيبون خلال ثوانٍ، ويؤهّلون الاستفسارات، ويحجزون المواعيد، ويحيلون إلى فريقك متى احتاج الأمر إلى إنسان.</p>
+          <div class="acts">
+            <p class="acts-head" data-i18n="svc.agents.act">أكثر من مجرد روبوت محادثة: وكلاؤنا ينفّذون.</p>
+            <ul class="acts-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc.agents.a1">يسجّلون الموعد في تقويمك</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc.agents.a2">يرسلون التأكيد كتابيًا</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc.agents.a3">يوثّقون كل محادثة في نظام CRM</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc.agents.a4">يدوّنون موعد المتابعة</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="svc.agents.a5">يحيلون إلى فريقك مع ملخّص</span></li>
+            </ul>
+          </div>
+          <a class="svc-more" href="/ar/ai-agents/" data-page="ai-agents"><span data-i18n="svc.agents.more">المزيد عن وكلاء الذكاء الاصطناعي</span><svg class="go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
 
-    <!-- Einsatzbilder: dieselbe Figur in vier Branchen (Illustrationen, keine Kundenfotos) -->
-    <div class="scenes">
-      <figure class="scene reveal"><img src="/media/site/scene-dealer-720.webp?v=9497a70b" srcset="/media/site/scene-dealer-480.webp?v=74d88a9d 480w, /media/site/scene-dealer-720.webp?v=9497a70b 720w, /media/site/scene-dealer-1080.webp?v=4c5f2ea7 1080w" sizes="(max-width: 899px) 50vw, 25vw" width="1080" height="1440" loading="lazy" decoding="async" alt="" /><figcaption data-i18n="svc.scene.1">معرض سيارات</figcaption></figure>
-      <figure class="scene reveal"><img src="/media/site/scene-clinic-720.webp?v=5c523d4d" srcset="/media/site/scene-clinic-480.webp?v=f886716d 480w, /media/site/scene-clinic-720.webp?v=5c523d4d 720w, /media/site/scene-clinic-1080.webp?v=75697343 1080w" sizes="(max-width: 899px) 50vw, 25vw" width="1080" height="1440" loading="lazy" decoding="async" alt="" /><figcaption data-i18n="svc.scene.2">عيادة طبية</figcaption></figure>
-      <figure class="scene reveal"><img src="/media/site/scene-apartment-720.webp?v=6a0f255d" srcset="/media/site/scene-apartment-480.webp?v=2d20802a 480w, /media/site/scene-apartment-720.webp?v=6a0f255d 720w, /media/site/scene-apartment-1080.webp?v=d7825c60 1080w" sizes="(max-width: 899px) 50vw, 25vw" width="1080" height="1440" loading="lazy" decoding="async" alt="" /><figcaption data-i18n="svc.scene.3">عقارات</figcaption></figure>
-      <figure class="scene reveal"><img src="/media/site/scene-office-720.webp?v=71797c11" srcset="/media/site/scene-office-480.webp?v=c2cef013 480w, /media/site/scene-office-720.webp?v=71797c11 720w, /media/site/scene-office-1080.webp?v=bc2ca008 1080w" sizes="(max-width: 899px) 50vw, 25vw" width="1080" height="1440" loading="lazy" decoding="async" alt="" /><figcaption data-i18n="svc.scene.4">شركة خدمات</figcaption></figure>
-    </div>
-    <p class="scenes-note" data-i18n="svc.scene.note">وكيل واحد يُجهَّز لكل شركة على حدة. صور توضيحية.</p>
-
-    <div class="svc-grid">
       <article class="svc card reveal" data-svc="auto">
         <div class="svc-ui" aria-hidden="true">
           <ol class="flow">
@@ -2210,6 +2204,10 @@
         <div class="svc-body">
           <h3 class="svc-name" data-i18n="svc.auto.title">الأتمتة</h3>
           <p class="svc-text" data-i18n="svc.auto.body">عمليات تسير من تلقاء نفسها: من الاستفسار إلى نظام إدارة العملاء، ثم العرض والمتابعة. مبنية على n8n ومتصلة بالأدوات التي تستخدمها بالفعل.</p>
+          <div class="acts">
+            <p class="acts-head" data-i18n="svc.auto.conn">متصلة بالأدوات التي تستخدمها بالفعل</p>
+            <ul class="acts-chips"><li data-i18n="svc.auto.k1">نظام إدارة العملاء</li><li data-i18n="svc.auto.k2">التقويم</li><li data-i18n="svc.auto.k3">البريد الإلكتروني</li><li data-i18n="svc.auto.k4">واتساب</li><li data-i18n="svc.auto.k5">الجداول</li><li data-i18n="svc.auto.k6">العروض والفواتير</li></ul>
+          </div>
           <a class="svc-more" href="/ar/ai-automation/" data-page="ai-automation"><span data-i18n="svc.auto.more">المزيد عن الأتمتة</span><svg class="go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
@@ -2228,6 +2226,7 @@
         <div class="svc-body">
           <h3 class="svc-name" data-i18n="svc.ai.title">حلول ذكاء اصطناعي مخصّصة</h3>
           <p class="svc-text" data-i18n="svc.ai.body">كل شركة مختلفة، تمامًا كما أن كل ضيف في الفندق مختلف. وحين لا تناسبك الأدوات الجاهزة، نبني الذكاء الاصطناعي حول بياناتك وعملياتك: من مطابقة كل استفسار مع عقاراتك إلى تدقيق المستندات ومساعدين داخليين لفريقك.</p>
+          <p class="proof"><span data-i18n="svc.dev.lead">نُفّذ لعملائنا</span>: <span data-i18n="svc.ai.p1"><strong>Bucan Automobile</strong>: حل ذكاء اصطناعي خاص بدل المنصات الخارجية</span></p>
           <a class="svc-more" href="/ar/custom-ai-solutions/" data-page="custom-ai-solutions"><span data-i18n="svc.ai.more">المزيد عن حلول الذكاء الاصطناعي المخصّصة</span><svg class="go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
@@ -2247,12 +2246,21 @@
         </div>
         <div class="svc-body">
           <h3 class="svc-name" data-i18n="svc.dev.title">تطوير البرمجيات</h3>
-          <p class="svc-text" data-i18n="svc.dev.body">مواقع إلكترونية وتطبيقات ويب وبوابات، حين تحتاج عملياتك إلى أكثر من وكيل.</p>
-          <a class="svc-more" href="/ar/software-development/" data-page="software-development"><span data-i18n="svc.dev.more">المزيد عن تطوير البرمجيات</span><svg class="go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="svc-text" data-i18n="svc.dev.body">مواقع إلكترونية وتطبيقات ويب وبوابات وأدوات داخلية، حين تحتاج عملياتك إلى أكثر من وكيل.</p>
           <p class="proof"><span data-i18n="svc.dev.lead">نُفّذ لعملائنا</span>: <span data-i18n="svc.dev.p1"><strong>Bucan Automobile</strong>: موقع إلكتروني مع إدارة المركبات</span>, <span data-i18n="svc.dev.p2"><strong>Finanztime</strong>: موقع إلكتروني مع قائمة تحقق للمستندات</span></p>
+          <a class="svc-more" href="/ar/software-development/" data-page="software-development"><span data-i18n="svc.dev.more">المزيد عن تطوير البرمجيات</span><svg class="go" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
     </div>
+
+    <!-- Einsatzbilder: dieselbe Figur in vier Branchen (Illustrationen, keine Kundenfotos) -->
+    <div class="scenes">
+      <figure class="scene reveal"><img src="/media/site/scene-apartment-720.webp?v=6a0f255d" srcset="/media/site/scene-apartment-480.webp?v=2d20802a 480w, /media/site/scene-apartment-720.webp?v=6a0f255d 720w, /media/site/scene-apartment-1080.webp?v=d7825c60 1080w" sizes="(max-width: 559px) 58vw, (max-width: 899px) 50vw, 25vw" width="1080" height="1440" loading="lazy" decoding="async" alt="" /><figcaption data-i18n="svc.scene.3">عقارات</figcaption></figure>
+      <figure class="scene reveal"><img src="/media/site/scene-clinic-720.webp?v=5c523d4d" srcset="/media/site/scene-clinic-480.webp?v=f886716d 480w, /media/site/scene-clinic-720.webp?v=5c523d4d 720w, /media/site/scene-clinic-1080.webp?v=75697343 1080w" sizes="(max-width: 559px) 58vw, (max-width: 899px) 50vw, 25vw" width="1080" height="1440" loading="lazy" decoding="async" alt="" /><figcaption data-i18n="svc.scene.2">عيادة طبية</figcaption></figure>
+      <figure class="scene reveal"><img src="/media/site/scene-office-720.webp?v=71797c11" srcset="/media/site/scene-office-480.webp?v=c2cef013 480w, /media/site/scene-office-720.webp?v=71797c11 720w, /media/site/scene-office-1080.webp?v=bc2ca008 1080w" sizes="(max-width: 559px) 58vw, (max-width: 899px) 50vw, 25vw" width="1080" height="1440" loading="lazy" decoding="async" alt="" /><figcaption data-i18n="svc.scene.4">شركة خدمات</figcaption></figure>
+      <figure class="scene reveal"><img src="/media/site/scene-dealer-720.webp?v=9497a70b" srcset="/media/site/scene-dealer-480.webp?v=74d88a9d 480w, /media/site/scene-dealer-720.webp?v=9497a70b 720w, /media/site/scene-dealer-1080.webp?v=4c5f2ea7 1080w" sizes="(max-width: 559px) 58vw, (max-width: 899px) 50vw, 25vw" width="1080" height="1440" loading="lazy" decoding="async" alt="" /><figcaption data-i18n="svc.scene.1">معرض سيارات</figcaption></figure>
+    </div>
+    <p class="scenes-note" data-i18n="svc.scene.note">وكيل واحد يُجهَّز لكل شركة على حدة. صور توضيحية.</p>
 
     <div class="train card reveal">
       <span class="train-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-handoff"/></svg></span>
@@ -2295,23 +2303,19 @@
     <div class="principles">
       <h3 class="principles-head reveal" data-i18n="founder.band.lead">ما تعلّمته في قطاع الضيافة:</h3>
       <dl class="principles-grid">
-        <div class="principle card reveal">
-          <span class="principle-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-clock"/></svg></span>
+        <div class="principle reveal">
           <dt data-i18n="founder.band.1.title">لا أحد ينتظر</dt>
           <dd data-i18n="founder.band.1.body">في الفندق الفاخر لا ينتظر أي ضيف ردًا. ومع HYBOTE لا ينتظر عملاؤك أيضًا، سواء في الثالثة عصرًا أو الثالثة فجرًا.</dd>
         </div>
-        <div class="principle card reveal">
-          <span class="principle-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-lang"/></svg></span>
+        <div class="principle reveal">
           <dt data-i18n="founder.band.2.title">كل ضيف بلغته</dt>
           <dd data-i18n="founder.band.2.body">يأتي الضيوف من كل أنحاء العالم ويُخاطَبون بلغتهم وبالأسلوب المناسب. وتتحدث HYBOTE بأكثر من 50 لغة.</dd>
         </div>
-        <div class="principle card reveal">
-          <span class="principle-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <div class="principle reveal">
           <dt data-i18n="founder.band.3.title">التكتّم معيار ثابت</dt>
           <dd data-i18n="founder.band.3.body">ما يشاركه الضيف يبقى محميًا. تُحفَظ بيانات عملائك بشكل منفصل ولا تُشارَك أبدًا.</dd>
         </div>
-        <div class="principle card reveal">
-          <span class="principle-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-handoff"/></svg></span>
+        <div class="principle reveal">
           <dt data-i18n="founder.band.4.title">معرفة متى يتولى الإنسان</dt>
           <dd data-i18n="founder.band.4.body">الكونسيرج الجيد يعرف حدود دوره. يحيل وكلاؤنا المحادثة إلى فريقك مع ملخص قصير بمجرد أن يحتاج الأمر إلى إنسان.</dd>
         </div>
@@ -2851,7 +2855,7 @@ const T = {
     "nav.menu": "Menu",
     "wa.tooltip": "Chat on WhatsApp",
     "call.tooltip": "Call us",
-    "hero.h1": "Your office closes at six.<br/>Your front desk never does.",
+    "hero.h1": "<span>Your office closes at six.</span> <span>Your front desk never does.</span>",
     "hero.sub": "AI agents that answer like the front desk of a five-star hotel: within seconds, by name, in the customer's language. Plus the automations, AI solutions and software behind them.",
     "hero.cta1": "Free intro call",
     "hero.hotelier": "Founded by a hotelier",
@@ -2916,7 +2920,15 @@ const T = {
     "svc.ai.title": "Custom AI solutions",
     "svc.ai.body": "Every business is different, just as every hotel guest is. When standard tools do not fit, we build AI around your own data and processes: from matching enquiries to your listings to document checks and internal assistants for your team.",
     "svc.dev.title": "Software development",
-    "svc.dev.body": "Websites, web apps and portals, for when your processes need more than an agent.",
+    "svc.dev.body": "Websites, web apps, portals and internal tools, for when your processes need more than an agent.",
+    "svc.ai.p1": "<strong>Bucan Automobile</strong>: its own AI solution instead of external platforms",
+    "svc.auto.conn": "Connected to the tools you already use",
+    "svc.auto.k1": "CRM",
+    "svc.auto.k2": "Calendar",
+    "svc.auto.k3": "Email inbox",
+    "svc.auto.k4": "WhatsApp",
+    "svc.auto.k5": "Spreadsheets",
+    "svc.auto.k6": "Quotes and invoices",
     "svc.dev.lead": "Built for clients",
     "svc.dev.p1": "<strong>Bucan Automobile</strong>: website with vehicle management",
     "svc.dev.p2": "<strong>Finanztime</strong>: website with a document checklist",
@@ -3043,16 +3055,16 @@ const T = {
     "night.5.l": "Languages",
     "night.5.h": "In over 50 languages.",
     "night.5.p": "Every customer is welcomed in their own language, as at the front desk of a great hotel.",
-    "band.h2": "of 144 buyer enquiries to real estate brokerages in the GCC never received a reply.",
+    "band.h2": "of buyer enquiries to GCC brokerages went unanswered.",
     "band.sub": "That means no reply within our measurement window. When a reply did come, the median wait was 9.4 hours. We sent the enquiries anonymously and recorded what happened next.",
     "band.link": "Read the benchmark",
     "hero.eyebrow": "AI agency",
     "hero.cta2": "Message Hadi",
     "night.h2": "A night at the front desk",
     "ticker.q1": "Is the apartment still available?",
-    "ticker.q2": "Can I book a test drive for Saturday?",
+    "ticker.q2": "Can I view the villa on Saturday?",
     "ticker.q3": "Do you have an appointment this week?",
-    "ticker.q4": "Do you also translate documents into Arabic?",
+    "ticker.q4": "Do you also have villas with a garden?",
     "night.4.ring": "Answered on the first ring",
     "band.eyebrow": "Benchmark",
     "band.f1": "enquiries sent",
@@ -3109,8 +3121,8 @@ const T = {
     "hadi.pop.wa": "Open WhatsApp",
     "hadi.pop.close": "Close",
     "hadi.eyebrow": "Try it yourself",
-    "hadi.h3": "Hadi is our own agent. Ask him yourself.",
-    "hadi.p": "He answers on WhatsApp and by phone, tells you that he is digital and hands over to a person when you need one.",
+    "hadi.h3": "Ask Hadi yourself.",
+    "hadi.p": "Hadi is our own agent. He answers on WhatsApp and by phone, tells you that he is digital and hands over to a person when you need one.",
     "hadi.wa": "Message on WhatsApp",
     "hadi.qr": "Scan the code with your phone to open the chat there.",
     "hadi.ai": "Hadi is an AI agent and says so in every conversation.",
@@ -3151,7 +3163,7 @@ const T = {
     "nav.menu": "Menü",
     "wa.tooltip": "Auf WhatsApp schreiben",
     "call.tooltip": "Direkt anrufen",
-    "hero.h1": "Ihr Büro schließt um 18 Uhr.<br/>Ihr Empfang nie.",
+    "hero.h1": "<span>Ihr Büro schließt um 18 Uhr.</span> <span>Ihr Empfang nie.</span>",
     "hero.sub": "KI-Agenten, die antworten wie die Rezeption eines Fünf-Sterne-Hotels: in Sekunden, mit Namen, in der Sprache des Kunden. Dazu die Automationen, KI-Lösungen und Software dahinter.",
     "hero.cta1": "Kostenloses Kennenlerngespräch",
     "hero.hotelier": "Gegründet von einem Hotelier",
@@ -3216,7 +3228,15 @@ const T = {
     "svc.ai.title": "Maßgeschneiderte KI-Lösungen",
     "svc.ai.body": "Jedes Unternehmen ist anders, so wie jeder Hotelgast. Wo Standardwerkzeuge nicht passen, bauen wir KI um Ihre eigenen Daten und Abläufe: vom Abgleich jeder Anfrage mit Ihren Objekten bis zu Dokumentenprüfungen und internen Assistenten für Ihr Team.",
     "svc.dev.title": "Software-Entwicklung",
-    "svc.dev.body": "Websites, Web-Apps und Portale, wenn Ihre Prozesse mehr brauchen als einen Agenten.",
+    "svc.dev.body": "Websites, Web-Apps, Portale und interne Werkzeuge, wenn Ihre Prozesse mehr brauchen als einen Agenten.",
+    "svc.ai.p1": "<strong>Bucan Automobile</strong>: eigene KI-Lösung statt externer Plattformen",
+    "svc.auto.conn": "Verbunden mit den Werkzeugen, die Sie schon nutzen",
+    "svc.auto.k1": "CRM",
+    "svc.auto.k2": "Kalender",
+    "svc.auto.k3": "E-Mail-Postfach",
+    "svc.auto.k4": "WhatsApp",
+    "svc.auto.k5": "Tabellen",
+    "svc.auto.k6": "Angebote und Rechnungen",
     "svc.dev.lead": "Für Kunden gebaut",
     "svc.dev.p1": "<strong>Bucan Automobile</strong>: Website mit Fahrzeugverwaltung",
     "svc.dev.p2": "<strong>Finanztime</strong>: Website mit Unterlagen-Checkliste",
@@ -3343,16 +3363,16 @@ const T = {
     "night.5.l": "Sprachen",
     "night.5.h": "In über 50 Sprachen.",
     "night.5.p": "Jeder Kunde wird in seiner Sprache empfangen, wie an der Rezeption eines großen Hotels.",
-    "band.h2": "von 144 Kaufanfragen an Immobilienmakler in den Golfstaaten blieben ohne Antwort.",
+    "band.h2": "der Kaufanfragen an Makler am Golf blieben ohne Antwort.",
     "band.sub": "Das heißt: keine Antwort innerhalb unseres Messzeitraums. Kam eine, dauerte es im Median 9,4 Stunden. Wir haben die Anfragen anonym gestellt und festgehalten, was danach geschah.",
     "band.link": "Zum Benchmark (Englisch)",
     "hero.eyebrow": "KI-Agentur",
     "hero.cta2": "Hadi schreiben",
     "night.h2": "Eine Nacht am Empfang",
     "ticker.q1": "Ist die Wohnung noch frei?",
-    "ticker.q2": "Kann ich für Samstag eine Probefahrt buchen?",
+    "ticker.q2": "Kann ich die Villa am Samstag besichtigen?",
     "ticker.q3": "Haben Sie diese Woche noch einen Termin?",
-    "ticker.q4": "Übersetzen Sie auch Dokumente ins Arabische?",
+    "ticker.q4": "Haben Sie auch Villen mit Garten?",
     "night.4.ring": "Beim ersten Klingeln angenommen",
     "band.eyebrow": "Studie",
     "band.f1": "Anfragen gesendet",
@@ -3409,8 +3429,8 @@ const T = {
     "hadi.pop.wa": "WhatsApp öffnen",
     "hadi.pop.close": "Schließen",
     "hadi.eyebrow": "Selbst ausprobieren",
-    "hadi.h3": "Hadi ist unser eigener Agent. Fragen Sie ihn selbst.",
-    "hadi.p": "Er antwortet auf WhatsApp und am Telefon, sagt offen, dass er digital ist, und übergibt an einen Menschen, sobald Sie einen brauchen.",
+    "hadi.h3": "Fragen Sie Hadi selbst.",
+    "hadi.p": "Hadi ist unser eigener Agent. Er antwortet auf WhatsApp und am Telefon, sagt offen, dass er digital ist, und übergibt an einen Menschen, sobald Sie einen brauchen.",
     "hadi.wa": "Auf WhatsApp schreiben",
     "hadi.qr": "Scannen Sie den Code mit dem Handy, um den Chat dort zu öffnen.",
     "hadi.ai": "Hadi ist ein KI-Agent und sagt das in jedem Gespräch.",
@@ -3451,7 +3471,7 @@ const T = {
     "nav.menu": "القائمة",
     "wa.tooltip": "تواصل عبر واتساب",
     "call.tooltip": "اتصل بنا",
-    "hero.h1": "مكتبك يُغلق في السادسة.<br/>واستقبالك لا يُغلق أبدًا.",
+    "hero.h1": "<span>مكتبك يُغلق في السادسة.</span> <span>واستقبالك لا يُغلق أبدًا.</span>",
     "hero.sub": "وكلاء ذكاء اصطناعي يردّون كما يردّ استقبال فندق خمس نجوم: خلال ثوانٍ، وبالاسم، وبلغة العميل. ومعهم الأتمتة وحلول الذكاء الاصطناعي والبرمجيات التي تعمل خلفهم.",
     "hero.cta1": "مكالمة تعارف مجانية",
     "hero.hotelier": "أسّسها خبير في الضيافة الفندقية",
@@ -3516,7 +3536,15 @@ const T = {
     "svc.ai.title": "حلول ذكاء اصطناعي مخصّصة",
     "svc.ai.body": "كل شركة مختلفة، تمامًا كما أن كل ضيف في الفندق مختلف. وحين لا تناسبك الأدوات الجاهزة، نبني الذكاء الاصطناعي حول بياناتك وعملياتك: من مطابقة كل استفسار مع عقاراتك إلى تدقيق المستندات ومساعدين داخليين لفريقك.",
     "svc.dev.title": "تطوير البرمجيات",
-    "svc.dev.body": "مواقع إلكترونية وتطبيقات ويب وبوابات، حين تحتاج عملياتك إلى أكثر من وكيل.",
+    "svc.dev.body": "مواقع إلكترونية وتطبيقات ويب وبوابات وأدوات داخلية، حين تحتاج عملياتك إلى أكثر من وكيل.",
+    "svc.ai.p1": "<strong>Bucan Automobile</strong>: حل ذكاء اصطناعي خاص بدل المنصات الخارجية",
+    "svc.auto.conn": "متصلة بالأدوات التي تستخدمها بالفعل",
+    "svc.auto.k1": "نظام إدارة العملاء",
+    "svc.auto.k2": "التقويم",
+    "svc.auto.k3": "البريد الإلكتروني",
+    "svc.auto.k4": "واتساب",
+    "svc.auto.k5": "الجداول",
+    "svc.auto.k6": "العروض والفواتير",
     "svc.dev.lead": "نُفّذ لعملائنا",
     "svc.dev.p1": "<strong>Bucan Automobile</strong>: موقع إلكتروني مع إدارة المركبات",
     "svc.dev.p2": "<strong>Finanztime</strong>: موقع إلكتروني مع قائمة تحقق للمستندات",
@@ -3643,16 +3671,16 @@ const T = {
     "night.5.l": "لغات",
     "night.5.h": "بأكثر من 50 لغة.",
     "night.5.p": "يُستقبَل كل عميل بلغته، كما في استقبال فندق كبير.",
-    "band.h2": "من 144 استفسار شراء أُرسلت إلى وسطاء عقاريين في دول الخليج لم تتلقَّ أي رد.",
+    "band.h2": "من استفسارات الشراء إلى الوسطاء العقاريين في الخليج بقيت دون رد.",
     "band.sub": "أي لم يصلها رد خلال فترة القياس لدينا. وحين وصل رد، استغرق الانتظار 9.4 ساعات (الوسيط). أرسلنا الاستفسارات دون الكشف عن هويتنا وسجّلنا ما حدث بعدها.",
     "band.link": "اقرأ الدراسة (بالإنجليزية)",
     "hero.eyebrow": "وكالة ذكاء اصطناعي",
     "hero.cta2": "راسل هادي",
     "night.h2": "ليلة في مكتب الاستقبال",
     "ticker.q1": "هل الشقة ما زالت متاحة؟",
-    "ticker.q2": "هل يمكنني حجز تجربة قيادة يوم السبت؟",
+    "ticker.q2": "هل يمكنني معاينة الفيلا يوم السبت؟",
     "ticker.q3": "هل لديكم موعد متاح هذا الأسبوع؟",
-    "ticker.q4": "هل تترجمون المستندات إلى العربية أيضًا؟",
+    "ticker.q4": "هل لديكم أيضًا فلل بحديقة؟",
     "night.4.ring": "تم الرد من الرنة الأولى",
     "band.eyebrow": "دراسة",
     "band.f1": "استفسارًا مُرسَلًا",
@@ -3709,8 +3737,8 @@ const T = {
     "hadi.pop.wa": "افتح واتساب",
     "hadi.pop.close": "إغلاق",
     "hadi.eyebrow": "جرّبه بنفسك",
-    "hadi.h3": "هادي هو وكيلنا الخاص. اسأله بنفسك.",
-    "hadi.p": "يرد على واتساب وعبر الهاتف، ويخبرك بوضوح أنه رقمي، ويحوّلك إلى شخص من فريقنا عندما تحتاج إلى ذلك.",
+    "hadi.h3": "اسأل هادي بنفسك.",
+    "hadi.p": "هادي هو وكيلنا الخاص. يرد على واتساب وعبر الهاتف، ويخبرك بوضوح أنه رقمي، ويحوّلك إلى شخص من فريقنا عندما تحتاج إلى ذلك.",
     "hadi.wa": "راسله على واتساب",
     "hadi.qr": "امسح الرمز بهاتفك لفتح المحادثة عليه.",
     "hadi.ai": "هادي وكيل ذكاء اصطناعي ويذكر ذلك في كل محادثة.",
