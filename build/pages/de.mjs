@@ -123,12 +123,16 @@ export default {
       lead: 'Eine maßgeschneiderte KI-Lösung von HYBOTE entsteht für genau den Prozess in Ihrem Unternehmen, den Standardwerkzeuge nicht abdecken: Dokumente prüfen, die Fragen Ihres Teams aus Ihren eigenen Daten beantworten oder eine externe Plattform ersetzen, für die Sie jeden Monat zahlen. Sie arbeitet innerhalb Ihrer Prozesse, und Ihre Daten bleiben getrennt und geschützt.',
       sections: [
         {
-          h: 'Typische Lösungen.',
+          h: "Jedes Unternehmen ist anders. Wie jeder Gast.",
+          p: "In einem großen Hotel wird kein Gast behandelt wie der andere. Der Stammgast findet seinen gewohnten Tisch gedeckt, die Familie bekommt verbundene Zimmer, wer spät ankommt, noch ein warmes Essen. Bei Unternehmen ist es genauso: Ihre Objekte, Ihre Abläufe und Ihre Kunden gehören nur Ihnen, und ein Standardwerkzeug deckt nur ab, was alle Unternehmen gemeinsam haben. Genau dort lohnt sich eine individuelle KI-Lösung.",
+        },
+        {
+          h: "Beispiele aus der Immobilienbranche.",
           items: [
-            { t: 'Dokumentenprüfung', b: 'KI, die eingehende Dokumente liest, mit Ihren Anforderungen abgleicht und meldet, was fehlt.' },
-            { t: 'Interne Assistenten', b: 'Ein Assistent für Ihr Team, der aus Ihren eigenen Dokumenten, Prozessen und Daten antwortet.' },
-            { t: 'Interne Werkzeuge', b: 'Kleine, fokussierte Anwendungen für die Schritte, die Ihr Team jeden Tag wiederholt.' },
-            { t: 'Eigene Lösung statt Plattform', b: 'Wo Sie monatlich für eine externe Plattform zahlen, kann eine eigene Lösung dieselbe Aufgabe für Ihr Unternehmen übernehmen.' },
+            { t: "Anfragen mit Ihren Objekten abgleichen", b: "KI, die jede Anfrage liest und aus Ihrem eigenen Bestand die Objekte vorschlägt, die zu Budget, Lage und Größe passen." },
+            { t: "Unterlagen von Käufern und Mietern prüfen", b: "KI, die eingehende Unterlagen mit Ihren Anforderungen abgleicht und auflistet, was noch fehlt." },
+            { t: "Ein Assistent, der Ihren Bestand kennt", b: "Ihr Team fragt in normaler Sprache und erhält Antworten aus Ihren eigenen Objekten, Verträgen und Abläufen." },
+            { t: "Eigene Lösung statt Plattform", b: "Wo Sie monatlich für eine externe Plattform zahlen, kann eine eigene Lösung dieselbe Aufgabe für Ihr Unternehmen übernehmen." },
           ],
         },
         {
