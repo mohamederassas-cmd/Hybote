@@ -123,7 +123,7 @@ export default {
       lead: 'A custom AI solution from HYBOTE is built for the one process in your business that standard tools do not cover: checking documents, answering your team’s questions from your own data, or replacing an external platform you pay for every month. It works inside your processes, with your data kept separate and protected.',
       sections: [
         {
-          h: "Every business is different. Like every guest.",
+          h: "Every guest is different.",
           p: "In a great hotel, no two guests are treated the same. The regular finds their usual table ready, the family gets connecting rooms, the late arrival a warm meal. Businesses are no different: your listings, your processes and your customers are your own, and a standard tool only covers what every business has in common. That is where a personalised AI solution pays off.",
         },
         {

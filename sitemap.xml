@@ -67,4 +67,250 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://hybote.ai/ai-agents/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/ai-agents/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/ki-agenten/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/ai-agents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/ai-agents/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/de/ki-agenten/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/ai-agents/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/ki-agenten/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/ai-agents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/ai-agents/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/ar/ai-agents/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/ai-agents/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/ki-agenten/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/ai-agents/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/ai-agents/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/ai-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/ai-automation/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/ki-automationen/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/ai-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/ai-automation/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/de/ki-automationen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/ai-automation/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/ki-automationen/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/ai-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/ai-automation/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/ar/ai-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/ai-automation/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/ki-automationen/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/ai-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/ai-automation/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/custom-ai-solutions/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/custom-ai-solutions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/ki-loesungen/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/custom-ai-solutions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/custom-ai-solutions/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/de/ki-loesungen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/custom-ai-solutions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/ki-loesungen/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/custom-ai-solutions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/custom-ai-solutions/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/ar/custom-ai-solutions/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/custom-ai-solutions/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/ki-loesungen/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/custom-ai-solutions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/custom-ai-solutions/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/software-development/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/software-development/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/softwareentwicklung/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/software-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/software-development/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/de/softwareentwicklung/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/software-development/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/softwareentwicklung/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/software-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/software-development/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/ar/software-development/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/software-development/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/softwareentwicklung/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/software-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/software-development/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/work/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/work/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/projekte/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/work/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/de/projekte/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/work/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/projekte/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/work/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/ar/work/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/work/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/projekte/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/work/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/work/tim-sprachendienste/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/work/tim-sprachendienste/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/projekte/tim-sprachendienste/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/work/tim-sprachendienste/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/work/tim-sprachendienste/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/de/projekte/tim-sprachendienste/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/work/tim-sprachendienste/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/projekte/tim-sprachendienste/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/work/tim-sprachendienste/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/work/tim-sprachendienste/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/ar/work/tim-sprachendienste/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/work/tim-sprachendienste/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/projekte/tim-sprachendienste/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/work/tim-sprachendienste/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/work/tim-sprachendienste/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/work/finanztime/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/work/finanztime/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/projekte/finanztime/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/work/finanztime/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/work/finanztime/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/de/projekte/finanztime/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/work/finanztime/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/projekte/finanztime/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/work/finanztime/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/work/finanztime/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/ar/work/finanztime/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/work/finanztime/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/projekte/finanztime/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/work/finanztime/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/work/finanztime/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/work/bucan-automobile/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/work/bucan-automobile/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/projekte/bucan-automobile/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/work/bucan-automobile/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/work/bucan-automobile/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/de/projekte/bucan-automobile/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/work/bucan-automobile/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/projekte/bucan-automobile/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/work/bucan-automobile/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/work/bucan-automobile/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/ar/work/bucan-automobile/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hybote.ai/work/bucan-automobile/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://hybote.ai/de/projekte/bucan-automobile/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hybote.ai/ar/work/bucan-automobile/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hybote.ai/work/bucan-automobile/"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hybote.ai/insights/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

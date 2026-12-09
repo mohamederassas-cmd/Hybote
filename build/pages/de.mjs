@@ -123,7 +123,7 @@ export default {
       lead: 'Eine maßgeschneiderte KI-Lösung von HYBOTE entsteht für genau den Prozess in Ihrem Unternehmen, den Standardwerkzeuge nicht abdecken: Dokumente prüfen, die Fragen Ihres Teams aus Ihren eigenen Daten beantworten oder eine externe Plattform ersetzen, für die Sie jeden Monat zahlen. Sie arbeitet innerhalb Ihrer Prozesse, und Ihre Daten bleiben getrennt und geschützt.',
       sections: [
         {
-          h: "Jedes Unternehmen ist anders. Wie jeder Gast.",
+          h: "Jeder Gast ist anders.",
           p: "In einem großen Hotel wird kein Gast behandelt wie der andere. Der Stammgast findet seinen gewohnten Tisch gedeckt, die Familie bekommt verbundene Zimmer, wer spät ankommt, noch ein warmes Essen. Bei Unternehmen ist es genauso: Ihre Objekte, Ihre Abläufe und Ihre Kunden gehören nur Ihnen, und ein Standardwerkzeug deckt nur ab, was alle Unternehmen gemeinsam haben. Genau dort lohnt sich eine individuelle KI-Lösung.",
         },
         {

@@ -519,11 +519,12 @@ html[dir="rtl"] .hero::after { background: linear-gradient(270deg, rgba(7, 11, 2
 @media (max-aspect-ratio: 1/1) { .hero::after { background: linear-gradient(180deg, rgba(7, 11, 22, 0.7) 0%, rgba(7, 11, 22, 0.85) 60%, #070b16 100%); } }
 .hero-copy { max-width: var(--maxw); }
 .hero-copy > * { max-width: 760px; }
+.hero-copy > h1 { max-width: 980px; }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 28px; padding: 0; list-style: none; font-size: 0.8125rem; color: var(--a3); }
 .crumbs li + li::before { content: "/"; margin-inline-end: 6px; color: var(--a3); }
 .crumbs a { color: var(--a1); text-decoration: none; }
 .crumbs a:hover { color: var(--fg); }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-text); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-text); }
 html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 0.875rem; }
 .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.75rem); line-height: 1.02; color: var(--fg); }
@@ -580,7 +581,7 @@ html[dir="rtl"] .steps li { padding: 22px 72px 24px 22px; }
 .note { max-width: 760px; margin: 24px auto 0; text-align: center; font-size: 0.8125rem; color: var(--ink-3); }
 
 .facts { margin: 0; padding: 24px; display: grid; gap: 18px; align-self: start; }
-.facts dt { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+.facts dt { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
 html[lang="ar"] .facts dt { letter-spacing: 0; font-size: 0.875rem; }
 .facts dd { margin: 4px 0 0; color: var(--ink); font-weight: 500; }
 .facts a { color: var(--accent-text); }
@@ -613,7 +614,7 @@ html[lang="ar"] .cta-band h2 { font-size: clamp(1.8rem, 3.4vw, 2.75rem); line-he
 .footer-logo { height: 18px; width: auto; }
 .footer p { margin-top: 14px; color: var(--ink-3); font-size: 0.9375rem; }
 .footer nav { display: flex; flex-direction: column; gap: 4px; }
-.footer h2 { font-family: var(--sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+.footer h2 { font-family: var(--sans); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
 .footer nav a { padding: 6px 0; color: var(--ink-2); text-decoration: none; font-size: 0.9375rem; }
 .footer nav a:hover { color: var(--ink); }
 .footer .copy { margin-top: 40px; font-size: 0.8125rem; }

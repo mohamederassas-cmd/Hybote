@@ -10,6 +10,10 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { build as buildPages, ROUTES as PAGE_ROUTES } from './pages.mjs';
+import en from './pages/en.mjs';
+import de from './pages/de.mjs';
+import ar from './pages/ar.mjs';
 import { generate as generateLang, FILES as LANG_FILES, LANGS as PAGE_LANGS, PATHS as LANG_PATHS, readT } from './i18n-pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -555,6 +559,40 @@ console.log('\nSprachseiten');
     'keine Rücklinks mehr auf /?lang= oder index.html?lang=':
       ['agb.html', 'datenschutz.html', 'data-deletion.html', 'danke.html', 'api/connect/_handlers/demo-page.js'].every((f) =>
         !/['"](\/|index\.html)\?lang=/.test(readFileSync(join(ROOT, f), 'utf8'))),
+  });
+}
+
+/* ── Leistungs-, Projekt- und Insights-Seiten (build/pages.mjs, seit 09.12.2026) ─────────── */
+console.log('\nUnterseiten');
+{
+  let files = {};
+  let err = '';
+  try { files = buildPages(); } catch (e) { err = e.message; console.log('     ' + err); }
+  const stale = Object.entries(files).filter(([rel, html]) => !existsSync(join(ROOT, rel)) || readFileSync(join(ROOT, rel), 'utf8') !== html).map(([rel]) => rel);
+  if (stale.length) console.log('     veraltet:', stale.slice(0, 5).join(', '), '(node build/pages.mjs ausführen)');
+  const shape = (o) => JSON.stringify(o, (k, x) => (typeof x === 'string' ? '' : x));
+  const strings = JSON.stringify([en, de, ar]);
+  const pagesHtml = Object.entries(files).filter(([rel]) => rel.endsWith('.html'));
+  const rel = pagesHtml.flatMap(([f, h]) => [...h.matchAll(/\s(?:href|src)="(?![/#]|https?:|mailto:|tel:|data:)([^"]*)"/g)].map((m) => `${f}:${m[1]}`));
+  if (rel.length) console.log('     relative Verweise:', rel.slice(0, 5).join(', '));
+  const sm = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
+  const urls = Object.values(PAGE_ROUTES).flatMap((r) => Object.values(r));
+  const missing = urls.filter((u) => !sm.includes(`<loc>https://hybote.ai${u}</loc>`));
+  if (missing.length) console.log('     fehlen in der Sitemap:', missing.join(', '));
+  const copies = readdirSync(ROOT).concat(['de', 'ar'].flatMap((l) => (existsSync(join(ROOT, l)) ? readdirSync(join(ROOT, l)).map((n) => `${l}/${n}`) : [])))
+    .filter((n) => / \d+(\.[a-z]+)?$/.test(n));
+  if (copies.length) console.log('     iCloud-Kopien:', copies.join(', '));
+  report('build/pages.mjs', {
+    'Seiten aktuell (entsprechen einer frischen Erzeugung)': !err && Object.keys(files).length > 0 && stale.length === 0,
+    'DE und AR haben dieselben Schlüssel wie EN': shape(en) === shape(de) && shape(en) === shape(ar),
+    'Texte ohne Gedankenstriche, Ausrufezeichen, Emojis': !/[—–!]/.test(strings) && !/\p{Extended_Pictographic}/u.test(strings),
+    'kein Audit oder Assessment als Angebot, keine Meta-Partner-Aussage': !/\baudit|assessment|meta[- ]partner|offizieller partner|meta verified|powered by meta/i.test(strings),
+    'keine Preise': !/(€|\$|aed|eur|usd)\s?\d|\d\s?(€|aed|eur|usd)\b/i.test(strings),
+    'keine relativen Verweise': rel.length === 0,
+    'jede Seite in der Sitemap': missing.length === 0,
+    'Calendly-Links öffnen das Fenster (data-cal-popup) und laden calendly-popup.js': pagesHtml.every(([, h]) =>
+      [...h.matchAll(/<a [^>]*href="https:\/\/calendly\.com[^>]*>/g)].every((m) => m[0].includes('data-cal-popup')) && h.includes('<script defer src="/calendly-popup.js"></script>')),
+    'keine iCloud-Kopien der Seitenordner': copies.length === 0,
   });
 }
 
