@@ -1,4 +1,19 @@
+# hybote.ai: alles darf gelesen werden, auch von den Such-Crawlern der KI-Dienste.
+# Kundenseiten (/v/, /email/, /tour/, Angebote) sind per X-Robots-Tag noindex.
+
 User-agent: *
+Allow: /
+
+# KI-Suche und Abruf auf Nutzeranfrage ausdrücklich erlaubt
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-webindexer
 Allow: /
 
 Sitemap: https://hybote.ai/sitemap.xml

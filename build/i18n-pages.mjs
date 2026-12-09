@@ -99,16 +99,34 @@ function videoLd(lang, L) {
     uploadDate: '2026-10-16T18:00:00+02:00',
     duration: 'PT1M17S',
     inLanguage: v.lang,
-    publisher: { '@type': 'Organization', name: 'HYBOTE', logo: { '@type': 'ImageObject', url: SITE + '/logo.png' } },
+    publisher: { '@id': SITE + '/#organization' },
+  };
+}
+
+function webPageLd(lang, L) {
+  const url = SITE + PATHS[lang];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': url + '#webpage',
+    url,
+    name: plain(L['meta.title']),
+    description: plain(L['meta.desc']),
+    inLanguage: lang,
+    isPartOf: { '@id': SITE + '/#website' },
+    about: { '@id': SITE + '/#organization' },
+    publisher: { '@id': SITE + '/#organization' },
   };
 }
 
 // FAQ-Strukturdaten in der Reihenfolge der sichtbaren FAQ (data-i18n="faq.qN"), Texte ohne HTML
-function faqLd(src, L) {
+function faqLd(src, L, lang) {
   const nums = [...src.matchAll(/data-i18n="faq\.q(\d+)"/g)].map((m) => m[1]);
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    '@id': SITE + PATHS[lang] + '#faq',
+    inLanguage: lang,
     mainEntity: nums.map((n) => ({
       '@type': 'Question',
       name: plain(L['faq.q' + n]),
@@ -171,7 +189,8 @@ export function generate(lang, src) {
       if (!p.startsWith('<script type="application/ld+json">')) return p;
       const json = JSON.parse(p.replace(/^<script[^>]*>|<\/script>$/g, ''));
       if (json['@type'] === 'VideoObject') return ld(videoLd(lang, L));
-      if (json['@type'] === 'FAQPage') return ld(faqLd(src, L));
+      if (json['@type'] === 'FAQPage') return ld(faqLd(src, L, lang));
+      if (json['@type'] === 'WebPage') return ld(webPageLd(lang, L));
       return p;
     }
     return attributes(texts(p, T, lang), T, lang);

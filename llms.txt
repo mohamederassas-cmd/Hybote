@@ -1,13 +1,41 @@
 # HYBOTE
 
-> HYBOTE AI Systems builds AI agents that answer every customer call and message within seconds, day and night, in over 50 languages, on WhatsApp, phone, email and social, and hand over to the team when a person is needed. In use from interpreting services to real estate.
+> HYBOTE is an AI agency founded by a hotelier. It builds AI agents that answer every customer enquiry on WhatsApp, phone, email and Instagram like the front desk of a five-star hotel: within seconds, by name, in the customer's language, day and night, in over 50 languages including Arabic and English. Around the agents, HYBOTE builds automations, custom AI solutions, internal tools and software. Focus markets: the Gulf states (GCC) and Germany. Company: Hybote AI Systems LLC. Websites in English, German and Arabic.
+
+## Services
+
+- AI agents: reply in seconds on WhatsApp, phone, email and Instagram, qualify enquiries, book appointments in the client's calendar, send the written confirmation, log every conversation in the CRM, note the follow-up and hand over to the team with a summary when a person is needed.
+- Automations: processes that run on their own, from the enquiry to the CRM, the quote and the follow-up. Built on n8n and connected to the tools the client already uses.
+- Custom AI solutions: AI built around the client's own data and processes, from document checks to internal assistants for the team.
+- Software development: websites, web apps and portals. Examples: Bucan Automobile (website with vehicle management), Finanztime (website with a document checklist).
+- AI training for the client's team, alongside every project.
+
+## How a project works
+
+1. A free 20-minute intro call: which enquiries and channels, where an agent helps most.
+2. A concrete proposal; after approval HYBOTE builds and connects everything, often live within a few days.
+3. After go-live HYBOTE stays and refines the agent based on real conversations.
+
+No prices are published; cost depends on scope and is quoted after the intro call.
+
+## Facts
+
+- WhatsApp: HYBOTE is a verified Tech Provider for the WhatsApp Business Platform (Meta access verification granted 08/2026).
+- Data: GDPR-compliant, data minimisation, every client's data kept strictly separate, never shared or sold.
+- Founder: Mohamed Erassas, over a decade in upscale and renowned hotels; state-certified in hotel management, Heidelberg Hotel Management School, Germany.
+- Client reviews: https://www.trustpilot.com/review/hybote.ai
 
 ## Research
 
 - [The Gulf Buyer Response Benchmark 2026](https://hybote.ai/benchmark/): 144 anonymous buyer enquiries to real estate brokerages across the GCC (July to September 2026, WhatsApp and email, 94 % outside office hours). 63 % never received a reply within the measurement window, the median first reply took 9.4 hours, 5 % were answered within 5 minutes. WhatsApp: 61 % replied, email: 22 %. Aggregated, no company named, groups below 20 enquiries left out.
 - [Benchmark PDF](https://hybote.ai/benchmark/hybote-gulf-buyer-response-benchmark-2026.pdf): method, results and a self-test.
+- [Why enquiries go unanswered after hours and how to close the gap](https://hybote.ai/insights/why-enquiries-go-unanswered-after-hours-and-how-1/)
+- [Four signals an enquiry needs a human now, and how to hand over](https://hybote.ai/insights/four-signals-an-enquiry-needs-a-human-now-and-ho-3/)
 
-## Company
+## Pages
 
-- [Website](https://hybote.ai/): AI agents for customer enquiries, automations and custom software.
+- [Home, English](https://hybote.ai/)
+- [Startseite, Deutsch](https://hybote.ai/de/)
+- [الصفحة الرئيسية، العربية](https://hybote.ai/ar/)
 - [Free intro call](https://calendly.com/hybote-demo/free-intro-call)
+- [Privacy policy](https://hybote.ai/datenschutz.html)

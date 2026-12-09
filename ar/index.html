@@ -35,7 +35,8 @@
   <link rel="preload" as="image" href="/media/site/hero-phone-1080.webp?v=bfcebc12" imagesrcset="/media/site/hero-phone-720.webp?v=d9aff28d 720w, /media/site/hero-phone-1080.webp?v=bfcebc12 1080w" imagesizes="100vw" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
   <link href="/fonts/fonts.css" rel="stylesheet" />
   <link rel="preconnect" href="https://assets.calendly.com" />
-  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+  <link rel="preload" href="https://assets.calendly.com/assets/external/widget.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" /></noscript>
   <script>document.documentElement.classList.add('js');if(/[?&]dev=1(&|$)/.test(location.search))document.documentElement.classList.add('still');</script>
 
   <style>
@@ -616,8 +617,8 @@
     .hadi-pop[hidden] { display: none; }
     .hadi-pop-qr { width: 132px; height: 132px; padding: 10px; border-radius: 10px; background: #fff; }
     .hadi-pop-qr svg { display: block; width: 100%; height: 100%; }
-    .hadi-pop h2 { font-size: 1rem; font-weight: 500; line-height: 1.35; }
-    .hadi-pop p { margin-top: 6px; font-size: 0.875rem; line-height: 1.5; color: var(--a1); }
+    .hadi-pop-title { margin: 0; color: var(--fg); font-size: 1rem; font-weight: 500; line-height: 1.35; }
+    .hadi-pop p:not(.hadi-pop-title) { margin-top: 6px; font-size: 0.875rem; line-height: 1.5; color: var(--a1); }
     .hadi-pop-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 10px; font-size: 0.875rem; }
     .hadi-pop-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-lt); text-underline-offset: 4px; }
     .hadi-pop-close {
@@ -1775,7 +1776,7 @@
         <div class="hadi-pop glass glass--strong" id="hadi-pop" role="dialog" aria-labelledby="hadi-pop-h" hidden>
           <div class="hadi-pop-qr" data-qr="https://hybote.ai/hadi/"><svg viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#070b16" d="M0 0h7v1h-7zM8 0h5v1h-5zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h2v1h-2zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h7v1h-7zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h5v1h-5zM15 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h3v1h-3zM12 4h3v1h-3zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM9 7h1v1h-1zM13 7h2v1h-2zM0 8h1v1h-1zM3 8h6v1h-6zM11 8h2v1h-2zM14 8h4v1h-4zM20 8h1v1h-1zM22 8h3v1h-3zM0 9h1v1h-1zM2 9h1v1h-1zM7 9h1v1h-1zM9 9h3v1h-3zM14 9h2v1h-2zM17 9h1v1h-1zM19 9h5v1h-5zM0 10h7v1h-7zM8 10h1v1h-1zM11 10h1v1h-1zM14 10h2v1h-2zM17 10h1v1h-1zM20 10h2v1h-2zM24 10h1v1h-1zM0 11h1v1h-1zM4 11h2v1h-2zM7 11h2v1h-2zM10 11h1v1h-1zM14 11h2v1h-2zM18 11h1v1h-1zM20 11h5v1h-5zM3 12h2v1h-2zM6 12h3v1h-3zM11 12h2v1h-2zM16 12h1v1h-1zM18 12h2v1h-2zM24 12h1v1h-1zM0 13h2v1h-2zM4 13h2v1h-2zM7 13h1v1h-1zM9 13h1v1h-1zM13 13h3v1h-3zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h7v1h-7zM11 14h5v1h-5zM18 14h1v1h-1zM20 14h5v1h-5zM0 15h1v1h-1zM3 15h3v1h-3zM8 15h2v1h-2zM11 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h1v1h-1zM0 16h1v1h-1zM5 16h2v1h-2zM13 16h1v1h-1zM15 16h6v1h-6zM22 16h2v1h-2zM8 17h1v1h-1zM11 17h3v1h-3zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h2v1h-2zM0 18h7v1h-7zM8 18h4v1h-4zM13 18h2v1h-2zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM12 19h2v1h-2zM15 19h2v1h-2zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h1v1h-1zM15 20h6v1h-6zM23 20h2v1h-2zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h3v1h-3zM13 21h2v1h-2zM16 21h3v1h-3zM23 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM10 22h1v1h-1zM12 22h2v1h-2zM17 22h1v1h-1zM20 22h5v1h-5zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM14 23h2v1h-2zM19 23h2v1h-2zM22 23h3v1h-3zM0 24h7v1h-7zM8 24h3v1h-3zM12 24h3v1h-3zM16 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z"/></svg></div>
           <div>
-            <h2 id="hadi-pop-h" data-i18n="hadi.pop.h">راسل هادي على واتساب</h2>
+            <p id="hadi-pop-h" class="hadi-pop-title" data-i18n="hadi.pop.h">راسل هادي على واتساب</p>
             <p data-i18n="hadi.pop.p">امسح الرمز بهاتفك أو افتح واتساب على هذا الجهاز.</p>
             <div class="hadi-pop-links">
               <a href="https://wa.me/496920085959?text=Hi%20Hadi%20(Website)" target="_blank" rel="noopener" data-i18n="hadi.pop.wa">افتح واتساب</a>
@@ -2120,12 +2121,7 @@
   "duration": "PT1M17S",
   "inLanguage": "en",
   "publisher": {
-    "@type": "Organization",
-    "name": "HYBOTE",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://hybote.ai/logo.png"
-    }
+    "@id": "https://hybote.ai/#organization"
   }
 }
 </script>
@@ -2393,38 +2389,73 @@
       </div>
       <div class="faq-item card reveal">
         <button type="button" class="faq-q" onclick="toggleFaq(1)" aria-expanded="false" aria-controls="faq-a-1">
-          <span data-i18n="faq.q4">ما مدى سرعة ظهور النتائج؟</span>
+          <span data-i18n="faq.q9">ما الفرق بين وكيل الذكاء الاصطناعي وروبوت المحادثة؟</span>
           <span class="faq-arrow" aria-hidden="true"></span>
         </button>
-        <div class="faq-a" id="faq-a-1"><div class="faq-a-inner" data-i18n="faq.a4">غالباً ما تنطلق أولى الأتمتات خلال أيام قليلة، ونحدد الإطار الزمني الدقيق بعد رصد عملياتك.</div></div>
+        <div class="faq-a" id="faq-a-1"><div class="faq-a-inner" data-i18n="faq.a9">روبوت المحادثة يجيب عن الأسئلة. أما وكلاؤنا فيتصرّفون أيضًا: يسجّلون الموعد في تقويمك، ويرسلون التأكيد المكتوب، ويحفظون المحادثة في نظام إدارة العملاء، ويدوّنون المتابعة، ويحوّلون الطلب إلى فريقك مع ملخّص حين يلزم تدخّل شخص.</div></div>
       </div>
       <div class="faq-item card reveal">
         <button type="button" class="faq-q" onclick="toggleFaq(2)" aria-expanded="false" aria-controls="faq-a-2">
-          <span data-i18n="faq.q6">ما القنوات واللغات المدعومة؟</span>
+          <span data-i18n="faq.q10">ماذا تبني HYBOTE إلى جانب وكلاء الذكاء الاصطناعي؟</span>
           <span class="faq-arrow" aria-hidden="true"></span>
         </button>
-        <div class="faq-a" id="faq-a-2"><div class="faq-a-inner" data-i18n="faq.a6">واتساب، والمكالمات الصوتية، والبريد الإلكتروني، والموقع، ووسائل التواصل، بأكثر من 50 لغة وبأسلوب شركتك.</div></div>
+        <div class="faq-a" id="faq-a-2"><div class="faq-a-inner" data-i18n="faq.a10">أتمتة تُنجز العمليات بنفسها، من الاستفسار إلى نظام إدارة العملاء وعرض السعر والمتابعة. وحلول ذكاء اصطناعي مخصّصة وأدوات داخلية مبنية على بياناتك، مثل تدقيق المستندات ومساعدين لفريقك. وبرمجيات: مواقع إلكترونية وتطبيقات ويب وبوابات.</div></div>
       </div>
       <div class="faq-item card reveal">
         <button type="button" class="faq-q" onclick="toggleFaq(3)" aria-expanded="false" aria-controls="faq-a-3">
-          <span data-i18n="faq.q5">ماذا عن بياناتنا وخصوصيتها؟</span>
+          <span data-i18n="faq.q4">ما مدى سرعة ظهور النتائج؟</span>
           <span class="faq-arrow" aria-hidden="true"></span>
         </button>
-        <div class="faq-a" id="faq-a-3"><div class="faq-a-inner" data-i18n="faq.a5">بياناتك تبقى ملكك. نعمل وفق اللائحة العامة لحماية البيانات (GDPR) وبمبدأ تقليل البيانات، ونفصل بيانات كل عميل فصلًا صارمًا، ولا نشاركها أو نبيعها أبدًا.</div></div>
+        <div class="faq-a" id="faq-a-3"><div class="faq-a-inner" data-i18n="faq.a4">غالباً ما تنطلق أولى الأتمتات خلال أيام قليلة، ونحدد الإطار الزمني الدقيق بعد رصد عملياتك.</div></div>
       </div>
       <div class="faq-item card reveal">
         <button type="button" class="faq-q" onclick="toggleFaq(4)" aria-expanded="false" aria-controls="faq-a-4">
-          <span data-i18n="faq.q7">كم التكلفة؟</span>
+          <span data-i18n="faq.q6">ما القنوات واللغات المدعومة؟</span>
           <span class="faq-arrow" aria-hidden="true"></span>
         </button>
-        <div class="faq-a" id="faq-a-4"><div class="faq-a-inner" data-i18n="faq.a7">يعتمد على النطاق. نبدأ بمكالمة تعارف مجانية، ثم نقدّم لك عرضاً محدداً بعدها.</div></div>
+        <div class="faq-a" id="faq-a-4"><div class="faq-a-inner" data-i18n="faq.a6">واتساب، والمكالمات الصوتية، والبريد الإلكتروني، والموقع، ووسائل التواصل، بأكثر من 50 لغة وبأسلوب شركتك.</div></div>
       </div>
       <div class="faq-item card reveal">
         <button type="button" class="faq-q" onclick="toggleFaq(5)" aria-expanded="false" aria-controls="faq-a-5">
+          <span data-i18n="faq.q11">هل يستطيع الوكيل الرد بالعربية والإنجليزية؟</span>
+          <span class="faq-arrow" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a-5"><div class="faq-a-inner" data-i18n="faq.a11">نعم. يستقبل الوكيل كل عميل بلغته، بأكثر من 50 لغة منها العربية والإنجليزية، عبر واتساب والهاتف والبريد الإلكتروني وإنستغرام. ويرد بأسلوب شركتك، ويغيّر اللغة حين يغيّرها العميل.</div></div>
+      </div>
+      <div class="faq-item card reveal">
+        <button type="button" class="faq-q" onclick="toggleFaq(6)" aria-expanded="false" aria-controls="faq-a-6">
+          <span data-i18n="faq.q12">بأي أدوات يرتبط الوكيل؟</span>
+          <span class="faq-arrow" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a-6"><div class="faq-a-inner" data-i18n="faq.a12">بتقويمك ونظام إدارة العملاء لديك، لتصل المواعيد والمحادثات إلى حيث يعمل فريقك أصلًا. وعبر أتمتة مبنية على n8n نربط بقية أدواتك. ونتفق على الروابط التي يحتاجها مشروعك في مرحلة تحديد النطاق.</div></div>
+      </div>
+      <div class="faq-item card reveal">
+        <button type="button" class="faq-q" onclick="toggleFaq(7)" aria-expanded="false" aria-controls="faq-a-7">
+          <span data-i18n="faq.q13">ماذا يحدث حين يلزم تدخّل شخص؟</span>
+          <span class="faq-arrow" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a-7"><div class="faq-a-inner" data-i18n="faq.a13">يعرف الوكيل حدود دوره، كما يعرفها الكونسيرج الجيد. وحين يحتاج الطلب إلى شخص، يحوّله إلى فريقك مع ملخّص قصير للمحادثة، فلا يضطر أحد إلى سؤال العميل مرتين.</div></div>
+      </div>
+      <div class="faq-item card reveal">
+        <button type="button" class="faq-q" onclick="toggleFaq(8)" aria-expanded="false" aria-controls="faq-a-8">
+          <span data-i18n="faq.q5">ماذا عن بياناتنا وخصوصيتها؟</span>
+          <span class="faq-arrow" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a-8"><div class="faq-a-inner" data-i18n="faq.a5">بياناتك تبقى ملكك. نعمل وفق اللائحة العامة لحماية البيانات (GDPR) وبمبدأ تقليل البيانات، ونفصل بيانات كل عميل فصلًا صارمًا، ولا نشاركها أو نبيعها أبدًا.</div></div>
+      </div>
+      <div class="faq-item card reveal">
+        <button type="button" class="faq-q" onclick="toggleFaq(9)" aria-expanded="false" aria-controls="faq-a-9">
+          <span data-i18n="faq.q7">كم التكلفة؟</span>
+          <span class="faq-arrow" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a" id="faq-a-9"><div class="faq-a-inner" data-i18n="faq.a7">يعتمد على النطاق. نبدأ بمكالمة تعارف مجانية، ثم نقدّم لك عرضاً محدداً بعدها.</div></div>
+      </div>
+      <div class="faq-item card reveal">
+        <button type="button" class="faq-q" onclick="toggleFaq(10)" aria-expanded="false" aria-controls="faq-a-10">
           <span data-i18n="faq.q8">هل تستخدم HYBOTE واجهة WhatsApp Business API الرسمية؟</span>
           <span class="faq-arrow" aria-hidden="true"></span>
         </button>
-        <div class="faq-a" id="faq-a-5"><div class="faq-a-inner" data-i18n="faq.a8">نعم. HYBOTE مزود تقني معتمد لمنصة واتساب للأعمال. تُمنح الصلاحيات عبر Meta، ويُتفق على القنوات والأذونات والتكاملات المطلوبة لمشروعك.</div></div>
+        <div class="faq-a" id="faq-a-10"><div class="faq-a-inner" data-i18n="faq.a8">نعم. HYBOTE مزود تقني معتمد لمنصة واتساب للأعمال. تُمنح الصلاحيات عبر Meta، ويُتفق على القنوات والأذونات والتكاملات المطلوبة لمشروعك.</div></div>
       </div>
     </div>
   </div>
@@ -2900,6 +2931,16 @@ const T = {
     "faq.a7": "It depends on scope. We start with a free intro call and give you a concrete proposal afterwards.",
     "faq.q8": "Does HYBOTE use the official WhatsApp Business API?",
     "faq.a8": "Yes. HYBOTE is a verified Tech Provider for the WhatsApp Business Platform. Access is authorised through Meta. The channels, permissions and integrations needed for your project are agreed during scoping.",
+    "faq.q9": "What is the difference between an AI agent and a chatbot?",
+    "faq.a9": "A chatbot answers questions. Our AI agents also act: they book the appointment in your calendar, send the written confirmation, log the conversation in your CRM, note the follow-up and hand over to your team with a summary as soon as a person is needed.",
+    "faq.q10": "What does HYBOTE build besides AI agents?",
+    "faq.a10": "Automations that run processes on their own, from the enquiry to the CRM, the quote and the follow-up. Custom AI solutions and internal tools built on your own data, such as document checks and assistants for your team. And software: websites, web apps and portals.",
+    "faq.q11": "Can the agent answer in Arabic and English?",
+    "faq.a11": "Yes. The agent welcomes every customer in their own language, in over 50 languages including Arabic and English, on WhatsApp, by phone, by email and on Instagram. It replies in your company's voice and switches language when the customer does.",
+    "faq.q12": "Which tools does the agent connect to?",
+    "faq.a12": "Your calendar and your CRM, so appointments and conversations land where your team already works. Through automations built on n8n we connect the other tools you use. Which integrations your project needs, we agree during scoping.",
+    "faq.q13": "What happens when a person is needed?",
+    "faq.a13": "The agent knows the limits of its role, like a good concierge. When a request needs a person, it hands over to your team with a short summary of the conversation, so nobody has to ask the customer twice.",
     "contact.h2": "Book a free<br/>intro call.",
     "contact.sub": "We'll show you in 20 minutes where the biggest lever sits in your business. No commitment, free of charge.",
     "contact.steps": "How it works",
@@ -3183,6 +3224,16 @@ const T = {
     "faq.a7": "Das hängt vom Umfang ab. Wir starten mit einem kostenlosen Kennenlerngespräch und machen Ihnen danach ein konkretes Angebot.",
     "faq.q8": "Nutzt HYBOTE die offizielle WhatsApp Business API?",
     "faq.a8": "Ja. HYBOTE ist verifizierter Tech Provider für die WhatsApp Business Platform. Der Zugriff wird über Meta autorisiert. Benötigte Kanäle, Berechtigungen und Anbindungen werden für Ihr Projekt abgestimmt.",
+    "faq.q9": "Was unterscheidet einen KI-Agenten von einem Chatbot?",
+    "faq.a9": "Ein Chatbot beantwortet Fragen. Unsere KI-Agenten handeln auch: Sie tragen den Termin in Ihren Kalender ein, schicken die schriftliche Bestätigung, legen das Gespräch im CRM ab, notieren die Wiedervorlage und übergeben mit einer Zusammenfassung an Ihr Team, sobald ein Mensch gebraucht wird.",
+    "faq.q10": "Was baut HYBOTE außer KI-Agenten?",
+    "faq.a10": "Automationen, die Abläufe selbst erledigen, von der Anfrage über das CRM bis zum Angebot und zur Wiedervorlage. Maßgeschneiderte KI-Lösungen und interne Werkzeuge auf Basis Ihrer eigenen Daten, etwa Dokumentenprüfungen und Assistenten für Ihr Team. Und Software: Websites, Web-Apps und Portale.",
+    "faq.q11": "Antwortet der Agent auf Arabisch und Englisch?",
+    "faq.a11": "Ja. Der Agent begrüßt jeden Kunden in seiner Sprache, in über 50 Sprachen, darunter Arabisch, Englisch und Deutsch, auf WhatsApp, am Telefon, per E-Mail und auf Instagram. Er antwortet im Ton Ihres Unternehmens und wechselt die Sprache, wenn der Kunde es tut.",
+    "faq.q12": "Mit welchen Werkzeugen ist der Agent verbunden?",
+    "faq.a12": "Mit Ihrem Kalender und Ihrem CRM, damit Termine und Gespräche dort landen, wo Ihr Team ohnehin arbeitet. Über Automationen auf Basis von n8n binden wir Ihre übrigen Werkzeuge an. Welche Anbindungen Ihr Projekt braucht, legen wir im Erstgespräch fest.",
+    "faq.q13": "Was passiert, wenn ein Mensch gebraucht wird?",
+    "faq.a13": "Der Agent kennt die Grenzen seiner Rolle, wie ein guter Concierge. Braucht eine Anfrage einen Menschen, übergibt er an Ihr Team, mit einer kurzen Zusammenfassung des Gesprächs. So muss niemand den Kunden zweimal fragen.",
     "contact.h2": "Kostenloses<br/>Kennenlerngespräch.",
     "contact.sub": "Wir zeigen Ihnen in 20 Minuten, wo in Ihrem Betrieb der größte Hebel liegt. Unverbindlich und kostenlos.",
     "contact.steps": "So geht es weiter",
@@ -3466,6 +3517,16 @@ const T = {
     "faq.a7": "يعتمد على النطاق. نبدأ بمكالمة تعارف مجانية، ثم نقدّم لك عرضاً محدداً بعدها.",
     "faq.q8": "هل تستخدم HYBOTE واجهة WhatsApp Business API الرسمية؟",
     "faq.a8": "نعم. HYBOTE مزود تقني معتمد لمنصة واتساب للأعمال. تُمنح الصلاحيات عبر Meta، ويُتفق على القنوات والأذونات والتكاملات المطلوبة لمشروعك.",
+    "faq.q9": "ما الفرق بين وكيل الذكاء الاصطناعي وروبوت المحادثة؟",
+    "faq.a9": "روبوت المحادثة يجيب عن الأسئلة. أما وكلاؤنا فيتصرّفون أيضًا: يسجّلون الموعد في تقويمك، ويرسلون التأكيد المكتوب، ويحفظون المحادثة في نظام إدارة العملاء، ويدوّنون المتابعة، ويحوّلون الطلب إلى فريقك مع ملخّص حين يلزم تدخّل شخص.",
+    "faq.q10": "ماذا تبني HYBOTE إلى جانب وكلاء الذكاء الاصطناعي؟",
+    "faq.a10": "أتمتة تُنجز العمليات بنفسها، من الاستفسار إلى نظام إدارة العملاء وعرض السعر والمتابعة. وحلول ذكاء اصطناعي مخصّصة وأدوات داخلية مبنية على بياناتك، مثل تدقيق المستندات ومساعدين لفريقك. وبرمجيات: مواقع إلكترونية وتطبيقات ويب وبوابات.",
+    "faq.q11": "هل يستطيع الوكيل الرد بالعربية والإنجليزية؟",
+    "faq.a11": "نعم. يستقبل الوكيل كل عميل بلغته، بأكثر من 50 لغة منها العربية والإنجليزية، عبر واتساب والهاتف والبريد الإلكتروني وإنستغرام. ويرد بأسلوب شركتك، ويغيّر اللغة حين يغيّرها العميل.",
+    "faq.q12": "بأي أدوات يرتبط الوكيل؟",
+    "faq.a12": "بتقويمك ونظام إدارة العملاء لديك، لتصل المواعيد والمحادثات إلى حيث يعمل فريقك أصلًا. وعبر أتمتة مبنية على n8n نربط بقية أدواتك. ونتفق على الروابط التي يحتاجها مشروعك في مرحلة تحديد النطاق.",
+    "faq.q13": "ماذا يحدث حين يلزم تدخّل شخص؟",
+    "faq.a13": "يعرف الوكيل حدود دوره، كما يعرفها الكونسيرج الجيد. وحين يحتاج الطلب إلى شخص، يحوّله إلى فريقك مع ملخّص قصير للمحادثة، فلا يضطر أحد إلى سؤال العميل مرتين.",
     "contact.h2": "احجز مكالمة<br/>تعارف مجانية.",
     "contact.sub": "سنريك في 20 دقيقة أين تكمن أكبر رافعة في عملك. بدون التزام ومجاناً.",
     "contact.steps": "كيف نمضي معًا",
@@ -4228,11 +4289,43 @@ function setLang(lang) {
 </script>
 
 
-<!-- JSON-LD: Organisation und FAQ (FAQ-Texte bei Änderungen mitziehen) -->
+<!-- JSON-LD: Organisation, Website, Seite und FAQ. WebPage, FAQPage und VideoObject schreibt build/i18n-pages.mjs je Sprache -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://hybote.ai/#website",
+  "url": "https://hybote.ai/",
+  "name": "HYBOTE",
+  "inLanguage": ["en", "de", "ar"],
+  "publisher": { "@id": "https://hybote.ai/#organization" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://hybote.ai/ar/#webpage",
+  "url": "https://hybote.ai/ar/",
+  "name": "وكالة ذكاء اصطناعي: وكلاء أذكياء وأتمتة وبرمجيات | HYBOTE",
+  "description": "وكلاء ذكاء اصطناعي يردّون على كل استفسار عبر واتساب والهاتف والبريد الإلكتروني وإنستغرام كاستقبال فندق خمس نجوم. ومعهم الأتمتة وحلول الذكاء الاصطناعي والبرمجيات.",
+  "inLanguage": "ar",
+  "isPartOf": {
+    "@id": "https://hybote.ai/#website"
+  },
+  "about": {
+    "@id": "https://hybote.ai/#organization"
+  },
+  "publisher": {
+    "@id": "https://hybote.ai/#organization"
+  }
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://hybote.ai/#organization",
   "name": "HYBOTE",
   "legalName": "Hybote AI Systems LLC",
   "url": "https://hybote.ai",
@@ -4240,6 +4333,7 @@ function setLang(lang) {
   "slogan": "The future runs on its own.",
   "founder": {
     "@type": "Person",
+    "@id": "https://hybote.ai/#founder",
     "name": "Mohamed Erassas",
     "jobTitle": "Founder",
     "image": "https://hybote.ai/media/founder-mohamed-erassas.jpg",
@@ -4258,7 +4352,19 @@ function setLang(lang) {
     "availableLanguage": ["English", "German", "Arabic"]
   },
   "areaServed": "Worldwide",
+  "knowsAbout": [
+    "AI agents",
+    "Customer service automation",
+    "WhatsApp Business Platform",
+    "AI phone agents",
+    "Business process automation",
+    "n8n",
+    "Custom AI solutions",
+    "Software development",
+    "Hospitality service standards"
+  ],
   "sameAs": [
+    "https://www.trustpilot.com/review/hybote.ai",
     "https://www.linkedin.com/in/mohamed-erassas-a83568169/",
     "https://www.facebook.com/people/Hybote/61589408136844/",
     "https://www.instagram.com/hyboteai/",
@@ -4270,6 +4376,8 @@ function setLang(lang) {
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "@id": "https://hybote.ai/ar/#faq",
+  "inLanguage": "ar",
   "mainEntity": [
     {
       "@type": "Question",
@@ -4277,6 +4385,22 @@ function setLang(lang) {
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "تبني HYBOTE وكلاء ذكاء اصطناعي يجيبون على الاستفسارات عبر واتساب والهاتف والبريد الإلكتروني ووسائل التواصل الاجتماعي، ويؤهّلون المهتمين ويحجزون المواعيد. ومن حولهم نبني الأتمتة وحلول الذكاء الاصطناعي المخصّصة والبرمجيات."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ما الفرق بين وكيل الذكاء الاصطناعي وروبوت المحادثة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "روبوت المحادثة يجيب عن الأسئلة. أما وكلاؤنا فيتصرّفون أيضًا: يسجّلون الموعد في تقويمك، ويرسلون التأكيد المكتوب، ويحفظون المحادثة في نظام إدارة العملاء، ويدوّنون المتابعة، ويحوّلون الطلب إلى فريقك مع ملخّص حين يلزم تدخّل شخص."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ماذا تبني HYBOTE إلى جانب وكلاء الذكاء الاصطناعي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "أتمتة تُنجز العمليات بنفسها، من الاستفسار إلى نظام إدارة العملاء وعرض السعر والمتابعة. وحلول ذكاء اصطناعي مخصّصة وأدوات داخلية مبنية على بياناتك، مثل تدقيق المستندات ومساعدين لفريقك. وبرمجيات: مواقع إلكترونية وتطبيقات ويب وبوابات."
       }
     },
     {
@@ -4293,6 +4417,30 @@ function setLang(lang) {
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "واتساب، والمكالمات الصوتية، والبريد الإلكتروني، والموقع، ووسائل التواصل، بأكثر من 50 لغة وبأسلوب شركتك."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يستطيع الوكيل الرد بالعربية والإنجليزية؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم. يستقبل الوكيل كل عميل بلغته، بأكثر من 50 لغة منها العربية والإنجليزية، عبر واتساب والهاتف والبريد الإلكتروني وإنستغرام. ويرد بأسلوب شركتك، ويغيّر اللغة حين يغيّرها العميل."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "بأي أدوات يرتبط الوكيل؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "بتقويمك ونظام إدارة العملاء لديك، لتصل المواعيد والمحادثات إلى حيث يعمل فريقك أصلًا. وعبر أتمتة مبنية على n8n نربط بقية أدواتك. ونتفق على الروابط التي يحتاجها مشروعك في مرحلة تحديد النطاق."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ماذا يحدث حين يلزم تدخّل شخص؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "يعرف الوكيل حدود دوره، كما يعرفها الكونسيرج الجيد. وحين يحتاج الطلب إلى شخص، يحوّله إلى فريقك مع ملخّص قصير للمحادثة، فلا يضطر أحد إلى سؤال العميل مرتين."
       }
     },
     {
