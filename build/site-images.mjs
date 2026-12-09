@@ -49,14 +49,17 @@ export const IMAGES = [
   // Hintergrund der Danke-Seite (media/danke-dawn.webp 1920×1072, -phone 900×1200) baut dieses Skript nicht, weil die
   // Dateien fest benannt und nicht an ?v= gekoppelt sind. Quelle seit 09.12.2026 danke-dawn-v2.png (Hadi im Profil zum
   // Fenster, ohne Schild): cwebp -q 80 -crop 0 10 2688 1501 -resize 1920 1072, Handy -crop 1500 0 1140 1520 -resize 900 0.
-  // Die kleinen Hadi-Clips (media/site/hadi-morning.mp4, hadi-call.mp4 samt -start/-end.webp) baut dieses Skript nicht:
-  // assets-src/film/site-clip-morning.py (Clip bell, Bilder 56–121) und site-clip-call.py (Clip turn, Bilder 30–121),
-  // beide auf Basis von assets-src/film/site_clip.py (seit 17.11.2026): Bilder aus raw-4k/*.mp4 entpacken
-  // (ffmpeg -i … %03d.png, Zählung ab 1), Skript braucht opencv-python-headless und numpy (venv außerhalb des Repos).
-  // Es richtet die Brustpartie je Bild am Schild aus, füllt eine feste Maske (Revers wird fortgesetzt, nicht übermalt),
-  // mittelt die Füllung über ±4 Bilder und schneidet 600×750 entlang einer geglätteten Bahn aus; danach
-  // ffmpeg -framerate 24 -start_number <erstes Bild> -i %03d.png -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p
-  // -movflags +faststart -an, Start- und Endbild mit cwebp -q 80. Die ?v=-Hashes der .mp4 zieht rehash() mit nach.
+  // Die kleinen Hadi-Clips (media/site/hadi-morning.mp4, hadi-call.mp4 samt -start/-end.webp) baut dieses Skript nicht.
+  // Seit 09.12.2026 neu erzeugt ohne Namensschild und mit fester Kamera (die alte Retusche über assets-src/film/site_clip.py
+  // entfällt). Quellen in assets-src/film/clips-2026-12/: morning-seedance.mp4 (Seedance 2.5, Startbild Job d926119c,
+  // 834×1112) und call-magi.mp4 (MAGI-2 mit Start- und Endbild, Jobs dfaabe10 und 1c7f4128; MAGI erweitert auf
+  // 1920×1080). Hailuo und Seedance ohne Endbild erfanden mitten im Clip wieder ein Schild: Bild für Bild prüfen.
+  //   ffmpeg -i morning-seedance.mp4 -vf "crop=832:1040:1:36,scale=720:900:flags=lanczos,setsar=1" \
+  //   ffmpeg -i call-magi.mp4        -vf "crop=864:1080:740:0,scale=720:900:flags=lanczos,setsar=1" \
+  //     -c:v libx264 -crf 22 -preset slow -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
+  //     -movflags +faststart -an hadi-<name>.mp4
+  // Start- und Endbild sind das erste und letzte Bild der fertigen Datei (cwebp -q 80), damit beim Abspielen nichts springt.
+  // Die ?v=-Hashes der .mp4 zieht rehash() mit nach (node build/site-images.mjs none).
 ];
 
 export const hashOf = (file) => createHash('sha1').update(readFileSync(file)).digest('hex').slice(0, 8);
