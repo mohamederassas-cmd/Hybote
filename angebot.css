@@ -60,6 +60,7 @@ h1 em { color: var(--accent); font-style: italic; }
 .items li { display: flex; gap: 14px; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
 .items .item-name { min-width: 0; }
 .items .item-unit { display: block; color: var(--fine); font-size: 12px; }
+.items .item-desc { display: block; color: var(--fine); font-size: 13px; margin-top: 2px; white-space: pre-line; overflow-wrap: anywhere; }
 .items .item-total { white-space: nowrap; font-weight: 400; }
 .totals { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 16px 0 0; font-size: 15px; }
 .totals dt { color: var(--muted); }

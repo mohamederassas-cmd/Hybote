@@ -102,7 +102,15 @@
     data.items.forEach(function (item) {
       var li = el('li');
       var name = el('span', 'item-name', item.name);
-      name.appendChild(el('span', 'item-unit', (item.qty && item.qty !== 1 ? item.qty + ' × ' : '') + (T[lang].unit[item.unit] || item.unit)));
+      // 11.12.2026 (HQ 4, freie Angebote): Einheit wie „Std.“ und Beschreibung je Zeile, wenn vorhanden.
+      var qty = Number(item.qty) || 0;
+      var qtyText = qty ? qty.toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB') : '';
+      var rhythm = T[lang].unit[item.unit] || item.unit;
+      var unitText = item.unit_label
+        ? qtyText + ' ' + item.unit_label + ' · ' + rhythm
+        : (qty && qty !== 1 ? qtyText + ' × ' : '') + rhythm;
+      if (item.description) name.appendChild(el('span', 'item-desc', item.description));
+      name.appendChild(el('span', 'item-unit', unitText));
       li.appendChild(name);
       li.appendChild(el('span', 'item-total', item.total || t('usage')));
       items.appendChild(li);
