@@ -1,36 +1,11 @@
 // Online-Annahme eines Angebots (22.10.2026). Daten kommen von /api/docs/* (Token aus ?d=).
 // 07.12.2026: gezeichnete Unterschrift (Finger oder Maus) als Pflicht, geht als PNG mit der Annahme mit.
-// Seitensprache = Sprache des Angebots (aus der Antwort von /api/docs/offer), vorher nur die Browser-Sprache.
+// 13.12.2026 (HQ 7 Etappe 2, Entscheidung Mohamed): die Seite ist IMMER Englisch, auch bei einem deutschen
+// Angebot oder deutschem Browser. Titel, Einleitung und Zeilen kommen weiter in der Sprache des Angebots.
 (function () {
   'use strict';
 
   var T = {
-    de: {
-      secure: 'Persönlicher Link', loading: 'Ihr Angebot wird geladen …',
-      errorEyebrow: 'Link nicht verfügbar', errorTitle: 'Dieser Link ist nicht mehr gültig.',
-      errorBody: 'Das Angebot ist abgelaufen, wurde durch eine neue Fassung ersetzt oder der Link ist unvollständig. Schreiben Sie uns kurz, wir senden Ihnen gern einen neuen Link.',
-      itemsTitle: 'Leistungen', net: 'Alle Preise netto zuzüglich etwaiger Steuern und Abgaben.',
-      docsTitle: 'Ihre Unterlagen', docsHint: 'Bitte lesen Sie die Unterlagen vor der Annahme. Mit der Annahme gelten alle hier aufgeführten Dokumente als vereinbart.',
-      acceptTitle: 'Angebot annehmen', name: 'Vor- und Nachname', role: 'Funktion', email: 'E-Mail für die Bestätigung',
-      acceptBtn: 'Angebot verbindlich annehmen',
-      acceptFine: 'Mit dem Klick schließen Sie den Vertrag elektronisch. Als Nachweis speichern wir Name, Funktion, E-Mail, Ihre Unterschrift, Zeitpunkt, IP-Adresse und die Prüfsummen der Dokumente. Sie erhalten eine Bestätigung mit allen Unterlagen und dem unterschriebenen Angebot per E-Mail.',
-      signature: 'Unterschrift', signatureHint: 'Mit Finger oder Maus hier unterschreiben', signatureClear: 'Löschen',
-      errSignature: 'Bitte im Feld unterschreiben.',
-      declineToggle: 'Angebot ablehnen', declineReason: 'Grund (optional)', declineBtn: 'Ablehnung senden', privacy: 'Datenschutz',
-      eyebrow: 'Angebot {n}', forCompany: 'für {c}', validUntil: 'gültig bis {d}', from: 'von {p}',
-      oneTime: 'Einmalig', monthly: 'Monatlich', usage: 'nach Nutzung', unit: { einmalig: 'einmalig', monatlich: 'monatlich', nutzung: 'nach Nutzung' },
-      view: 'Ansehen', download: 'Herunterladen', kb: '{k} KB',
-      confirm: 'Ich bin berechtigt, {c} zu vertreten, habe die oben aufgeführten Unterlagen gelesen und nehme das Angebot {n} verbindlich an.',
-      errName: 'Bitte Vor- und Nachname und Funktion angeben.', errEmail: 'Bitte eine gültige E-Mail-Adresse angeben.', errConfirm: 'Bitte die Bestätigung ankreuzen.',
-      errGeneric: 'Das hat nicht geklappt. Bitte in einer Minute erneut versuchen oder an merassas@hybote.ai schreiben.',
-      sending: 'Wird übermittelt …',
-      acceptedTitle: 'Vielen Dank, das Angebot ist angenommen.',
-      acceptedBody: 'Angenommen am {d}{by}. Die Bestätigung mit allen Unterlagen, dem unterschriebenen Angebot und dem Annahmeprotokoll erhalten Sie in Kürze per E-Mail. Wir melden uns zum Start.',
-      by: ' von {n}',
-      declinedTitle: 'Sie haben das Angebot abgelehnt.',
-      declinedBody: 'Danke für Ihre Rückmeldung. Wenn sich etwas ändert, schreiben Sie uns jederzeit an merassas@hybote.ai.',
-      declineConfirm: 'Angebot wirklich ablehnen?'
-    },
     en: {
       secure: 'Personal link', loading: 'Loading your proposal …',
       errorEyebrow: 'Link unavailable', errorTitle: 'This link is no longer valid.',
@@ -60,7 +35,7 @@
   };
 
   var token = new URLSearchParams(window.location.search).get('d') || '';
-  var lang = (navigator.language || '').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
+  var lang = 'en';
   var data = null;
 
   function t(key, vars) {
@@ -77,7 +52,7 @@
   function fmtDate(iso) {
     if (!iso) return '';
     var d = new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso);
-    return d.toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   }
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -104,7 +79,7 @@
       var name = el('span', 'item-name', item.name);
       // 11.12.2026 (HQ 4, freie Angebote): Einheit wie „Std.“ und Beschreibung je Zeile, wenn vorhanden.
       var qty = Number(item.qty) || 0;
-      var qtyText = qty ? qty.toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB') : '';
+      var qtyText = qty ? qty.toLocaleString('en-GB') : '';
       var rhythm = T[lang].unit[item.unit] || item.unit;
       var unitText = item.unit_label
         ? qtyText + ' ' + item.unit_label + ' · ' + rhythm
@@ -278,7 +253,6 @@
     .then(function (json) {
       if (!json || !json.ok) { show('view-error'); return; }
       data = json;
-      lang = json.language === 'de' ? 'de' : 'en';
       applyStatic();
       renderOffer();
       if (data.state === 'open') initPad();

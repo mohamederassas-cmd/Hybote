@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; upgrade-insecure-requests" />
@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#EDF1F5" />
-  <title>HYBOTE – Angebot</title>
+  <title>HYBOTE – Proposal</title>
   <link rel="icon" href="data:," />
   <link href="/fonts/fonts.css" rel="stylesheet" />
   <link rel="stylesheet" href="angebot.css" />
@@ -18,19 +18,19 @@
       <a href="/" class="brand-link" aria-label="HYBOTE">
         <img src="/logo-black.png" class="brand-logo" alt="HYBOTE" width="1400" height="227" />
       </a>
-      <span class="header-note" data-i18n="secure">Persönlicher Link</span>
+      <span class="header-note" data-i18n="secure">Personal link</span>
     </div>
   </header>
 
   <main class="offer-main" aria-live="polite">
     <section id="view-loading" class="state-view">
-      <p class="muted" data-i18n="loading">Ihr Angebot wird geladen …</p>
+      <p class="muted" data-i18n="loading">Loading your proposal …</p>
     </section>
 
     <section id="view-error" class="state-view" hidden>
-      <div class="eyebrow" data-i18n="errorEyebrow">Link nicht verfügbar</div>
-      <h1 data-i18n="errorTitle">Dieser Link ist nicht mehr gültig.</h1>
-      <p class="intro-copy" data-i18n="errorBody">Das Angebot ist abgelaufen, wurde durch eine neue Fassung ersetzt oder der Link ist unvollständig. Schreiben Sie uns kurz, wir senden Ihnen gern einen neuen Link.</p>
+      <div class="eyebrow" data-i18n="errorEyebrow">Link unavailable</div>
+      <h1 data-i18n="errorTitle">This link is no longer valid.</h1>
+      <p class="intro-copy" data-i18n="errorBody">The proposal has expired, has been replaced by a new version, or the link is incomplete. Drop us a line and we will gladly send you a new link.</p>
       <p><a href="mailto:merassas@hybote.ai">merassas@hybote.ai</a></p>
     </section>
 
@@ -45,44 +45,44 @@
       <div class="offer-grid">
         <div class="col">
           <section class="card" aria-labelledby="items-title">
-            <h2 id="items-title" data-i18n="itemsTitle">Leistungen</h2>
+            <h2 id="items-title" data-i18n="itemsTitle">Services</h2>
             <ul class="items" id="offer-items"></ul>
             <dl class="totals" id="offer-totals"></dl>
-            <p class="fine" data-i18n="net">Alle Preise netto zuzüglich etwaiger Steuern und Abgaben.</p>
+            <p class="fine" data-i18n="net">All prices net, plus any applicable taxes and duties.</p>
           </section>
 
           <section class="card" aria-labelledby="docs-title">
-            <h2 id="docs-title" data-i18n="docsTitle">Ihre Unterlagen</h2>
-            <p class="fine" data-i18n="docsHint">Bitte lesen Sie die Unterlagen vor der Annahme. Mit der Annahme gelten alle hier aufgeführten Dokumente als vereinbart.</p>
+            <h2 id="docs-title" data-i18n="docsTitle">Your documents</h2>
+            <p class="fine" data-i18n="docsHint">Please read the documents before accepting. On acceptance, all documents listed here form part of the agreement.</p>
             <ul class="docs" id="offer-docs"></ul>
           </section>
         </div>
 
         <div class="col">
           <section class="card card-accept" id="accept-card" aria-labelledby="accept-title">
-            <h2 id="accept-title" data-i18n="acceptTitle">Angebot annehmen</h2>
+            <h2 id="accept-title" data-i18n="acceptTitle">Accept the proposal</h2>
             <form id="accept-form" novalidate>
-              <label class="field"><span data-i18n="name">Vor- und Nachname</span><input id="f-name" name="name" autocomplete="name" required minlength="3" maxlength="120" /></label>
-              <label class="field"><span data-i18n="role">Funktion</span><input id="f-role" name="role" autocomplete="organization-title" required maxlength="120" /></label>
-              <label class="field"><span data-i18n="email">E-Mail für die Bestätigung</span><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+              <label class="field"><span data-i18n="name">Full name</span><input id="f-name" name="name" autocomplete="name" required minlength="3" maxlength="120" /></label>
+              <label class="field"><span data-i18n="role">Position</span><input id="f-role" name="role" autocomplete="organization-title" required maxlength="120" /></label>
+              <label class="field"><span data-i18n="email">Email for the confirmation</span><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" /></label>
               <div class="field sig-field">
-                <div class="sig-head"><span id="sig-label" data-i18n="signature">Unterschrift</span><button type="button" class="btn-link" id="sig-clear" data-i18n="signatureClear">Löschen</button></div>
+                <div class="sig-head"><span id="sig-label" data-i18n="signature">Signature</span><button type="button" class="btn-link" id="sig-clear" data-i18n="signatureClear">Clear</button></div>
                 <div class="sig-pad" id="sig-pad">
                   <canvas id="sig-canvas" role="img" aria-labelledby="sig-label sig-hint"></canvas>
                   <span class="sig-line" aria-hidden="true"></span>
-                  <span class="sig-hint" id="sig-hint" data-i18n="signatureHint">Mit Finger oder Maus hier unterschreiben</span>
+                  <span class="sig-hint" id="sig-hint" data-i18n="signatureHint">Sign here with your finger or mouse</span>
                 </div>
               </div>
               <label class="check"><input id="f-confirm" type="checkbox" required /><span id="confirm-text"></span></label>
               <p class="form-error" id="form-error" role="alert" hidden></p>
-              <button type="submit" class="btn-primary" id="accept-btn" data-i18n="acceptBtn">Angebot verbindlich annehmen</button>
-              <p class="fine" data-i18n="acceptFine">Mit dem Klick schließen Sie den Vertrag elektronisch. Als Nachweis speichern wir Name, Funktion, E-Mail, Ihre Unterschrift, Zeitpunkt, IP-Adresse und die Prüfsummen der Dokumente. Sie erhalten eine Bestätigung mit allen Unterlagen und dem unterschriebenen Angebot per E-Mail.</p>
+              <button type="submit" class="btn-primary" id="accept-btn" data-i18n="acceptBtn">Accept the proposal (binding)</button>
+              <p class="fine" data-i18n="acceptFine">By clicking, you conclude the agreement electronically. As evidence we store your name, position, email, your signature, time, IP address and the checksums of the documents. You will receive a confirmation with all documents and the signed proposal by email.</p>
             </form>
             <div class="decline">
-              <button type="button" class="btn-link" id="decline-toggle" data-i18n="declineToggle">Angebot ablehnen</button>
+              <button type="button" class="btn-link" id="decline-toggle" data-i18n="declineToggle">Decline the proposal</button>
               <form id="decline-form" hidden>
-                <label class="field"><span data-i18n="declineReason">Grund (optional)</span><textarea id="f-reason" rows="3" maxlength="500"></textarea></label>
-                <button type="submit" class="btn-secondary" id="decline-btn" data-i18n="declineBtn">Ablehnung senden</button>
+                <label class="field"><span data-i18n="declineReason">Reason (optional)</span><textarea id="f-reason" rows="3" maxlength="500"></textarea></label>
+                <button type="submit" class="btn-secondary" id="decline-btn" data-i18n="declineBtn">Send decline</button>
               </form>
             </div>
           </section>
@@ -99,7 +99,7 @@
 
   <footer class="site-footer">
     <span>Hybote AI Systems LLC · 30 N Gould St, Ste R, Sheridan, Wyoming 82801, USA</span>
-    <a href="/datenschutz.html" data-i18n="privacy">Datenschutz</a>
+    <a href="/datenschutz.html" data-i18n="privacy">Privacy</a>
   </footer>
 
   <script src="angebot.js" defer></script>

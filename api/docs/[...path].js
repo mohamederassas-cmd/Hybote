@@ -159,7 +159,7 @@ async function file(request, response) {
   if (!doc) return json(response, 404, { ok: false, code: 'UNAVAILABLE' });
   const result = await get(doc.url, { access: 'private', token: blobToken() });
   if (!result || result.statusCode !== 200) return json(response, 404, { ok: false, code: 'UNAVAILABLE' });
-  const name = `${ctx.manifest.number} ${String(doc.title || 'Dokument').replace(/[^\p{L}\p{N} ._-]+/gu, '').slice(0, 80)}.pdf`;
+  const name = `${ctx.manifest.number} ${String(doc.title || 'Document').replace(/[^\p{L}\p{N} ._-]+/gu, '').slice(0, 80)}.pdf`;
   response.setHeader('Content-Type', 'application/pdf');
   response.setHeader('Content-Disposition', `${request.query.download ? 'attachment' : 'inline'}; filename*=UTF-8''${encodeURIComponent(name)}`);
   response.setHeader('Cache-Control', 'private, no-store, max-age=0');
