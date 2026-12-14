@@ -114,20 +114,44 @@ test('sealed token opens only for its own tenant, not when tampered, expired or 
   assert.equal(openReplyToken(sealed, 'tenant-a'), null);
 });
 
-test('storeReplyToken creates the reply column once and upserts only the copy', async () => {
+test('storeReplyToken writes the copy directly when the column exists, without touching columns', async () => {
   const calls = [];
   global.fetch = async (url, options = {}) => {
     calls.push({ url: String(url), method: options.method || 'GET', body: options.body ? JSON.parse(options.body) : null });
-    if (String(url).endsWith('/columns') && (options.method || 'GET') === 'GET') return jsonResponse({ data: [{ name: 'tenant_key' }, { name: 'status' }] });
+    if (String(url).includes('/columns')) throw new Error('columns must not be touched');
     return jsonResponse({ ok: true });
   };
   await storeReplyToken('tenant-store', 'v1.sealed');
+  const upserts = calls.filter((c) => c.url.endsWith('/rows/upsert'));
+  assert.equal(upserts.length, 1);
+  assert.equal(upserts[0].body.data.reply_token_enc, 'v1.sealed');
+  assert.equal(upserts[0].body.filter.filters[0].value, 'tenant-store');
+  assert.deepEqual(Object.keys(upserts[0].body.data).sort(), ['reply_token_enc', 'tenant_key', 'updated_at']);
+});
+
+test('storeReplyToken creates a missing column and writes again once', async () => {
+  const calls = [];
+  let upsertCount = 0;
+  global.fetch = async (url, options = {}) => {
+    const method = options.method || 'GET';
+    calls.push({ url: String(url), method, body: options.body ? JSON.parse(options.body) : null });
+    if (String(url).endsWith('/rows/upsert')) { upsertCount += 1; return upsertCount === 1 ? jsonResponse({ message: 'unknown column reply_token_enc' }, 400) : jsonResponse({ ok: true }); }
+    if (String(url).endsWith('/columns') && method === 'GET') return jsonResponse({ data: [{ name: 'tenant_key' }] });
+    return jsonResponse({ ok: true });
+  };
+  await storeReplyToken('tenant-missing-col', 'v1.sealed');
   const post = calls.find((c) => c.url.endsWith('/columns') && c.method === 'POST');
   assert.deepEqual(post.body, { name: 'reply_token_enc', type: 'string' });
-  const upsert = calls.find((c) => c.url.endsWith('/rows/upsert'));
-  assert.equal(upsert.body.data.reply_token_enc, 'v1.sealed');
-  assert.equal(upsert.body.filter.filters[0].value, 'tenant-store');
-  assert.deepEqual(Object.keys(upsert.body.data).sort(), ['reply_token_enc', 'tenant_key', 'updated_at']);
+  assert.equal(upsertCount, 2);
+});
+
+test('storeReplyToken reports the error when the column cannot be created', async () => {
+  global.fetch = async (url, options = {}) => {
+    if (String(url).endsWith('/rows/upsert')) return jsonResponse({ message: 'unknown column' }, 400);
+    if (String(url).includes('/columns')) return jsonResponse({ message: 'Forbidden' }, 403);
+    return jsonResponse({ ok: true });
+  };
+  await assert.rejects(storeReplyToken('tenant-no-scope', 'v1.sealed'), (error) => error.message === 'N8N_API_ERROR' && error.status === 400 && error.columnStatus === 403);
 });
 
 // ---------- Live-Ansicht ----------

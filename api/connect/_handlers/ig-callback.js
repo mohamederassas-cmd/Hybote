@@ -2,9 +2,10 @@
 // (subscribed_apps) → Profil lesen → n8n-Credential (httpQueryAuth) → Zeile in ig_tenants → zurueck zur Kundenseite.
 // Der Token verlaesst n8n nie. Query Auth statt Bearer-Header (01.11.2026): refresh_access_token nimmt den Token nur
 // als Parameter access_token, sonst scheitert die woechentliche Verlaengerung im Tower-Workflow.
+const crypto = require('node:crypto');
 const { verifyInviteToken } = require('../../meta/_invite.js');
 const { verifyState, parseCookies, safeEqual, redirectToPage, clientFingerprint, queryOf, baseUrl } = require('../_state.js');
-const { configured, ensureCredential } = require('../_n8n.js');
+const { configured, ensureCredential, writeAuditRow } = require('../_n8n.js');
 const { connectInstagram, failInstagram, storeReplyToken } = require('../_igTenant.js');
 const { sealReplyToken } = require('../_igToken.js');
 const { SCOPE } = require('./ig-start.js');
@@ -60,7 +61,16 @@ module.exports = async function handler(request, response) {
     // Antwortfeld (14.12.2026): verschluesselte Kopie fuer Live-Ansicht und „Send reply“ auf dieser Seite.
     // Nur mit IG_TOKEN_KEY; scheitert es, bleibt die Verbindung trotzdem gueltig (Seite zeigt dann den alten Weg).
     const sealed = sealReplyToken({ tenantKey: invite.tenantKey, token: long.access_token, expiresAt: expiresAt ? expiresAt.getTime() : 0 });
-    if (sealed) await storeReplyToken(invite.tenantKey, sealed).catch(() => null);
+    // Scheitert das Speichern, sichtbar machen (Log + Protokollzeile, nie der Token), statt still weiterzumachen.
+    if (sealed) {
+      await storeReplyToken(invite.tenantKey, sealed).catch(async (error) => {
+        const detail = `${error.message}:${error.status || ''}:${error.detail || ''}:col${error.columnStatus || ''}`.slice(0, 300);
+        console.warn(`ig_reply_copy_failed tenant=${invite.tenantKey} ${detail}`);
+        await writeAuditRow({ event_id: crypto.randomUUID(), at: new Date().toISOString(), ip_hash: fingerprint || '', invite_id: invite.inviteId, company_name: invite.company, waba_id: '', phone_number_id: '', outcome: 'IG_REPLY_COPY_FAILED', detail }).catch(() => null);
+      });
+    } else {
+      console.warn(`ig_reply_copy_skipped tenant=${invite.tenantKey} key_missing`);
+    }
     // Benutzername und Kontotyp zeigt die Erfolgsseite (Nutzung von instagram_business_basic, sichtbar fuer das App Review).
     return redirectToPage(response, inviteToken, { result: 'ok', account: username, type: String(profile.account_type || '') });
   } catch (error) {

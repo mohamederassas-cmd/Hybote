@@ -68,12 +68,14 @@ async function ensureReplyColumn(tableId) {
   replyColumnReady = tableId;
 }
 
-/** Legt die verschluesselte Kopie an die Mandantenzeile (leer = Kopie entfernen). */
+/** Legt die verschluesselte Kopie an die Mandantenzeile (leer = Kopie entfernen).
+ *  Erst direkt schreiben: der n8n-Schluessel der Webseite darf Zeilen schreiben, aber evtl. keine Spalten anlegen
+ *  (Live-Test 14.12.2026: Spalte fehlte, das Anlegen scheiterte still). Nur wenn das Schreiben scheitert, wird die
+ *  Spalte angelegt und einmal neu geschrieben; der letzte Fehler geht an den Aufrufer. */
 async function storeReplyToken(tenantKey, sealed) {
   if (!tenantKey) return;
   const tableId = await igTableId();
-  await ensureReplyColumn(tableId);
-  await n8nJson(`data-tables/${encodeURIComponent(tableId)}/rows/upsert`, {
+  const write = () => n8nJson(`data-tables/${encodeURIComponent(tableId)}/rows/upsert`, {
     method: 'POST',
     body: JSON.stringify({
       filter: { type: 'and', filters: [{ columnName: 'tenant_key', condition: 'eq', value: tenantKey }] },
@@ -82,6 +84,14 @@ async function storeReplyToken(tenantKey, sealed) {
       dryRun: false
     })
   });
+  try {
+    await write();
+  } catch (firstError) {
+    replyColumnReady = '';
+    const columnError = await ensureReplyColumn(tableId).then(() => null, (error) => error);
+    if (columnError) { firstError.columnStatus = columnError.status || ''; throw firstError; }
+    await write();
+  }
 }
 
 /** Liest die Mandantenzeile aus ig_tenants anhand tenant_key. Seit 14.12.2026 kann sie die verschluesselte
