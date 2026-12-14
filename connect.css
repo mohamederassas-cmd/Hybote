@@ -232,7 +232,64 @@ input[type="password"]:focus { border-color: rgba(56, 189, 248, 0.75); box-shado
   overflow-wrap: anywhere;
 }
 
+/* ---- Antwortfeld (14.12.2026): Antwort von Hand aus HYBOTE ---- */
+.ig-account-line { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.ig-account-line > span::after { content: ':'; }
+.ig-account-line strong { margin-inline-start: 4px; font-weight: 600; color: var(--text); }
+.ig-reauth {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  margin: 14px 20px 0; padding: 12px 14px;
+  border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 12px; background: rgba(251, 191, 36, 0.07);
+}
+.ig-reauth p { margin: 0; font-size: 12px; line-height: 1.6; color: #fde68a; }
+.ig-reauth .secondary-button { min-height: 38px; }
+.ig-msg--hybote {
+  align-self: flex-end;
+  border-color: rgba(125, 211, 252, 0.7);
+  background: rgba(56, 189, 248, 0.16);
+}
+.ig-msg--hybote .ig-msg-badge { color: #e0f2fe; }
+.ig-composer {
+  display: grid;
+  gap: 10px;
+  padding: 14px 18px 16px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(12, 18, 34, 0.55);
+}
+.ig-composer[hidden] { display: none; }
+.ig-composer-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 11px; }
+.ig-composer-as { font-weight: 500; color: var(--accent-light); }
+.ig-composer-window { color: var(--muted); }
+.ig-reply-text {
+  width: 100%;
+  min-height: 78px;
+  resize: vertical;
+  padding: 11px 13px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 10px;
+  outline: none;
+  color: var(--text);
+  background: rgba(7, 11, 22, 0.7);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.ig-reply-text:focus { border-color: rgba(56, 189, 248, 0.75); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.09); }
+.ig-reply-text:disabled { opacity: 0.5; cursor: not-allowed; }
+.ig-composer-closed { margin: 0; font-size: 12px; line-height: 1.6; color: #fde68a; }
+.ig-composer-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.ig-reply-counter { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ig-reply-counter.is-over { color: var(--danger); }
+.ig-send-hint { flex: 1 1 auto; font-size: 11px; color: var(--muted); }
+.ig-send-btn { min-height: 42px; margin-top: 0; padding: 0 20px; }
+.ig-reply-status { font-size: 12px; line-height: 1.55; }
+.ig-reply-status.is-success { color: #a7f3d0; }
+.ig-reply-status.is-error { color: var(--danger); }
+.ig-reply-status.is-warning { color: #fde68a; }
+
 @media (max-width: 720px) {
+  .ig-send-hint { display: none; }
+  .ig-send-btn { flex: 1 1 100%; }
   .ig-inbox-grid { grid-template-columns: 1fr; }
   .ig-thread-sidebar { border-inline-end: 0; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
   .ig-thread-list { max-height: 180px; }

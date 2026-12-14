@@ -15,6 +15,8 @@ const routes = {
   'ig/start': require('./_handlers/ig-start.js'),
   'ig/callback': require('./_handlers/ig-callback.js'),
   'ig/messages': require('./_handlers/ig-messages.js'),
+  // Antwortfeld (14.12.2026): Antwort von Hand aus HYBOTE, Nachweis fuer das Meta App Review.
+  'ig/reply': require('./_handlers/ig-reply.js'),
   'ig/complete': require('./_handlers/ig-complete.js'),
   // Video-Aufrufe aus den Erstmails des Sales Pilot (16.10.2026), Seite /v/<code>.
   'video-view': require('./_handlers/video-view.js'),

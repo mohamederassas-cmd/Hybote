@@ -170,6 +170,76 @@
     }
   };
 
+  // Antwortfeld (14.12.2026): Texte fuer Live-Ansicht direkt von Instagram und „Send reply“.
+  const igReplyTexts = {
+    en: {
+      igConnectedAccount: 'Connected Instagram account', igLivePill: 'Live · Instagram API', igInboxSubLive: 'Read your Instagram Direct conversations and reply from HYBOTE',
+      igEmptyLiveBody: 'No conversations yet. Send a Direct message to the connected account. It appears here within a few seconds and you can reply right away.',
+      igRoleCustomer: 'Customer · Instagram Direct', igRoleOwnerLive: 'Your account · sent in Instagram', igRoleHybote: 'You · sent from HYBOTE (Instagram Send API)',
+      igReplyingAs: 'Replying as {account} to {to}', igWindowOpen: 'Reply window open until {time}',
+      igWindowClosed: 'Instagram allows replies only within 24 hours of the customer’s last message. Please reply in the Instagram app.',
+      igReplyPlaceholder: 'Write a reply …', igSendReply: 'Send reply', igSending: 'Sending …', igReplySent: 'Sent. The reply is now in the customer’s Instagram inbox.', igSendHint: 'Ctrl + Enter to send',
+      igErrWindow: 'The 24-hour reply window has closed. Please reply in the Instagram app.', igErrReauth: 'Please reconnect Instagram to reply from here.',
+      igErrUnknown: 'It is unclear whether the reply was sent. Please check Instagram before sending again.', igErrTooLong: 'The reply can have at most 1000 characters.',
+      igErrEmpty: 'Please write a reply first.', igErrThread: 'This conversation could not be found. Please refresh.',
+      igErrPermission: 'Instagram did not allow this reply (missing permission). Please reconnect Instagram.', igErrBusy: 'Instagram is busy right now. Please try again in a minute.',
+      igErrSend: 'The reply could not be sent. Please try again.', igReauthBody: 'To read and reply to conversations here, please reconnect Instagram once.', igReauthButton: 'Reconnect Instagram'
+    },
+    de: {
+      igConnectedAccount: 'Verbundenes Instagram-Konto', igLivePill: 'Live · Instagram-API', igInboxSubLive: 'Instagram-Direktnachrichten lesen und direkt aus HYBOTE antworten',
+      igEmptyLiveBody: 'Noch keine Gespräche. Senden Sie eine Direktnachricht an das verbundene Konto. Sie erscheint hier nach wenigen Sekunden und Sie können sofort antworten.',
+      igRoleCustomer: 'Kunde · Instagram Direct', igRoleOwnerLive: 'Ihr Konto · in Instagram gesendet', igRoleHybote: 'Sie · aus HYBOTE gesendet (Instagram Send API)',
+      igReplyingAs: 'Antwort als {account} an {to}', igWindowOpen: 'Antworten möglich bis {time}',
+      igWindowClosed: 'Instagram erlaubt Antworten nur innerhalb von 24 Stunden nach der letzten Kundennachricht. Bitte in der Instagram-App antworten.',
+      igReplyPlaceholder: 'Antwort schreiben …', igSendReply: 'Antwort senden', igSending: 'Wird gesendet …', igReplySent: 'Gesendet. Die Antwort ist jetzt im Instagram-Postfach des Kunden.', igSendHint: 'Strg + Enter zum Senden',
+      igErrWindow: 'Das 24-Stunden-Fenster ist geschlossen. Bitte in der Instagram-App antworten.', igErrReauth: 'Bitte Instagram neu verbinden, um von hier zu antworten.',
+      igErrUnknown: 'Unklar, ob die Antwort gesendet wurde. Bitte erst in Instagram nachsehen, bevor Sie erneut senden.', igErrTooLong: 'Die Antwort darf höchstens 1000 Zeichen haben.',
+      igErrEmpty: 'Bitte zuerst eine Antwort schreiben.', igErrThread: 'Dieses Gespräch wurde nicht gefunden. Bitte aktualisieren.',
+      igErrPermission: 'Instagram hat die Antwort nicht erlaubt (fehlende Berechtigung). Bitte Instagram neu verbinden.', igErrBusy: 'Instagram ist gerade ausgelastet. Bitte in einer Minute erneut versuchen.',
+      igErrSend: 'Die Antwort konnte nicht gesendet werden. Bitte erneut versuchen.', igReauthBody: 'Um Gespräche hier zu lesen und zu beantworten, verbinden Sie Instagram bitte einmal neu.', igReauthButton: 'Instagram neu verbinden'
+    },
+    ar: {
+      igConnectedAccount: 'حساب إنستغرام المتصل', igLivePill: 'مباشر · Instagram API', igInboxSubLive: 'اقرأوا محادثات إنستغرام المباشرة وردّوا عليها من HYBOTE',
+      igEmptyLiveBody: 'لا توجد محادثات بعد. أرسلوا رسالة مباشرة إلى الحساب المتصل، وستظهر هنا خلال ثوانٍ ويمكنكم الرد فوراً.',
+      igRoleCustomer: 'العميل · رسالة إنستغرام', igRoleOwnerLive: 'حسابكم · أُرسلت من إنستغرام', igRoleHybote: 'أنتم · أُرسلت من HYBOTE (Instagram Send API)',
+      igReplyingAs: 'الرد باسم {account} إلى {to}', igWindowOpen: 'يمكن الرد حتى {time}',
+      igWindowClosed: 'يسمح إنستغرام بالرد فقط خلال 24 ساعة من آخر رسالة للعميل. يرجى الرد من تطبيق إنستغرام.',
+      igReplyPlaceholder: 'اكتبوا رداً …', igSendReply: 'إرسال الرد', igSending: 'جارٍ الإرسال …', igReplySent: 'تم الإرسال. الرد موجود الآن في صندوق رسائل العميل على إنستغرام.', igSendHint: 'Ctrl + Enter للإرسال',
+      igErrWindow: 'انتهت مهلة الـ 24 ساعة للرد. يرجى الرد من تطبيق إنستغرام.', igErrReauth: 'يرجى إعادة ربط إنستغرام للرد من هنا.',
+      igErrUnknown: 'من غير الواضح ما إذا تم إرسال الرد. يرجى التحقق في إنستغرام قبل الإرسال مرة أخرى.', igErrTooLong: 'يجب ألا يتجاوز الرد 1000 حرف.',
+      igErrEmpty: 'يرجى كتابة رد أولاً.', igErrThread: 'تعذر العثور على هذه المحادثة. يرجى التحديث.',
+      igErrPermission: 'لم يسمح إنستغرام بهذا الرد (صلاحية مفقودة). يرجى إعادة ربط إنستغرام.', igErrBusy: 'إنستغرام مشغول حالياً. يرجى المحاولة بعد دقيقة.',
+      igErrSend: 'تعذر إرسال الرد. يرجى المحاولة مرة أخرى.', igReauthBody: 'لقراءة المحادثات والرد عليها هنا، يرجى إعادة ربط إنستغرام مرة واحدة.', igReauthButton: 'إعادة ربط إنستغرام'
+    },
+    ru: {
+      igConnectedAccount: 'Подключённый аккаунт Instagram', igLivePill: 'Онлайн · Instagram API', igInboxSubLive: 'Читайте диалоги Instagram Direct и отвечайте прямо из HYBOTE',
+      igEmptyLiveBody: 'Диалогов пока нет. Отправьте личное сообщение на подключённый аккаунт: оно появится здесь через несколько секунд, и вы сможете сразу ответить.',
+      igRoleCustomer: 'Клиент · Instagram Direct', igRoleOwnerLive: 'Ваш аккаунт · отправлено в Instagram', igRoleHybote: 'Вы · отправлено из HYBOTE (Instagram Send API)',
+      igReplyingAs: 'Ответ от {account} для {to}', igWindowOpen: 'Ответить можно до {time}',
+      igWindowClosed: 'Instagram разрешает отвечать только в течение 24 часов после последнего сообщения клиента. Пожалуйста, ответьте в приложении Instagram.',
+      igReplyPlaceholder: 'Напишите ответ …', igSendReply: 'Отправить ответ', igSending: 'Отправка …', igReplySent: 'Отправлено. Ответ уже во входящих клиента в Instagram.', igSendHint: 'Ctrl + Enter для отправки',
+      igErrWindow: '24-часовое окно для ответа закрыто. Пожалуйста, ответьте в приложении Instagram.', igErrReauth: 'Пожалуйста, переподключите Instagram, чтобы отвечать отсюда.',
+      igErrUnknown: 'Неясно, был ли отправлен ответ. Проверьте Instagram, прежде чем отправлять снова.', igErrTooLong: 'Ответ может содержать не более 1000 символов.',
+      igErrEmpty: 'Сначала напишите ответ.', igErrThread: 'Этот диалог не найден. Пожалуйста, обновите страницу.',
+      igErrPermission: 'Instagram не разрешил этот ответ (нет разрешения). Пожалуйста, переподключите Instagram.', igErrBusy: 'Instagram сейчас перегружен. Попробуйте через минуту.',
+      igErrSend: 'Не удалось отправить ответ. Попробуйте ещё раз.', igReauthBody: 'Чтобы читать диалоги и отвечать здесь, пожалуйста, один раз переподключите Instagram.', igReauthButton: 'Переподключить Instagram'
+    },
+    fr: {
+      igConnectedAccount: 'Compte Instagram connecté', igLivePill: 'En direct · API Instagram', igInboxSubLive: 'Lisez vos conversations Instagram Direct et répondez depuis HYBOTE',
+      igEmptyLiveBody: 'Aucune conversation pour le moment. Envoyez un message direct au compte connecté : il apparaît ici en quelques secondes et vous pouvez répondre immédiatement.',
+      igRoleCustomer: 'Client · Instagram Direct', igRoleOwnerLive: 'Votre compte · envoyé depuis Instagram', igRoleHybote: 'Vous · envoyé depuis HYBOTE (Instagram Send API)',
+      igReplyingAs: 'Réponse en tant que {account} à {to}', igWindowOpen: 'Réponse possible jusqu’au {time}',
+      igWindowClosed: 'Instagram n’autorise les réponses que dans les 24 heures suivant le dernier message du client. Veuillez répondre dans l’application Instagram.',
+      igReplyPlaceholder: 'Écrire une réponse …', igSendReply: 'Envoyer la réponse', igSending: 'Envoi …', igReplySent: 'Envoyé. La réponse se trouve maintenant dans la messagerie Instagram du client.', igSendHint: 'Ctrl + Entrée pour envoyer',
+      igErrWindow: 'Le délai de réponse de 24 heures est dépassé. Veuillez répondre dans l’application Instagram.', igErrReauth: 'Veuillez reconnecter Instagram pour répondre depuis cette page.',
+      igErrUnknown: 'Impossible de savoir si la réponse a été envoyée. Vérifiez Instagram avant de renvoyer.', igErrTooLong: 'La réponse ne peut pas dépasser 1000 caractères.',
+      igErrEmpty: 'Veuillez d’abord écrire une réponse.', igErrThread: 'Cette conversation est introuvable. Veuillez actualiser.',
+      igErrPermission: 'Instagram n’a pas autorisé cette réponse (autorisation manquante). Veuillez reconnecter Instagram.', igErrBusy: 'Instagram est momentanément surchargé. Réessayez dans une minute.',
+      igErrSend: 'La réponse n’a pas pu être envoyée. Veuillez réessayer.', igReauthBody: 'Pour lire et répondre aux conversations ici, veuillez reconnecter Instagram une fois.', igReauthButton: 'Reconnecter Instagram'
+    }
+  };
+  Object.keys(igReplyTexts).forEach((lang) => { Object.assign(translations[lang], igReplyTexts[lang]); });
+
   const ERROR_KEYS = {
     INVITE_INVALID: 'inviteInvalid', INVITE_CHANNEL_MISMATCH: 'inviteInvalid', PROVIDER_NOT_ALLOWED: 'providerNotAllowed',
     NOT_CONFIGURED: 'notConfigured', TOO_MANY_ATTEMPTS: 'tooManyAttempts', OAUTH_DENIED: 'oauthDenied', OAUTH_FAILED: 'oauthFailed',
@@ -236,7 +306,20 @@
     return ok && payload.ok ? payload : null;
   }
 
-  const igState = { threads: [], selectedThreadId: '', seenKeys: null, newKeys: new Set(), pollTimer: null, account: null };
+  // Von hier gesendete Nachrichten (Kennung aus der Send API) bleiben fuer die Sitzung als „aus HYBOTE gesendet“ markiert.
+  const SENT_KEY = 'hybote_ig_sent';
+  function loadSentIds() {
+    try { return new Set(JSON.parse(window.sessionStorage.getItem(SENT_KEY) || '[]').filter((v) => typeof v === 'string')); } catch (_error) { return new Set(); }
+  }
+  function saveSentIds() {
+    try { window.sessionStorage.setItem(SENT_KEY, JSON.stringify(Array.from(igState.sentIds).slice(-200))); } catch (_error) { /* privates Fenster */ }
+  }
+  const igState = {
+    threads: [], selectedThreadId: '', seenKeys: null, newKeys: new Set(), pollTimer: null, account: null,
+    mode: 'history', replyEnabled: false, reauth: false, drafts: {}, composerThread: '', pending: [], sentIds: loadSentIds(),
+    sending: false, stickBottom: false, lastActivity: Date.now(), busyUntil: 0, loading: null
+  };
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
 
   function renderSummary(status) {
     const summary = $('connection-summary');
@@ -283,12 +366,87 @@
   }
 
   function roleBadgeText(role) {
+    const live = igState.mode === 'live';
+    if (role === 'hybote') return t('igRoleHybote');
     if (role === 'assistant') return t('igRoleAssistant');
-    if (role === 'owner') return t('igRoleOwner');
-    return t('igRoleInbound');
+    if (role === 'owner') return live ? t('igRoleOwnerLive') : t('igRoleOwner');
+    return live ? t('igRoleCustomer') : t('igRoleInbound');
+  }
+
+  // Nachrichten eines Gespraechs fuer die Anzeige: eigene Sendungen aus HYBOTE kennzeichnen, gerade gesendete
+  // (noch nicht von Instagram zurueckgemeldete) Nachrichten anhaengen.
+  function threadMessages(thread) {
+    const list = (thread.messages || []).map((msg) => (msg.role !== 'inbound' && igState.sentIds.has(msg.id) ? { ...msg, role: 'hybote' } : msg));
+    const pending = igState.pending.filter((p) => p.threadId === thread.threadId);
+    return pending.length ? list.concat(pending.map((p) => ({ id: p.id, role: 'hybote', text: p.text, createdAt: p.createdAt }))) : list;
+  }
+
+  function renderInboxChrome() {
+    const acc = igState.account;
+    const name = acc && acc.username ? `@${acc.username}${acc.accountType ? ` (${IG_TYPE_LABELS[acc.accountType] || acc.accountType})` : ''}` : '';
+    $('ig-account-name').textContent = name;
+    $('ig-account-line').hidden = !name;
+    const live = igState.mode === 'live';
+    $('ig-live-text').textContent = live ? t('igLivePill') : t('igWebhookLive');
+    $('ig-inbox-sub').textContent = live ? t('igInboxSubLive') : t('igInboxSub');
+    const emptyBody = document.querySelector('#ig-inbox-empty p');
+    if (emptyBody) emptyBody.textContent = live ? t('igEmptyLiveBody') : t('igEmptyBody');
+    $('ig-reauth').hidden = !igState.reauth;
+  }
+
+  function replyWindowOpen(thread) {
+    const until = Date.parse((thread && thread.replyUntil) || '');
+    return Boolean(thread && thread.recipientId) && Number.isFinite(until) && until > Date.now();
+  }
+
+  function setReplyStatus(kind, text) {
+    const box = $('ig-reply-status');
+    box.textContent = text || '';
+    box.className = `ig-reply-status${kind ? ` is-${kind}` : ''}`;
+    box.hidden = !text;
+  }
+
+  function updateReplyCounter() {
+    const n = Array.from($('ig-reply-text').value).length;
+    const counter = $('ig-reply-counter');
+    counter.textContent = `${n} / 1000`;
+    counter.classList.toggle('is-over', n > 1000);
+  }
+
+  function setSendLoading(loading) {
+    const button = $('ig-send-btn');
+    button.classList.toggle('loading', loading);
+    button.querySelector('.button-label').textContent = loading ? t('igSending') : t('igSendReply');
+  }
+
+  function renderComposer(thread) {
+    const form = $('ig-composer');
+    const show = igState.replyEnabled && Boolean(thread);
+    form.hidden = !show;
+    if (!show) return;
+    const textarea = $('ig-reply-text');
+    if (igState.composerThread !== thread.threadId) {
+      if (igState.composerThread) igState.drafts[igState.composerThread] = textarea.value;
+      textarea.value = igState.drafts[thread.threadId] || '';
+      igState.composerThread = thread.threadId;
+      setReplyStatus('', '');
+    }
+    const account = igState.account && igState.account.username ? `@${igState.account.username}` : 'HYBOTE';
+    $('ig-composer-as').textContent = t('igReplyingAs').replace('{account}', account).replace('{to}', thread.label);
+    const open = replyWindowOpen(thread);
+    $('ig-composer-window').textContent = open ? t('igWindowOpen').replace('{time}', formatIgTime(thread.replyUntil)) : '';
+    $('ig-composer-closed').textContent = open ? '' : t('igWindowClosed');
+    $('ig-composer-closed').hidden = open;
+    textarea.disabled = !open || igState.sending;
+    textarea.placeholder = t('igReplyPlaceholder');
+    textarea.setAttribute('aria-label', t('igReplyPlaceholder'));
+    $('ig-send-btn').disabled = !open || igState.sending;
+    $('ig-send-hint').textContent = isMac ? t('igSendHint').replace('Ctrl', '⌘') : t('igSendHint');
+    updateReplyCounter();
   }
 
   function renderIgInbox() {
+    renderInboxChrome();
     const threads = igState.threads;
     const emptyBox = $('ig-inbox-empty');
     const grid = $('ig-inbox-grid');
@@ -316,7 +474,7 @@
       const title = document.createElement('strong');
       title.textContent = thread.label;
       const count = document.createElement('span');
-      count.textContent = formatMsgCount(thread.messageCount);
+      count.textContent = formatMsgCount(threadMessages(thread).length);
       top.append(title, count);
       const preview = document.createElement('div');
       preview.className = 'ig-thread-preview';
@@ -332,11 +490,13 @@
 
     $('ig-active-title').textContent = `${t('igThreadTitle')} · ${activeThread.label}`;
     $('ig-active-id').textContent = `${t('igThreadIdLabel')} ${activeThread.threadId}`;
-    $('ig-active-count').textContent = formatMsgCount(activeThread.messageCount);
+    const activeMessages = threadMessages(activeThread);
+    $('ig-active-count').textContent = formatMsgCount(activeMessages.length);
 
     const messagesEl = $('ig-thread-messages');
-    const shouldStickBottom = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 90 || igState.newKeys.size > 0;
-    messagesEl.replaceChildren(...activeThread.messages.map((msg) => {
+    const shouldStickBottom = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 90 || igState.newKeys.size > 0 || igState.stickBottom;
+    igState.stickBottom = false;
+    messagesEl.replaceChildren(...activeMessages.map((msg) => {
       const key = `${activeThread.threadId}:${msg.id}`;
       const isNew = igState.newKeys.has(key);
       const card = document.createElement('article');
@@ -359,23 +519,47 @@
       rightMeta.textContent = formatIgTime(msg.createdAt);
       const body = document.createElement('p');
       body.className = 'ig-msg-text';
+      body.dir = 'auto';
       body.textContent = msg.text;
       card.append(meta, body);
       return card;
     }));
     if (shouldStickBottom) messagesEl.scrollTop = messagesEl.scrollHeight;
+    renderComposer(activeThread);
   }
 
-  async function loadIgMessages() {
+  // Gerade gesendete Nachricht wiedergefunden (gleiche Kennung, sonst gleicher Text kurz nach dem Senden)?
+  function reconcilePending(threads) {
+    const norm = (v) => String(v || '').replace(/\s+/g, ' ').trim();
+    igState.pending = igState.pending.filter((p) => {
+      const thread = threads.find((th) => th.threadId === p.threadId);
+      const match = thread && (thread.messages || []).find((m) => m.id === p.id
+        || (m.role !== 'inbound' && norm(m.text) === norm(p.text) && Math.abs((Date.parse(m.createdAt) || 0) - (Date.parse(p.createdAt) || 0)) < 10 * 60 * 1000));
+      if (match) { igState.sentIds.add(match.id); saveSentIds(); return false; }
+      return Date.now() - p.at < 5 * 60 * 1000;
+    });
+  }
+
+  function loadIgMessages() {
+    if (igState.loading) return igState.loading;
+    igState.loading = fetchIgMessages().finally(() => { igState.loading = null; });
+    return igState.loading;
+  }
+
+  async function fetchIgMessages() {
     if (!inviteToken) return null;
     const errBox = $('ig-inbox-error');
     const { ok, payload } = await fetchJson(`/api/connect/ig/messages?token=${encodeURIComponent(inviteToken)}`).catch(() => ({ ok: false, payload: {} }));
+    if (payload && payload.code === 'INSTAGRAM_BUSY') { igState.busyUntil = Date.now() + 60 * 1000; return null; }
     if (!ok || !payload.ok) {
       if (errBox) { errBox.textContent = t('igInboxError'); errBox.hidden = false; }
       return null;
     }
     if (errBox) errBox.hidden = true;
     igState.account = payload.account || null;
+    igState.mode = payload.mode === 'live' ? 'live' : 'history';
+    igState.replyEnabled = Boolean(payload.replyEnabled);
+    igState.reauth = Boolean(payload.reauth);
     if (payload.account && payload.account.username && $('success-view') && !$('success-view').hidden) {
       renderSummary({
         igAccount: payload.account.username,
@@ -398,19 +582,111 @@
     }
     if (igState.seenKeys === null) igState.seenKeys = currentKeys;
     else for (const k of currentKeys) igState.seenKeys.add(k);
-    if (newestThreadWithInbound) igState.selectedThreadId = newestThreadWithInbound;
+    // Beim Tippen nicht in ein anderes Gespraech springen.
+    const typing = document.activeElement === $('ig-reply-text') && $('ig-reply-text').value.trim();
+    if (newestThreadWithInbound && !typing) igState.selectedThreadId = newestThreadWithInbound;
+    reconcilePending(nextThreads);
     igState.threads = nextThreads;
     if ($('ig-inbox') && !$('ig-inbox').hidden) renderIgInbox();
     return payload;
   }
 
-  function startIgInboxPolling() {
-    if (igState.pollTimer) clearInterval(igState.pollTimer);
-    loadIgMessages();
-    igState.pollTimer = setInterval(() => {
-      if (!document.hidden && $('ig-inbox') && !$('ig-inbox').hidden) loadIgMessages();
-    }, 2500);
+  // Abruf alle 5 Sekunden (Instagram bremst sonst), nach 10 Minuten ohne Bedienung alle 30 Sekunden.
+  function igPollDelay() {
+    if (Date.now() < igState.busyUntil) return 15000;
+    return Date.now() - igState.lastActivity > 10 * 60 * 1000 ? 30000 : 5000;
   }
+
+  function startIgInboxPolling() {
+    if (igState.pollTimer) clearTimeout(igState.pollTimer);
+    const tick = async () => {
+      if (!document.hidden && $('ig-inbox') && !$('ig-inbox').hidden) await loadIgMessages();
+      igState.pollTimer = setTimeout(tick, igPollDelay());
+    };
+    tick();
+  }
+
+  ['pointermove', 'keydown', 'click', 'scroll', 'touchstart'].forEach((type) => {
+    window.addEventListener(type, () => { igState.lastActivity = Date.now(); }, { passive: true });
+  });
+
+  const REPLY_ERRORS = {
+    WINDOW_CLOSED: 'igErrWindow', REAUTH_REQUIRED: 'igErrReauth', REPLY_NOT_AVAILABLE: 'igErrReauth', SEND_UNKNOWN: 'igErrUnknown',
+    TOO_MANY_ATTEMPTS: 'tooManyAttempts', TEXT_TOO_LONG: 'igErrTooLong', TEXT_EMPTY: 'igErrEmpty', THREAD_NOT_FOUND: 'igErrThread', THREAD_INVALID: 'igErrThread',
+    PERMISSION_MISSING: 'igErrPermission', INSTAGRAM_BUSY: 'igErrBusy', INVITE_INVALID: 'inviteInvalid', SESSION_FAILED: 'sessionFailed', CSRF_VALIDATION_FAILED: 'sessionFailed'
+  };
+
+  async function ensureCsrf(force) {
+    if (state.csrfToken && !force) return state.csrfToken;
+    const { ok, payload } = await fetchJson('/api/connect/session', { method: 'POST' });
+    if (!ok || !payload.csrfToken) throw new Error('SESSION_FAILED');
+    state.csrfToken = payload.csrfToken;
+    return state.csrfToken;
+  }
+
+  async function postReply(threadId, text, retried) {
+    const csrf = await ensureCsrf(retried);
+    const result = await fetchJson('/api/connect/ig/reply', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-HYBOTE-CSRF': csrf },
+      body: JSON.stringify({ inviteToken, threadId, text })
+    });
+    // Abgelaufene Sitzung: der Server hat nichts gesendet, also einmal mit neuer Sitzung wiederholen.
+    if (!retried && !result.ok && result.payload && result.payload.code === 'CSRF_VALIDATION_FAILED') return postReply(threadId, text, true);
+    return result;
+  }
+
+  async function sendIgReply() {
+    if (igState.sending) return;
+    const thread = igState.threads.find((th) => th.threadId === igState.composerThread);
+    const textarea = $('ig-reply-text');
+    const text = textarea.value.trim();
+    if (!thread) return;
+    if (!text) { setReplyStatus('error', t('igErrEmpty')); return; }
+    if (Array.from(text).length > 1000) { setReplyStatus('error', t('igErrTooLong')); return; }
+    if (!replyWindowOpen(thread)) { setReplyStatus('error', t('igErrWindow')); return; }
+    igState.sending = true; setSendLoading(true); renderComposer(thread); setReplyStatus('', '');
+    let code = '';
+    try {
+      const { ok, payload } = await postReply(thread.threadId, text, false);
+      if (ok && payload.ok) {
+        igState.pending.push({ threadId: thread.threadId, id: payload.messageId || `local-${Date.now()}`, text, createdAt: payload.sentAt || new Date().toISOString(), at: Date.now() });
+        if (payload.messageId) { igState.sentIds.add(payload.messageId); saveSentIds(); }
+        igState.drafts[thread.threadId] = '';
+        textarea.value = '';
+        igState.stickBottom = true;
+        setReplyStatus('success', t('igReplySent'));
+        setTimeout(() => { loadIgMessages(); }, 1500);
+      } else {
+        code = (payload && payload.code) || 'SEND_FAILED';
+      }
+    } catch (error) {
+      // Netzfehler nach dem Abschicken: unklar, ob Instagram die Nachricht hat. Nie von selbst neu senden.
+      code = error && error.message === 'SESSION_FAILED' ? 'SESSION_FAILED' : 'SEND_UNKNOWN';
+    } finally {
+      igState.sending = false; setSendLoading(false);
+    }
+    if (code) {
+      if (code === 'REAUTH_REQUIRED' || code === 'REPLY_NOT_AVAILABLE') igState.reauth = true;
+      setReplyStatus(code === 'SEND_UNKNOWN' ? 'warning' : 'error', t(REPLY_ERRORS[code] || 'igErrSend'));
+      if (code === 'SEND_UNKNOWN') setTimeout(() => { loadIgMessages(); }, 1500);
+    }
+    renderIgInbox();
+    if (!code) textarea.focus();
+  }
+
+  $('ig-composer').addEventListener('submit', (event) => { event.preventDefault(); sendIgReply(); });
+  $('ig-reply-text').addEventListener('input', () => {
+    igState.drafts[igState.composerThread] = $('ig-reply-text').value;
+    updateReplyCounter();
+    if (!$('ig-reply-status').classList.contains('is-warning')) setReplyStatus('', '');
+  });
+  $('ig-reply-text').addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); sendIgReply(); }
+  });
+  $('ig-reauth-btn').addEventListener('click', () => {
+    window.location.assign(`/api/connect/ig/start?invite=${encodeURIComponent(inviteToken)}`);
+  });
 
   function renderProviders() {
     const allowed = state.invite.providers || ['microsoft', 'google', 'imap'];

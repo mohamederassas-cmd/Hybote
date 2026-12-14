@@ -5,7 +5,8 @@
 const { verifyInviteToken } = require('../../meta/_invite.js');
 const { verifyState, parseCookies, safeEqual, redirectToPage, clientFingerprint, queryOf, baseUrl } = require('../_state.js');
 const { configured, ensureCredential } = require('../_n8n.js');
-const { connectInstagram, failInstagram } = require('../_igTenant.js');
+const { connectInstagram, failInstagram, storeReplyToken } = require('../_igTenant.js');
+const { sealReplyToken } = require('../_igToken.js');
 const { SCOPE } = require('./ig-start.js');
 
 const GRAPH = 'https://graph.instagram.com';
@@ -56,6 +57,10 @@ module.exports = async function handler(request, response) {
       data: { name: 'access_token', value: long.access_token }
     });
     await connectInstagram({ invite, igUserId, username, accountType: profile.account_type, credentialId: credential.id, scopes: Array.isArray(short.permissions) ? short.permissions.join(',') : SCOPE, expiresAt, fingerprint });
+    // Antwortfeld (14.12.2026): verschluesselte Kopie fuer Live-Ansicht und „Send reply“ auf dieser Seite.
+    // Nur mit IG_TOKEN_KEY; scheitert es, bleibt die Verbindung trotzdem gueltig (Seite zeigt dann den alten Weg).
+    const sealed = sealReplyToken({ tenantKey: invite.tenantKey, token: long.access_token, expiresAt: expiresAt ? expiresAt.getTime() : 0 });
+    if (sealed) await storeReplyToken(invite.tenantKey, sealed).catch(() => null);
     // Benutzername und Kontotyp zeigt die Erfolgsseite (Nutzung von instagram_business_basic, sichtbar fuer das App Review).
     return redirectToPage(response, inviteToken, { result: 'ok', account: username, type: String(profile.account_type || '') });
   } catch (error) {

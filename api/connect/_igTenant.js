@@ -54,7 +54,38 @@ function rowsOf(payload) {
   return [];
 }
 
-/** Liest die Mandantenzeile aus ig_tenants anhand tenant_key (ohne Token-Daten). */
+// Antwortfeld auf der Kundenseite (14.12.2026): verschluesselte Zugangskopie in der Spalte reply_token_enc.
+// Die Seite legt die Spalte selbst an (n8n Public API), damit kein Handgriff in n8n noetig ist.
+const REPLY_COLUMN = 'reply_token_enc';
+let replyColumnReady = '';
+async function ensureReplyColumn(tableId) {
+  if (replyColumnReady === tableId) return;
+  const payload = await n8nJson(`data-tables/${encodeURIComponent(tableId)}/columns`);
+  const exists = rowsOf(payload).some((column) => column && column.name === REPLY_COLUMN);
+  if (!exists) {
+    await n8nJson(`data-tables/${encodeURIComponent(tableId)}/columns`, { method: 'POST', body: JSON.stringify({ name: REPLY_COLUMN, type: 'string' }) });
+  }
+  replyColumnReady = tableId;
+}
+
+/** Legt die verschluesselte Kopie an die Mandantenzeile (leer = Kopie entfernen). */
+async function storeReplyToken(tenantKey, sealed) {
+  if (!tenantKey) return;
+  const tableId = await igTableId();
+  await ensureReplyColumn(tableId);
+  await n8nJson(`data-tables/${encodeURIComponent(tableId)}/rows/upsert`, {
+    method: 'POST',
+    body: JSON.stringify({
+      filter: { type: 'and', filters: [{ columnName: 'tenant_key', condition: 'eq', value: tenantKey }] },
+      data: { tenant_key: tenantKey, [REPLY_COLUMN]: String(sealed || ''), updated_at: new Date().toISOString() },
+      returnData: false,
+      dryRun: false
+    })
+  });
+}
+
+/** Liest die Mandantenzeile aus ig_tenants anhand tenant_key. Seit 14.12.2026 kann sie die verschluesselte
+ *  Zugangskopie reply_token_enc tragen: die Zeile nie ungefiltert an den Browser geben. */
 async function getInstagramTenant(tenantKey) {
   if (!tenantKey) return null;
   const tableId = await igTableId();
@@ -81,4 +112,4 @@ async function listInstagramHistory(historyTableId, maxRows = 250) {
   return rows;
 }
 
-module.exports = { igTableId, connectInstagram, failInstagram, getInstagramTenant, listInstagramHistory };
+module.exports = { igTableId, connectInstagram, failInstagram, getInstagramTenant, listInstagramHistory, ensureReplyColumn, storeReplyToken, REPLY_COLUMN };

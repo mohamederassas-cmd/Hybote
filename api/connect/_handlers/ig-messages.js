@@ -1,9 +1,12 @@
 // Liefert die Live-Konversationen (Threads + Nachrichtenverlauf) fuer ein verbundenes Instagram-Konto.
-// Zugriff streng ueber das signierte Einladungs-Token (channel === 'instagram'); gelesen wird ausschliesslich
-// die eigene history_table_id des Mandanten aus ig_tenants. Keine Tokens oder fremde Mandantendaten.
+// Zugriff streng ueber das signierte Einladungs-Token (channel === 'instagram'); gelesen wird nur der eigene
+// Mandant. Seit 14.12.2026 zwei Wege: „live“ (direkt von Instagram, mit Antwortfeld) und „history“ (n8n-Verlauf,
+// nur lesen). Der Zugang selbst verlaesst den Server nie.
 const { verifyInviteToken } = require('../../meta/_invite.js');
 const { config } = require('../_n8n.js');
-const { getInstagramTenant, listInstagramHistory } = require('../_igTenant.js');
+const { getInstagramTenant, listInstagramHistory, REPLY_COLUMN } = require('../_igTenant.js');
+const { openReplyToken, replyCopyEnabled } = require('../_igToken.js');
+const { liveThreads, IgGraphError, normText } = require('../_igGraph.js');
 const { queryOf } = require('../_state.js');
 
 const MAX_THREADS = 20;
@@ -81,6 +84,19 @@ function buildThreads(rows) {
   }));
 }
 
+// Texte, die der Assistent laut n8n-Verlauf geschrieben hat (Live-Ansicht kennzeichnet sie als „HYBOTE assistant“).
+// Kurz zwischengespeichert, damit nicht jeder Abruf alle 5 Sekunden die n8n-Tabelle liest.
+const assistantCache = new Map();
+async function assistantTextsFor(tenantKey, historyRows, historyTableId) {
+  const hit = assistantCache.get(tenantKey);
+  if (!historyRows && hit && Date.now() - hit.at < 20000) return hit.texts;
+  const rows = historyRows || (historyTableId ? await listInstagramHistory(historyTableId, MAX_HISTORY_ROWS).catch(() => []) : []);
+  const texts = new Set(rows.filter((r) => r && normalizeRole(r.role) === 'assistant').map((r) => normText(r.text)).filter(Boolean));
+  assistantCache.set(tenantKey, { at: Date.now(), texts });
+  if (assistantCache.size > 500) assistantCache.clear();
+  return texts;
+}
+
 module.exports = async function handler(request, response) {
   response.setHeader('Cache-Control', 'no-store, max-age=0');
   if (request.method !== 'GET') {
@@ -95,7 +111,7 @@ module.exports = async function handler(request, response) {
 
   const cfg = config();
   if (!cfg.baseUrl || !cfg.apiKey) {
-    return response.status(200).json({ ok: true, configured: false, account: null, threads: [] });
+    return response.status(200).json({ ok: true, configured: false, mode: 'history', replyEnabled: false, reauth: false, account: null, threads: [] });
   }
 
   try {
@@ -113,10 +129,30 @@ module.exports = async function handler(request, response) {
       : { connected: false, username: '', accountType: '', igUserId: '', agentStatus: '', connectedAt: '' };
 
     const historyTableId = row && row.history_table_id ? String(row.history_table_id) : '';
+
+    // Live-Weg (14.12.2026): mit verschluesselter Zugangskopie direkt von Instagram. Ohne Kopie (Verbindung vor
+    // dem 14.12. oder IG_TOKEN_KEY fehlt) bleibt alles wie vorher: Verlauf aus n8n, nur lesen.
+    const sealed = connected && row ? String(row[REPLY_COLUMN] || '') : '';
+    const access = sealed ? openReplyToken(sealed, invite.tenantKey) : null;
+    let reauth = Boolean(connected && sealed && replyCopyEnabled() && !access);
+    if (access) {
+      try {
+        const assistantTexts = await assistantTextsFor(invite.tenantKey, null, historyTableId);
+        const own = { id: account.igUserId, username: account.username };
+        const threads = await liveThreads({ tenantKey: invite.tenantKey, token: access.token, own, assistantTexts });
+        return response.status(200).json({ ok: true, configured: true, mode: 'live', replyEnabled: true, reauth: false, account, threads });
+      } catch (error) {
+        if (!(error instanceof IgGraphError)) throw error;
+        if (error.kind === 'auth') reauth = true;
+        else if (error.kind === 'rate') return response.status(429).json({ ok: false, code: 'INSTAGRAM_BUSY' });
+        else return response.status(502).json({ ok: false, code: 'MESSAGES_UNAVAILABLE' });
+      }
+    }
+
     const historyRows = historyTableId ? await listInstagramHistory(historyTableId, MAX_HISTORY_ROWS) : [];
     const threads = buildThreads(historyRows);
 
-    return response.status(200).json({ ok: true, configured: true, account, threads });
+    return response.status(200).json({ ok: true, configured: true, mode: 'history', replyEnabled: false, reauth, account, threads });
   } catch (_error) {
     return response.status(502).json({ ok: false, code: 'MESSAGES_UNAVAILABLE' });
   }

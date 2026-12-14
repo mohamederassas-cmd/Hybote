@@ -161,13 +161,18 @@
               <div class="ig-inbox-heading">
                 <h3 id="ig-inbox-title" data-i18n="igInboxTitle">Live Conversations · Instagram Direct</h3>
                 <p id="ig-inbox-sub" data-i18n="igInboxSub">Inbound Direct messages and replies linked by conversation thread</p>
+                <p id="ig-account-line" class="ig-account-line" hidden><span data-i18n="igConnectedAccount">Connected Instagram account</span> <strong id="ig-account-name" dir="ltr"></strong></p>
               </div>
               <div class="ig-inbox-controls">
-                <span class="ig-live-pill"><span class="ig-live-dot" aria-hidden="true"></span><span data-i18n="igWebhookLive">Webhook active · Live sync</span></span>
+                <span class="ig-live-pill"><span class="ig-live-dot" aria-hidden="true"></span><span id="ig-live-text" data-i18n="igWebhookLive">Webhook active · Live sync</span></span>
                 <button id="ig-refresh-btn" class="ig-refresh-btn" type="button" data-i18n="igRefresh">Refresh</button>
               </div>
             </div>
             <div id="ig-inbox-error" class="message error" role="alert" hidden></div>
+            <div id="ig-reauth" class="ig-reauth" role="status" hidden>
+              <p data-i18n="igReauthBody">To read and reply to conversations here, please reconnect Instagram once.</p>
+              <button id="ig-reauth-btn" class="secondary-button" type="button" data-i18n="igReauthButton">Reconnect Instagram</button>
+            </div>
             <div id="ig-inbox-empty" class="ig-inbox-empty" hidden>
               <strong data-i18n="igEmptyTitle">Waiting for incoming Instagram Direct messages</strong>
               <p data-i18n="igEmptyBody">This account is subscribed to the messages webhook. Send a Direct message to the connected Instagram account to watch the conversation thread update here in real time.</p>
@@ -186,6 +191,21 @@
                   <span id="ig-active-count" class="ig-count-pill"></span>
                 </div>
                 <div id="ig-thread-messages" class="ig-thread-messages" aria-live="polite"></div>
+                <!-- Antwortfeld (14.12.2026): Antwort von Hand aus HYBOTE, geht ueber die Instagram Send API. -->
+                <form id="ig-composer" class="ig-composer" novalidate hidden>
+                  <div class="ig-composer-head">
+                    <span id="ig-composer-as" class="ig-composer-as" dir="auto"></span>
+                    <span id="ig-composer-window" class="ig-composer-window"></span>
+                  </div>
+                  <textarea id="ig-reply-text" class="ig-reply-text" rows="3" maxlength="1000" dir="auto"></textarea>
+                  <p id="ig-composer-closed" class="ig-composer-closed" hidden></p>
+                  <div class="ig-composer-foot">
+                    <span id="ig-reply-counter" class="ig-reply-counter">0 / 1000</span>
+                    <span id="ig-send-hint" class="ig-send-hint"></span>
+                    <button id="ig-send-btn" class="primary-button ig-send-btn" type="submit"><span class="button-label" data-i18n="igSendReply">Send reply</span><span class="spinner" aria-hidden="true"></span></button>
+                  </div>
+                  <div id="ig-reply-status" class="ig-reply-status" role="status" aria-live="polite" hidden></div>
+                </form>
               </div>
             </div>
           </section>
